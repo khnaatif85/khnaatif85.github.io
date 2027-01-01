@@ -3,7 +3,7 @@ name: Inower Android app
 on:
   push:
     branches: [apk-build]
-    paths-ignore: ['result/**', 'try-result/**', 'old-result/**', 'rules-result/**']
+    paths-ignore: ['result/**', 'try-result/**', 'old-result/**', 'rules-result/**', 'pictures-result/**', 'try/pictures.py', '.github/workflows/pictures.yml']
 permissions:
   contents: write
 jobs:
