@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en" data-look="1" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inower</title>
+<meta name="claude:search" content="Live battery monitor for a Daly smart BMS over Web Bluetooth, with two looks to choose from: a sporty black, white and red battery, and a vintage style dial with round push buttons. Shows range in km or percent, volts, amps, watts, temperature, time to full, a power curve, alarms, and charging and discharging switches. Light and dark. Similar to a BMS or battery management app.">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script>
+// TESTING PHASE: customers can switch between the two looks. When you have decided, set testing to false
+// and look to the winner: '1' is Sport, '3' is Vintage. The chooser then disappears.
+window.APP={testing:true,look:'1'};
+(function(){
+  var r=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)'),l='';
+  function mode(){var t=r.getAttribute('data-theme');r.setAttribute('data-mode',t==='dark'||(t!=='light'&&m.matches)?'dark':'light')}
+  mode();m.addEventListener('change',mode);
+  new MutationObserver(mode).observe(r,{attributes:true,attributeFilter:['data-theme']});
+  try{l=localStorage.getItem('look')||''}catch(e){}
+  APP.chosen=APP.testing&&(l==='1'||l==='3');
+  r.setAttribute('data-look',APP.chosen?l:APP.look);
+})();
+</script>
+<style>
+@font-face{font-family:"Exo 2";font-weight:500;font-display:swap;src:url(fonts/exo2-500.woff2) format("woff2")}
+@font-face{font-family:"Exo 2";font-weight:600;font-display:swap;src:url(fonts/exo2-600.woff2) format("woff2")}
+@font-face{font-family:"Exo 2";font-weight:700;font-display:swap;src:url(fonts/exo2-700.woff2) format("woff2")}
+@font-face{font-family:"Exo 2";font-weight:800;font-style:italic;font-display:swap;src:url(fonts/exo2-800i.woff2) format("woff2")}
+@font-face{font-family:"Saira Semi Condensed";font-weight:500;font-display:swap;src:url(fonts/saira-500.woff2) format("woff2")}
+@font-face{font-family:"Saira Semi Condensed";font-weight:600;font-display:swap;src:url(fonts/saira-600.woff2) format("woff2")}
+@font-face{font-family:"Saira Semi Condensed";font-weight:700;font-display:swap;src:url(fonts/saira-700.woff2) format("woff2")}
+
+/* ---- colours: look 1 (Sport) and look 3 (Vintage), each in light and dark ---- */
+[data-look="1"]{--ff:"Exo 2","Segoe UI",Roboto,Arial,sans-serif;--bg:#fff;--ink:#000;--mute:#5c5c5c;--hair:#d9d9d9;--bd:#767676;--seg:#e9e9e9;--sel:#000;--selk:#fff;--q:transparent;--qk:#000;
+--case:#fff;--frame:#000;--neg:#000;--negk:#fff;--empty:#dedede;--sep:#fff;--good:#12853e;--warn:#c96f00;--bad:#d3121b;--fillk:#fff;
+--on:#12853e;--onk:#fff;--off:#e1141e;--offk:#fff;--chg:#12853e;--use:#f08a00;--chgl:#12853e;--usel:#d97a00;--aro:.28;--chgt:#0e7a34;--uset:#a34e00;--axis:#000}
+[data-look="3"]{--ff:"Saira Semi Condensed","Segoe UI",Roboto,Arial,sans-serif;--bg:#dfe2e5;--ink:#0e0f11;--mute:#4f545a;--hair:#c3c8cd;--bd:#0e0f11;--seg:#fff;--sel:#0e0f11;--selk:#fff;--q:#0e0f11;--qk:#fff;
+--face:#fff;--bz1:#6f757d;--bz2:#b9bfc6;--track:#dfe3e7;--tick:#868c94;--ring:#a9afb7;
+--case:#fff;--frame:#0e0f11;--neg:#0e0f11;--negk:#fff;--empty:#e3e6e9;--good:#4fd17f;--warn:#ffb347;--bad:#ff6b62;--fillk:#0e0f11;
+--on:#12853e;--onk:#fff;--off:#e1141e;--offk:#fff;--chg:#169b49;--use:#f08a00;--chgl:#169b49;--usel:#f08a00;--aro:1;--chgt:#0e7a34;--uset:#a34e00;--axis:#0e0f11}
+[data-mode="dark"][data-look="1"],[data-mode="dark"] [data-look="1"]{--bg:#000;--ink:#fff;--mute:#a6a6a6;--hair:#333;--bd:#6b6b6b;--seg:#1f1f1f;--sel:#fff;--selk:#000;--qk:#fff;
+--case:#000;--frame:#fff;--neg:#fff;--negk:#000;--empty:#1f1f1f;--sep:#000;--good:#22c55e;--warn:#ff9f1c;--bad:#f0242e;--fillk:#000;
+--on:#22c55e;--onk:#000;--chg:#22c55e;--use:#ff9f1c;--chgl:#22c55e;--usel:#ff9f1c;--chgt:#3ddc78;--uset:#ffb454;--axis:#fff}
+[data-mode="dark"][data-look="3"],[data-mode="dark"] [data-look="3"]{--bg:#1b1d20;--ink:#fff;--mute:#b4b9c0;--hair:#3c4046;--bd:#6f757d;--seg:#0a0b0d;--sel:#fff;--selk:#0a0b0d;--q:#33373c;--qk:#fff;
+--face:#0a0b0d;--bz1:#a3a9b1;--bz2:#3a3e44;--track:#2b2e33;--tick:#7b818a;--ring:#3c4046;
+--case:#0a0b0d;--frame:#fff;--neg:#fff;--negk:#000;--empty:#24272b;--good:#128040;--warn:#b86200;--bad:#c4121b;--fillk:#fff;
+--on:#22c55e;--onk:#06200f;--chg:#22c55e;--use:#ff9f1c;--chgl:#22c55e;--usel:#ff9f1c;--chgt:#4ade80;--uset:#ffb454;--axis:#fff}
+:root{color-scheme:light}:root[data-mode="dark"]{color-scheme:dark}
+
+/* ---- shared ---- */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 var(--ff)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+p{margin:0}
+main{max-width:430px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 20px calc(28px + env(safe-area-inset-bottom,0px))}
+.sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html[data-look="1"] .l3,html[data-look="3"] .l1{display:none}
+html[data-mode="light"] .lg-d,html[data-mode="dark"] .lg-l{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{display:block;width:128px;height:auto}
+.btn{min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--sel);color:var(--selk);font-weight:600;white-space:nowrap}
+.btn.alt,.live #conn{background:var(--q);color:var(--qk);box-shadow:inset 0 0 0 1.5px var(--bd)}
+html[data-look="3"] .btn{border-radius:22px}
+html[data-look="3"] .live #conn{box-shadow:none}
+#status{margin-top:8px;color:var(--mute);font-size:15px}
+/* shown only when the battery was not in the list */
+.more{min-height:44px;margin-top:8px;padding:0 16px;border:1.5px solid var(--bd);border-radius:8px;background:none;color:var(--ink);font-weight:600}
+html[data-look="3"] .more{border-radius:22px}
+#alarm{margin-top:10px;padding:12px 14px;border-radius:8px;background:#e1141e;color:#fff;font-size:17px;font-weight:700}
+.nb{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;margin-top:6px}
+.bname{display:flex;align-items:center;min-width:0}
+.nm{min-width:0;font-size:21px;line-height:1.15;font-weight:700;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.nm.long{font-size:17px}
+.ibtn{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--mute)}
+#nameform{flex:1;display:flex;gap:8px;min-width:0}
+#nameform input{flex:1;min-width:0;height:44px;padding:0 12px;border:1.5px solid var(--bd);border-radius:8px;background:transparent;font-size:16px}
+#nameform .btn{padding:0 14px}
+.unit{flex:none;display:flex;background:var(--seg)}
+.unit button{width:60px;height:44px;padding:0;border:0;background:none;font-size:17px;font-weight:700}
+.unit button[aria-pressed="true"]{background:var(--sel);color:var(--selk)}
+.hero svg{display:block;width:100%;height:auto;overflow:visible}
+.chg{color:var(--chgt)}.use{color:var(--uset)}
+.rd{display:flex;flex-direction:column;min-width:0;font-size:14px;color:var(--mute)}
+.rd b{color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw{border:0;background:none}
+.sw,.sv{transition:background-color .25s,color .25s}
+@keyframes wait{to{background-color:#ffd873}}
+.note{margin-top:10px;color:var(--mute);font-size:14px}
+html .note.bad{padding:12px 14px;border-radius:8px;background:#e1141e;color:#fff;font-size:16px;font-weight:700;text-align:left}
+.curve{margin-top:12px}
+.tabs{display:flex;align-items:center;gap:20px}
+.tabs button{height:44px;padding:0;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font-weight:600}
+.tabs button[aria-pressed="true"]{border-color:#e1141e;color:var(--ink);font-weight:700}
+.tabs span{margin-left:auto;color:var(--mute);font-size:14px}
+#leg{display:flex;flex-wrap:wrap;gap:2px 16px;min-height:20px;margin:10px 0 8px;font-size:14px}
+#leg:empty{display:none}
+#leg i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px}
+#chart svg{display:block}
+#chart p{padding:18px 0;color:var(--mute);font-size:15px}
+.ok{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:15px}
+.looks{margin-top:22px;padding-top:16px;border-top:1px solid var(--hair)}
+.lookseg{display:flex;gap:8px;margin-top:10px}
+.lookseg button{flex:1;height:48px;border:1.5px solid var(--bd);border-radius:8px;background:none;font-weight:600}
+.lookseg button[aria-pressed="true"]{border-color:var(--sel);background:var(--sel);color:var(--selk);font-weight:700}
+.foot{margin-top:18px;color:var(--mute);font-size:14px}
+
+/* ---- look 1: Sport ---- */
+html[data-look="1"] .unit{clip-path:polygon(11px 0,100% 0,calc(100% - 11px) 100%,0 100%)}
+html[data-look="1"] .unit button[aria-pressed="true"]{clip-path:polygon(11px 0,100% 0,calc(100% - 11px) 100%,0 100%)}
+html[data-look="1"] .unit button+button{margin-left:-11px}
+html[data-look="1"] .hero{margin-top:12px}
+.st{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:24px;margin-top:12px;font-size:17px}
+.st b{font-weight:700}
+html[data-look="1"] .reads{display:grid;grid-template-columns:.95fr 1.15fr 1.3fr 1.05fr;margin-top:16px}
+html[data-look="1"] .rd b{font-size:clamp(22px,7.4vw,29px);font-weight:800;font-style:italic}
+html[data-look="1"] .ra{display:none}
+@media (max-width:389px){html[data-look="1"] .rt .l1{display:none}html[data-look="1"] .rt .l3{display:inline}}
+html[data-look="1"] .sws{display:flex;margin-top:20px}
+html[data-look="1"] .sw{flex:1 1 0;min-width:0;height:92px;padding:0 0 0 16px;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:left;background:var(--seg);color:var(--mute);font-weight:600}
+html[data-look="1"] #tchg{margin-right:-8.5px;border-radius:10px 0 0 10px;clip-path:polygon(0 0,100% 0,calc(100% - 23px) 100%,0 100%)}
+html[data-look="1"] #tdis{margin-left:-8.5px;padding-left:36px;border-radius:0 10px 10px 0;clip-path:polygon(23px 0,100% 0,100% 100%,0 100%)}
+html[data-look="1"] .sv{font-size:32px;line-height:1;font-weight:800;font-style:italic}
+html[data-look="1"] .sw.on{background:var(--on);color:var(--onk)}
+html[data-look="1"] .sw.off{background:var(--off);color:var(--offk)}
+html[data-look="1"] .sw.wait{background:#ffb60a;color:#000;animation:wait .7s ease-in-out infinite alternate}
+html[data-look="1"] .sw.arm{background:var(--ink);color:var(--bg)}
+html[data-look="1"] .sw.arm .sv{font-size:25px}
+html[data-look="1"] .sw:focus-visible{outline-color:currentColor;outline-offset:-7px}
+
+/* ---- look 3: Vintage ---- */
+html[data-look="3"]{--pb:clamp(84px,26.6vw,104px)}
+html[data-look="3"] .unit{border-radius:22px}
+html[data-look="3"] .unit button{width:56px;border-radius:22px}
+html[data-look="3"] .hero{margin:8px -20px 0}
+html[data-look="3"] .panel{display:grid;grid-template-columns:minmax(0,1fr) var(--pb) var(--pb) minmax(0,1fr);grid-template-areas:"v c d t" "i c d a";column-gap:12px;align-items:center;margin-top:12px}
+html[data-look="3"] .reads,html[data-look="3"] .sws{display:contents}
+html[data-look="3"] .rp{display:none}
+html[data-look="3"] .rv{grid-area:v}html[data-look="3"] .ri{grid-area:i}
+html[data-look="3"] .rt{grid-area:t;text-align:right}html[data-look="3"] .ra{grid-area:a;text-align:right}
+html[data-look="3"] .rd{font-size:clamp(13px,4vw,15px)}
+html[data-look="3"] .rd b{font-size:clamp(18px,6vw,25px);font-weight:700}
+html[data-look="3"] #tchg{grid-area:c}html[data-look="3"] #tdis{grid-area:d}
+html[data-look="3"] .sw{display:flex;flex-direction:column-reverse;align-items:center;gap:8px;padding:0;color:var(--ink);font-weight:600;border-radius:12px}
+html[data-look="3"] .sv{display:flex;align-items:center;justify-content:center;width:var(--pb);height:var(--pb);padding:8px;border:6px solid var(--ring);border-radius:50%;box-shadow:inset 0 0 0 3px var(--face);background:var(--seg);color:var(--mute);font-size:29px;line-height:1;font-weight:700;text-align:center}
+html[data-look="3"] .sw.on .sv{background:var(--on);color:var(--onk)}
+html[data-look="3"] .sw.off .sv{background:var(--off);color:var(--offk)}
+html[data-look="3"] .sw.wait .sv{background:#ffb60a;color:#000;font-size:24px;animation:wait .7s ease-in-out infinite alternate}
+html[data-look="3"] .sw.arm .sv{background:var(--ink);color:var(--bg);font-size:20px}
+html[data-look="3"] .note{text-align:center}
+html[data-look="3"] #chart{margin:0 -20px;background:var(--face)}
+html[data-look="3"] #chart p{padding:28px 20px}
+html[data-look="3"] .ok{display:none}
+html[data-look="3"] .lookseg button{border-radius:24px}
+
+/* ---- drawings ---- */
+svg text{font-family:var(--ff);font-variant-numeric:tabular-nums}
+.neg{fill:var(--neg)}.negk{stroke:var(--negk);fill:none}
+.case{fill:var(--case);stroke:var(--frame)}.emp{fill:var(--empty)}
+.lvl{fill:var(--lv);transition:fill .4s}
+.b1 .case{stroke-width:4}.b1 .negk{stroke-width:3}
+.b1 .sep{fill:none;stroke:var(--sep);stroke-width:4}.b1 .sep2{fill:none;stroke:#000;stroke-opacity:.24;stroke-width:3}
+.b1 text{font-weight:800;font-style:italic;font-size:122px;letter-spacing:-3px}
+.b1 .bu{font-size:46px;letter-spacing:0}
+.b1 .out{fill:var(--ink)}.b1 .in{fill:var(--fillk)}
+.b1 .mv,.b1 .st0,.d3 .up{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.sh{fill:#fff;opacity:0}
+.b1.chgon .sh{animation:sweep 2.8s ease-in-out infinite}
+.d3.chgon .sh{animation:rise 2.6s ease-in-out infinite}
+.lowon .lvl{animation:pulse 1.8s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateY(0);opacity:0}15%,75%{opacity:.28}100%{transform:translateY(-190px);opacity:0}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}20%,75%{opacity:.28}100%{transform:translateY(-80px);opacity:0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.d3 .trk{fill:none;stroke:var(--track);stroke-width:16}
+.d3 .ac,.d3 .au{fill:none;stroke-width:16;stroke-dasharray:0 100;transition:stroke-dasharray .6s ease-out}
+.d3 .ac{stroke:var(--chg)}.d3 .au{stroke:var(--use)}
+.d3 .t1{fill:none;stroke:var(--tick);stroke-width:1.5}.d3 .t2{fill:none;stroke:var(--ink);stroke-width:2.5}.d3 .t0{stroke:var(--ink);stroke-width:4}
+.d3 .ptr{fill:#f0242e;transform-origin:195px 178px;transition:transform .6s ease-out}
+.d3 .case{stroke-width:3}.d3 .negk{stroke-width:2.5}
+.d3 text{fill:var(--ink);text-anchor:middle}
+.d3 .pw{font-size:34px;font-weight:700}.d3 .sx{font-size:16px;font-weight:600}
+.d3 .bt{fill:var(--fillk);font-size:78px;font-weight:700;letter-spacing:-1px}.d3 .bt.w3{font-size:64px}.d3 .bt.non{fill:var(--ink)}
+.d3 .bu{font-size:28px;letter-spacing:0}
+.d3 .tl{font-size:16px;fill:var(--mute)}.d3 .tv{font-size:26px;font-weight:600}
+.d3 .e{font-size:15px}.d3 text.chg{fill:var(--chgt)}.d3 text.use{fill:var(--uset)}.d3 text.non{fill:var(--mute)}
+.ar{fill-opacity:var(--aro)}.ar.c{fill:var(--chg)}.ar.u{fill:var(--use)}
+.ln{fill:none;stroke-width:3;stroke-linejoin:round}.ln.c{stroke:var(--chgl)}.ln.u{stroke:var(--usel)}
+.ar.r{fill:var(--mute);fill-opacity:.35}.ln.r{stroke:var(--ink)}
+.ax{stroke:var(--axis);stroke-width:1.5}
+
+/* ---- battery list ---- */
+#list{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.62)}
+.sheet{display:flex;flex-direction:column;width:100%;max-width:430px;max-height:88%;padding:16px 20px calc(20px + env(safe-area-inset-bottom,0px));border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 0 0 1.5px var(--bd)}
+.lh{display:flex;justify-content:space-between;align-items:center}
+.lh h2{margin:0;font-size:24px;line-height:1.15;font-weight:700}
+#listx{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none}
+#listmsg{margin:4px 0 14px;color:var(--mute);font-size:16px}
+#listmsg.busy::before{content:"";display:inline-block;width:15px;height:15px;margin:0 9px -2px 0;border:3px solid var(--hair);border-top-color:#e1141e;border-radius:50%;animation:turn .8s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+#listfix{margin-bottom:14px}
+#listul{flex:0 1 auto;min-height:0;margin:0;padding:0;overflow:auto;list-style:none}
+.dev{display:flex;align-items:center;gap:14px;width:100%;min-height:66px;margin-bottom:8px;padding:10px 14px;border:1.5px solid var(--bd);border-radius:10px;background:none;text-align:left}
+.dev:active{background:var(--sel);color:var(--selk)}.dev:active small{color:inherit}
+.dt{flex:1;min-width:0}.dev b{display:block;font-size:19px;line-height:1.2;overflow-wrap:anywhere}.dev small{display:block;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.sig{flex:none;display:flex;align-items:flex-end;gap:3px}.sig i{width:5px;border-radius:1px;background:var(--hair)}
+.sig i:nth-child(1){height:7px}.sig i:nth-child(2){height:12px}.sig i:nth-child(3){height:17px}.sig i:nth-child(4){height:22px}
+.sig[data-g="1"] i:nth-child(-n+1),.sig[data-g="2"] i:nth-child(-n+2),.sig[data-g="3"] i:nth-child(-n+3),.sig[data-g="4"] i{background:var(--chgl)}
+.la{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.la .more{margin-top:0}
+
+/* ---- opening screen and look chooser ---- */
+#splash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#fff;color:#000;animation:spin .45s ease both,spout .45s ease 1.6s forwards}
+html[data-mode="dark"] #splash{background:#000;color:#fff}
+#splash img{width:250px;height:auto}
+#splash i{width:130px;height:3px;background:#e1141e;animation:scan 1.1s ease-in-out infinite}
+@keyframes spin{from{opacity:0;transform:scale(.94)}}
+@keyframes spout{to{opacity:0;visibility:hidden}}
+@keyframes scan{0%,100%{transform:scaleX(.2)}50%{transform:scaleX(1)}}
+#pick{position:fixed;inset:0;z-index:50;overflow:auto;background:var(--bg)}
+.pin{display:flex;flex-direction:column;justify-content:center;max-width:430px;min-height:100%;margin:0 auto;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px))}
+#pick h2{margin:0;font-size:28px;line-height:1.1;font-weight:700;outline:0}
+#pick p{margin-top:8px;color:var(--mute)}
+.card{display:flex;align-items:center;gap:16px;width:100%;margin-top:16px;padding:16px;border:1.5px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--ink);font-family:var(--ff);text-align:left}
+.card svg{flex:none;width:64%;height:auto}
+.card b{display:block;margin-bottom:4px;font-size:21px;line-height:1.15;color:var(--ink)}
+.card span{font-size:15px;line-height:1.3;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.b1.chgon .sh,.d3.chgon .sh,.lowon .lvl,#splash i,#listmsg.busy::before,html[data-look] .sw.wait,html[data-look] .sw.wait .sv{animation:none}#splash{animation:spout .01s linear 1.5s forwards}}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><img class="lg-l" src="logo.png" alt="" width="250" height="103"><img class="lg-d" src="logo-dark.png" alt="" width="250" height="103"><i></i></div>
+
+<div id="pick" role="dialog" aria-modal="true" aria-labelledby="pickh" hidden><div class="pin">
+<h2 id="pickh" tabindex="-1">Choose your look</h2>
+<p>We are testing two looks. Pick one now. You can change it any time at the bottom of the app.</p>
+<button class="card" data-look="1" data-pick="1" id="card1"><span><b>Sport</b>Big battery, bold colours</span></button>
+<button class="card" data-look="3" data-pick="3" id="card3"><span><b>Vintage</b>Power dial and push buttons</span></button>
+</div></div>
+
+<div id="list" role="dialog" aria-modal="true" aria-labelledby="listh" hidden><div class="sheet">
+<div class="lh"><h2 id="listh">Choose your battery</h2><button id="listx" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<p id="listmsg" role="status"></p>
+<button class="btn" id="listfix" hidden></button>
+<ul id="listul"></ul>
+<div class="la"><button class="btn" id="listagain" hidden>Search again</button><button class="more" id="listall">Show all Bluetooth devices</button></div>
+</div></div>
+
+<main id="app">
+<header class="top">
+<div><h1 class="sr">Inower</h1><img class="logo lg-l" src="logo.png" alt="INOWER Innovative Power" width="128" height="53"><img class="logo lg-d" src="logo-dark.png" alt="INOWER Innovative Power" width="128" height="53"></div>
+<button class="btn" id="conn">Connect</button>
+</header>
+<p id="status" role="status">Not connected</p>
+<button class="more" id="more" hidden>Show all Bluetooth devices</button>
+<p class="note" id="newname" hidden></p>
+<div id="alarm" role="alert" hidden></div>
+
+<div class="nb">
+<div class="bname" id="namerow"><span class="nm" id="bnm">My battery</span><button class="ibtn" id="brename" aria-label="Rename battery"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4 20 7.5 8.5 19 4 20z"/></svg></button></div>
+<form id="nameform" hidden><input id="nameinput" type="text" maxlength="24" autocomplete="off" aria-label="Battery name"><button class="btn" type="submit">Save</button><button class="btn alt" type="button" id="namecancel">Cancel</button></form>
+<div class="unit" id="unit" role="group" aria-label="Show battery level as"><button data-u="km" aria-label="Range in km" aria-pressed="true">km</button><button data-u="%" aria-label="Charge in percent" aria-pressed="false">%</button></div>
+</div>
+
+<section class="hero" aria-label="Battery level">
+<div class="l1" id="batt1"></div>
+<div class="l1 st"><b id="st1">No data yet</b><span id="tm1"></span></div>
+<div class="l3" id="dial3"></div>
+</section>
+
+<section class="panel" aria-label="Readings and switches">
+<div class="reads">
+<div class="rd rv"><b id="v">--</b>volts</div>
+<div class="rd ri"><b id="i">--</b>amps</div>
+<div class="rd rp"><b id="p">--</b>watts</div>
+<div class="rd rt"><b id="t">--</b><span class="l1">temperature</span><span class="l3">temp</span></div>
+<div class="rd ra"><b id="a">--</b>alarms</div>
+</div>
+<div class="sws">
+<button class="sw" id="tchg" role="switch" aria-checked="false" disabled><span id="nchg">Charging</span><span class="sv" id="lchg">--</span></button>
+<button class="sw" id="tdis" role="switch" aria-checked="false" disabled><span id="ndis">Discharging</span><span class="sv" id="ldis">--</span></button>
+</div>
+</section>
+<p class="note" id="swnote">Connect to your battery to use the switches.</p>
+
+<section class="curve" aria-label="Charge and discharge curve">
+<div class="tabs" id="metrics" role="group" aria-label="Curve shows"><button data-m="p" aria-pressed="true">Power</button><button data-m="i" aria-pressed="false">Current</button><button data-m="r" aria-pressed="false" id="mr">Range</button><span id="span"></span></div>
+<div id="leg"></div>
+<div id="chart"></div>
+</section>
+<p class="ok" id="ok" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--chgt)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>No alarms</p>
+
+<section class="looks" id="looks" aria-label="App look">
+<p>We are testing two looks. Which do you like?</p>
+<div class="lookseg"><button data-pick="1" aria-pressed="true">Sport</button><button data-pick="3" aria-pressed="false">Vintage</button></div>
+</section>
+<p class="foot">The charging and discharging switches send commands to the BMS. Everything else only reads from it.<span id="webnote"> Bluetooth needs Chrome or Edge on Android, Windows, macOS or Linux.</span></p>
+</main>
+
+<script>
+const $=id=>document.getElementById(id),root=document.documentElement;
+const SVC=0xfff0,NOTIFY=0xfff1,WRITE=0xfff2;
+// Bluetooth names that appear in the device list start with one of these.
+// If you rename the BMS Bluetooth name for your customers (e.g. "INOWER-"), change or add it here.
+const ALLOWED_PREFIXES=['DL-','Daly','JK'];
+// Vintage look: watts at the end of the dial, on the charging side and on the using side.
+const DIAL={charge:1500,use:5000};
+const CMDS=[0x94,0x90,0x92,0x93,0x96,0x98];
+// [byte, bit, label] from the Daly 0x98 fault frame: only pack voltage and temperature alarms are shown.
+const ALARMS=[
+[0,4,'Pack voltage high'],[0,5,'Pack voltage high (severe)'],[0,6,'Pack voltage low'],[0,7,'Pack voltage low (severe)'],
+[1,0,'Charge temperature high'],[1,1,'Charge temperature high (severe)'],[1,2,'Charge temperature low'],[1,3,'Charge temperature low (severe)'],
+[1,4,'Discharge temperature high'],[1,5,'Discharge temperature high (severe)'],[1,6,'Discharge temperature low'],[1,7,'Discharge temperature low (severe)']];
+let S={},rx=[],dev=null,wch=null,run=0,live=false,unit='km';
+try{unit=localStorage.getItem('unit')==='%'?'%':'km'}catch(e){}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const put=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t};
+const num=(x,d)=>x==null||isNaN(x)?'--':(x<0&&Math.abs(x)>=.5/10**d?'−':'')+Math.abs(x).toFixed(d);
+const status=t=>put('status',t);
+
+function frame(c,d=0){const b=new Uint8Array(13);b[0]=0xA5;b[1]=0x40;b[2]=c;b[3]=8;b[4]=d;b[12]=b.slice(0,12).reduce((a,x)=>a+x,0)&255;return b}
+
+// In this app plus means charging and minus means using. Daly normally sends charging current as a negative number,
+// so the direction is taken from the BMS's own state (1 charging, 2 discharging), and from the sign only without it.
+function direction(){if(S.raw==null)return;const a=Math.abs(S.raw);S.i=S.st===1?a:S.st===2?-a:-S.raw}
+
+function parse(fr){
+  const d=fr.slice(4,12),u16=i=>(d[i]<<8)|d[i+1];
+  switch(fr[2]){
+    case 0x90:S.v=u16(0)/10;S.raw=(u16(4)-30000)/10;S.soc=u16(6)/10;direction();break;
+    case 0x92:S.tmax=d[0]-40;S.tmin=d[2]-40;break;
+    case 0x93:{S.st=d[0];direction();S.rem=((d[4]<<24)|(d[5]<<16)|(d[6]<<8)|d[7])>>>0;for(const [k,v] of [['chg',!!d[1]],['dis',!!d[2]]]){S[k]=v;if(pend[k]&&pend[k].on===v)confirmed(k)}break}
+    case 0x94:S.ncell=d[0];S.nt=d[1];S.cyc=u16(5);break;
+    case 0x96:if(d[0]>0&&d[0]!==255){S.temps=S.temps||[];for(let k=0;k<7;k++){const ix=(d[0]-1)*7+k;if(ix<(S.nt||0))S.temps[ix]=d[1+k]-40}}break;
+    case 0x98:S.faults=ALARMS.filter(([b,k])=>d[b]>>k&1).map(a=>a[2]);S.gotFaults=true;break;
+  }
+}
+
+function onData(dv){
+  rx.push(...new Uint8Array(dv.buffer,dv.byteOffset,dv.byteLength));
+  while(rx.length>=13){
+    const s=rx.indexOf(0xA5);
+    if(s<0){rx=[];break}
+    if(s>0)rx.splice(0,s);
+    if(rx.length<13)break;
+    const fr=rx.slice(0,13);
+    if((fr.slice(0,12).reduce((a,x)=>a+x,0)&255)===fr[12]){rx.splice(0,13);parse(fr)}else rx.shift();
+  }
+  render();
+}
+
+let sendQ=Promise.resolve();
+function send(b){const p=sendQ.then(async()=>{try{await wch.writeValueWithoutResponse(b)}catch(e){await wch.writeValue(b)}});sendQ=p.catch(()=>{});return p}
+
+async function poll(id){
+  while(id===run){
+    for(const c of CMDS){if(id!==run)return;if(waiting())break;try{await send(frame(c))}catch(e){return}await sleep(80)}
+    await sleep(waiting()?100:300);
+  }
+}
+
+// The Android app has its own Bluetooth, offered to this page as InowerBT, and shows its own list (see "battery list").
+// In a browser there is no InowerBT, and Chrome draws the list.
+const NATIVE=window.InowerBT||null;
+// In the browser the list shows names from ALLOWED_PREFIXES, anything that offers the Daly service (so a renamed BMS appears too),
+// and batteries this phone has used before. If the battery is still missing, the customer can list every device.
+const KNOWN='bnames';
+function knownNames(){try{return JSON.parse(localStorage.getItem(KNOWN)||'[]').filter(n=>typeof n==='string'&&n)}catch(e){return[]}}
+function remember(n){if(n)try{localStorage.setItem(KNOWN,JSON.stringify([...new Set([n,...knownNames()])].slice(0,8)))}catch(e){}}
+const usual=n=>ALLOWED_PREFIXES.some(p=>(n||'').startsWith(p));
+function choices(all){
+  if(all)return{acceptAllDevices:true,optionalServices:[SVC]};
+  return{filters:[...ALLOWED_PREFIXES.map(p=>({namePrefix:p})),{services:[SVC]},...knownNames().map(n=>({name:n}))],optionalServices:[SVC]};
+}
+async function openBms(d){
+  if(NATIVE)return new Promise((ok,no)=>{link={d,ok,no};NATIVE.connect(d.id)});
+  const srv=await d.gatt.connect(),sv=await srv.getPrimaryService(SVC);
+  const n=await sv.getCharacteristic(NOTIFY),w=await sv.getCharacteristic(WRITE);
+  n.addEventListener('characteristicvaluechanged',onNotify);
+  await n.startNotifications();
+  return w;
+}
+const onNotify=e=>onData(e.target.value);
+async function connect(all){
+  if(!navigator.bluetooth){status('This browser has no Bluetooth support. Open the page in Chrome or Edge.');return}
+  let d;
+  try{d=await navigator.bluetooth.requestDevice(choices(all))}
+  catch(e){
+    if(e.name==='NotFoundError'){status(all?'No device selected.':'No battery selected. Is yours missing from the list?');$('more').hidden=false}
+    else status(e.name==='SecurityError'?'Bluetooth is blocked here. Open the page directly in Chrome or Edge.':'Could not search: '+e.message);
+    return;
+  }
+  use(d);
+}
+async function use(d){
+  const name=d.name||'BMS';
+  if(/^JK/i.test(name)){status('Found '+name+'. JK BMS support is not in this version yet.');return}
+  stop();S={};rx=[];hist.length=0;$('more').hidden=true;
+  // The first try often fails on Android, so try up to three times before giving up.
+  let w=null,err=null;const mine=++run;
+  for(let t=1;t<=3&&!w;t++){
+    status(t===1?'Connecting to '+name+'…':'Connecting to '+name+'… (try '+t+' of 3)');
+    const go=openBms(d);go.catch(()=>{});
+    try{w=await Promise.race([go,sleep(12000).then(()=>{throw new Error('no answer')})])}
+    catch(e){err=e;try{d.gatt.disconnect()}catch(x){}if(mine!==run)return;if(/no services|not found/i.test(e.message)||e.name==='NotFoundError')break;if(t<3)await sleep(700)}
+    if(mine!==run){try{d.gatt.disconnect()}catch(x){}return}
+  }
+  if(!w){
+    status(/no services|not found/i.test(err.message)||err.name==='NotFoundError'?name+' is not a Daly BMS, or it does not answer like one.':
+      'Could not connect to '+name+'. Close the Daly app and any other phone that uses this battery, go closer and try again. ('+err.message+')');
+    $('more').hidden=!!NATIVE;return;
+  }
+  dev=d;wch=w;bkey='bname:'+d.id;showName();remember(d.name);used(d);
+  if(!d.inowerWatched){d.inowerWatched=true;d.addEventListener('gattserverdisconnected',()=>{if(dev===d){const q=waiting();stop();status(q?'Connection lost before the BMS confirmed. Check by hand that the switch worked.':'Disconnected. Tap Connect to reconnect.')}})}
+  if(!d.gatt.connected){stop();status('The connection to '+name+' was lost at once. Go closer and try again.');return}
+  live=true;setBtns();status('Connected to '+name);
+  const id=++run;poll(id);
+  setTimeout(()=>{if(id===run&&S.v==null)status('Connected to '+name+', but it is not sending readings. Please tell INOWER this name.')},8000);
+  if(!usual(d.name))$('newname').textContent='This battery uses the Bluetooth name "'+name+'". Please tell INOWER, so it is added to the list.';
+  $('newname').hidden=!!NATIVE||usual(d.name);
+}
+
+function stop(){
+  run++;live=false;
+  try{if(dev&&dev.gatt.connected)dev.gatt.disconnect()}catch(e){}
+  dev=null;wch=null;S={};$('newname').hidden=true;clearSwitches();setBtns();render();
+}
+function setBtns(){put('conn',live?'Disconnect':'Connect');document.body.classList.toggle('live',live)}
+
+// ---- battery list (Android app only) ----
+let link=null,devs=new Map(),showAll=false,scanning=false,needs=null;
+const USED='bused';
+function usedList(){try{return JSON.parse(localStorage.getItem(USED)||'[]').filter(x=>x&&x.id)}catch(e){return[]}}
+function used(d){if(NATIVE)try{localStorage.setItem(USED,JSON.stringify([{id:d.id,name:d.name||''},...usedList().filter(x=>x.id!==d.id)].slice(0,20)))}catch(e){}}
+const ownName=id=>{try{return localStorage.getItem('bname:'+id)||''}catch(e){return''}};
+const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+// one battery as the rest of the app expects it, the same shape as a Web Bluetooth device
+function nativeDevice(id,name){
+  const d=new EventTarget();d.id=id;d.name=name;
+  d.gatt={connected:false,disconnect(){link=null;NATIVE.disconnect();if(d.gatt.connected){d.gatt.connected=false;d.dispatchEvent(new Event('gattserverdisconnected'))}}};
+  return d;
+}
+// everything the Android side reports arrives here
+window.inowerEvent=(e,x)=>{
+  if(e==='data'){const b=new Uint8Array(x.hex.length/2);for(let k=0;k<b.length;k++)b[k]=parseInt(x.hex.substr(k*2,2),16);onData(new DataView(b.buffer));return}
+  if(e==='found'){const o=devs.get(x.id)||{id:x.id};Object.assign(o,{name:x.name||o.name||'',rssi:x.rssi,daly:o.daly||x.daly});devs.set(x.id,o);drawList();return}
+  if(e==='scan'){scanning=x.on;if(x.on)needs=null;else if(x.error)needs={what:'error',code:x.error};drawList();return}
+  if(e==='need'){scanning=false;needs=x;drawList();return}
+  const l=link;if(!l)return;
+  if(e==='ready'){l.d.gatt.connected=true;l.ok({writeValueWithoutResponse:async b=>{if(!l.d.gatt.connected)throw new Error('not connected');NATIVE.write(hex(b))}})}
+  if(e==='failed'){link=null;const r=new Error(x.text||'no connection');r.name=x.why==='notdaly'?'NotFoundError':'NetworkError';l.no(r)}
+  if(e==='closed'){link=null;if(l.d.gatt.connected){l.d.gatt.connected=false;l.d.dispatchEvent(new Event('gattserverdisconnected'))}}
+};
+function openList(){devs=new Map();showAll=false;needs=null;scanning=true;$('list').hidden=false;$('app').inert=true;drawList();NATIVE.scan()}
+function closeList(){NATIVE.stopScan();scanning=false;$('list').hidden=true;$('app').inert=false}
+window.inowerBack=()=>{if(!$('list').hidden){closeList();return true}if(!$('nameform').hidden){editName(false);return true}return false};
+const HELP={
+  permission:['Inower needs your permission to find the battery. Android calls it "Nearby devices", or "Location" on older phones.','Allow'],
+  forever:['Inower is not allowed to search for Bluetooth devices. Open the settings, tap Permissions and allow "Nearby devices", or "Location" on older phones.','Open settings'],
+  bluetooth:['Bluetooth is off.','Turn on Bluetooth'],
+  location:['On this Android version, Location must be on while the app searches for Bluetooth devices.','Turn on Location'],
+  unsupported:['This phone has no Bluetooth Low Energy, so it cannot reach the battery.',''],
+  error:['The search could not start. Wait half a minute and try again.','']};
+function drawList(){
+  const mine=usedList().map(x=>x.id),all=[...devs.values()],ok=d=>mine.includes(d.id)||d.daly||usual(d.name);
+  // rows keep their place while the list is open, so a tap never lands on the wrong battery; known batteries come first
+  const show=all.filter(d=>showAll||ok(d)).sort((a,b)=>(mine.includes(b.id)-mine.includes(a.id))||(ok(b)-ok(a)));
+  const h=needs?HELP[needs.what==='permission'&&needs.forever?'forever':needs.what]||HELP.error:null;
+  put('listmsg',h?h[0]:scanning?(show.length?'Tap your battery. Still searching…':'Searching for batteries near you…'):show.length?'Tap your battery to connect.':'No battery found. Check that it is switched on and close to you, and that no other phone or app is connected to it.');
+  $('listmsg').classList.toggle('busy',scanning&&!h);
+  $('listfix').hidden=!(h&&h[1]);if(h)put('listfix',h[1]);
+  $('listagain').hidden=scanning||!!(h&&h[1])||!!(needs&&needs.what==='unsupported');
+  $('listall').hidden=showAll||!!h;
+  const ul=$('listul');
+  for(const li of [...ul.children])if(!show.some(d=>d.id===li.dataset.id))li.remove();
+  show.forEach((d,k)=>{
+    let li=[...ul.children].find(c=>c.dataset.id===d.id);
+    if(!li){li=document.createElement('li');li.dataset.id=d.id;li.innerHTML='<button class="dev"><span class="dt"><b></b><small></small></span><span class="sig"><i></i><i></i><i></i><i></i></span></button>';
+      li.firstChild.onclick=()=>{const q=devs.get(d.id);closeList();use(nativeDevice(q.id,q.name))}}
+    if(ul.children[k]!==li)ul.insertBefore(li,ul.children[k]||null);
+    const own=ownName(d.id),n=d.name||'No name',[b,sm]=[li.querySelector('b'),li.querySelector('small')],g=d.rssi>=-62?4:d.rssi>=-74?3:d.rssi>=-86?2:1,t=(own?n+', ':'')+d.id+(mine.includes(d.id)?', used before':'');
+    if(b.textContent!==(own||n))b.textContent=own||n;if(sm.textContent!==t)sm.textContent=t;
+    const sig=li.querySelector('.sig');sig.dataset.g=g;sig.setAttribute('role','img');sig.setAttribute('aria-label',['','Very weak','Weak','Good','Strong'][g]+' signal');
+  });
+}
+$('listx').onclick=closeList;$('listagain').onclick=()=>{needs=null;scanning=true;drawList();NATIVE.scan()};$('listall').onclick=()=>{showAll=true;drawList()};
+$('listfix').onclick=()=>{const w=needs&&needs.what;if(w==='location')NATIVE.settings('location');else if(w==='permission'&&needs.forever)NATIVE.settings('app');else{needs=null;scanning=true;drawList();NATIVE.scan()}};
+$('list').onclick=e=>{if(e.target===$('list'))closeList()};
+
+// ---- charging and discharging switches ----
+// The button shows On or Off only as the BMS reports it. After a tap it stays in the waiting colour until the BMS
+// confirms. The command is sent again about every second, and after WAIT milliseconds without a confirmation the
+// button goes back to what the BMS reports and a warning appears.
+const MOS={chg:0xDA,dis:0xD9},NAME={chg:'Charging',dis:'Discharging'},WAIT=5000,armed={},pend={};let warn='';
+const waiting=()=>!!(pend.chg||pend.dis);
+function clearSwitches(){for(const k of ['chg','dis']){clearTimeout(armed[k]);armed[k]=null;delete pend[k]}warn=''}
+function confirmed(k){
+  const on=pend[k].on,t=NAME[k]+' is '+(on?'on':'off')+', confirmed by the BMS';
+  delete pend[k];status(t);
+  setTimeout(()=>{if(live&&dev&&$('status').textContent===t)status('Connected to '+(dev.name||'BMS'))},6000);
+}
+function failed(k,why){
+  const on=pend[k].on;delete pend[k];
+  const t=warn=why+NAME[k]+' did not switch '+(on?'on':'off')+'. Try again'+(k==='dis'&&!on?', or cut the power by hand':'')+'.';
+  render();setTimeout(()=>{if(warn===t){warn='';render()}},15000);
+}
+async function setMos(k){
+  if(!live||S[k]==null||pend[k])return;
+  const on=!S[k];warn='';
+  if(!on&&!armed[k]){armed[k]=setTimeout(()=>{armed[k]=null;render()},4000);render();return}
+  clearTimeout(armed[k]);armed[k]=null;
+  const p=pend[k]={on},end=Date.now()+WAIT;render();
+  try{
+    for(let n=0;pend[k]===p&&Date.now()<end;n++){
+      if(n%5===0){await send(frame(MOS[k],on?1:0));await sleep(150)}
+      if(pend[k]!==p)break;
+      await send(frame(0x93));await sleep(200);
+    }
+    if(pend[k]===p)failed(k,'');
+  }catch(e){if(pend[k]===p)failed(k,'The command could not be sent. ')}
+}
+
+// ---- history, time estimate and curve ----
+const hist=[];let metric='p';
+function sample(){
+  if(S.v==null||S.i==null||S.soc==null)return false;
+  const n=Date.now(),l=hist[hist.length-1];
+  if(l&&n-l.t<1000)return false;
+  hist.push({t:n,i:S.i,p:S.v*S.i,r:S.soc});
+  if(hist.length>900)hist.shift();
+  return true;
+}
+// Time to full, or time the charge lasts: amp-hours to go divided by the average current.
+// Charging uses the last minute. Riding uses the last five minutes and counts short stops and braking,
+// so the time does not jump at every traffic light. A long stop or a charge starts a new average.
+function timeLeft(){
+  if(S.soc==null||S.i==null||!S.rem||S.soc<1)return null;
+  const chg=S.i>=.3,have=S.rem/1000,size=have*100/S.soc,n=Date.now();
+  if(chg&&S.soc>=99.5)return{full:true};
+  if(size<2||size>2000)return null;
+  let sum=0,c=0,gap=0,gs=0,back=0;
+  for(let k=hist.length-1;k>=0&&n-hist[k].t<=(chg?60000:300000);k--){
+    const i=hist[k].i;
+    if(chg?i>=.3:i<=-.3){sum+=i+gs;c+=1+gap;gap=gs=back=0}
+    else{gap++;gs+=i;back=i>=.3?back+1:0;if(gap>(chg?5:60)||back>5)break}
+  }
+  const avg=c<5?0:Math.abs(sum/c);if(avg<1)return null;
+  let m=(chg?size-have:have)/avg*60;
+  if(m>48*60)return null;
+  m=m>30?Math.round(m/5)*5:Math.max(1,Math.round(m));
+  const h=Math.floor(m/60),r=m%60;
+  return{chg,txt:h?h+' h'+(r?' '+r+' min':''):r+' min'};
+}
+function chart(){
+  const el=$('chart');
+  if(hist.length<2){el.innerHTML='<p>The curve appears a few seconds after you connect.</p>';$('leg').innerHTML='';put('span','');return}
+  const W=el.clientWidth||350,H=root.dataset.look==='3'?138:150,k=metric,val=hist.map(h=>h[k]),big=Math.max(...val),small=Math.min(...val);
+  let mx=100,mn=0;
+  if(k!=='r'){const m=k==='p'?50:1;mx=Math.max(big*1.08,small<-m?0:m);mn=Math.min(small*1.08,big>m?0:-m);mx=Math.max(mx,0);mn=Math.min(mn,0)}
+  const t0=hist[0].t,span=Math.max(hist[hist.length-1].t-t0,1000);
+  const X=t=>((t-t0)/span*W).toFixed(1),Y=v=>(4+(mx-v)/(mx-mn)*(H-8)).toFixed(1),z=Y(0);
+  const line=hist.map(h=>X(h.t)+' '+Y(h[k])).join('L'),area=`M0 ${z}L${line}L${W} ${z}Z`,thin=root.dataset.look==='3'?'':1;
+  const name=k==='p'?'Power':k==='i'?'Current':unit==='km'?'Range':'Charge',u=k==='p'?' W':k==='i'?' A':unit==='km'?' km':'%',dg=k==='i'?1:0;
+  const body=k==='r'?`<path class="ar r" d="${area}"/><path class="ln r" d="M${line}"/>`:
+    `<g clip-path="url(#ca)"><path class="ar c" d="${area}"/>${thin&&`<path class="ln c" d="M${line}"/>`}</g><g clip-path="url(#cb)"><path class="ar u" d="${area}"/>${thin&&`<path class="ln u" d="M${line}"/>`}</g>`;
+  el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${name} over time"><defs><clipPath id="ca"><rect width="${W}" height="${z}"/></clipPath><clipPath id="cb"><rect y="${z}" width="${W}" height="${(H-z).toFixed(1)}"/></clipPath></defs>${body}<path class="ax" d="M0 ${z}H${W}"/></svg>`;
+  put('span',span<120000?'last '+Math.round(span/1000)+' s':'last '+Math.round(span/60000)+' min');
+  const lim=k==='p'?15:.3,part=(c,t)=>`<span><i style="background:var(--${c})"></i>${t}</span>`;
+  $('leg').innerHTML=k==='r'?`<span>From ${Math.round(val[0])}${u} to ${Math.round(val[val.length-1])}${u}</span>`:
+    (big>=lim?part('chg',`Charging, peak ${big.toFixed(dg)}${u}`):'')+(small<=-lim?part('use',`Using, peak ${Math.abs(small).toFixed(dg)}${u}`):'')||'<span>No current yet</span>';
+}
+document.querySelectorAll('#metrics button').forEach(b=>b.onclick=()=>{metric=b.dataset.m;document.querySelectorAll('#metrics button').forEach(x=>x.setAttribute('aria-pressed',x===b));chart()});
+
+// ---- the two battery drawings: built once, then only updated, so the movement never restarts ----
+function sportSVG(id){
+  // ten bars stacked from the bottom up, one for every 10 km
+  const bars=[1,2,3,4,5,6,7,8,9].map(k=>`M12 ${(194-16.4*k).toFixed(1)}h326`).join('');
+  const n=c=>`<text class="${c}" x="175" y="155" text-anchor="middle"><tspan class="bn"></tspan><tspan class="bu" dx="8"></tspan></text>`;
+  return `<svg class="b1" viewBox="0 0 350 206" role="img"><defs><clipPath id="${id}c"><rect x="12" y="30" width="326" height="164" rx="5"/></clipPath><clipPath id="${id}f"><rect y="30" width="350" height="400"/></clipPath></defs>`+
+  `<rect x="42" y="1" width="62" height="24" rx="4" fill="#e1141e"/><path d="M67 10.5h12M73 4.5v12" stroke="#fff" stroke-width="3"/><rect class="neg" x="246" y="1" width="62" height="24" rx="4"/><path class="negk" d="M271 10.5h12"/>`+
+  `<rect class="case" x="2" y="20" width="346" height="184" rx="13"/><g clip-path="url(#${id}c)"><rect class="emp" x="12" y="30" width="326" height="164"/><path class="sep" d="${bars}"/>${n('out')}`+
+  `<g class="mv" clip-path="url(#${id}f)"><g class="st0"><rect class="lvl" y="30" width="350" height="164"/><path class="sep2" d="${bars}"/><rect class="sh" y="194" width="350" height="24"/>${n('in')}</g></g></g></svg>`;
+}
+function dashSVG(id){
+  const c=(t,r)=>{const a=t*Math.PI/180;return (195+r*Math.sin(a)).toFixed(1)+' '+(178-r*Math.cos(a)).toFixed(1)};
+  let t1='',t2='';for(let k=-20;k<=20;k++){if(!k)continue;k%5?t1+=`M${c(k*6.25,130)}L${c(k*6.25,137)}`:t2+=`M${c(k*6.25,126)}L${c(k*6.25,137)}`}
+  return `<svg class="d3" viewBox="0 0 390 352" role="img"><defs><linearGradient id="${id}b" x2="0" y2="1"><stop offset="0" style="stop-color:var(--bz1)"/><stop offset="1" style="stop-color:var(--bz2)"/></linearGradient><clipPath id="${id}c"><rect x="118" y="133" width="154" height="86" rx="4"/></clipPath></defs>`+
+  `<circle cx="195" cy="178" r="174" fill="url(#${id}b)"/><circle cx="195" cy="178" r="170" style="fill:var(--face)"/>`+
+  `<path class="trk" d="M72.1 264A150 150 0 1 1 317.9 264"/><path class="ac" pathLength="100" d="M195 28A150 150 0 0 1 317.9 264"/><path class="au" pathLength="100" d="M195 28A150 150 0 0 0 72.1 264"/>`+
+  `<path class="t1" d="${t1}"/><path class="t2" d="${t2}"/><path class="t0" d="M195 20V36"/><path class="ptr" d="M195 16L201.500 46H188.500Z"/>`+
+  `<text class="pw" x="195" y="88">--</text><text class="sx non" x="195" y="106"></text>`+
+  `<rect x="131" y="113" width="36" height="16" rx="3" fill="#e1141e"/><path d="M144 120.5h10M149 115.5v10" stroke="#fff" stroke-width="2"/><rect class="neg" x="223" y="113" width="36" height="16" rx="3"/><path class="negk" d="M236 120.5h10"/>`+
+  `<rect class="case" x="112.5" y="127.5" width="165" height="97" rx="9"/><g clip-path="url(#${id}c)"><rect class="emp" x="118" y="133" width="154" height="86"/><g class="up"><rect class="lvl" x="118" y="133" width="154" height="86"/><rect class="sh" x="118" y="201" width="154" height="18"/></g></g>`+
+  `<text class="bt" x="195" y="204"><tspan class="bn"></tspan><tspan class="bu" dx="5"></tspan></text>`+
+  `<text class="tl" x="195" y="252"></text><text class="tv" x="195" y="280"></text><text class="e use" x="100" y="294">Using</text><text class="e chg" x="290" y="294">Charging</text></svg>`;
+}
+const set=(e,t)=>{if(e.textContent!==t)e.textContent=t};
+// dy: how far the two dashes drop so they sit level with the middle of "km" (or "%") in each font
+function level(svg,o,dy){
+  const p=o.soc==null?0:Math.max(0,Math.min(100,o.soc));
+  svg.style.setProperty('--lv',p<20?'var(--bad)':p<50?'var(--warn)':'var(--good)');
+  const n=o.soc==null?'--':String(Math.round(p)),d=o.soc==null?dy[o.unit==='km'?0:1]:0;
+  svg.querySelectorAll('.bn').forEach(e=>{set(e,n);e.setAttribute('dy',d)});
+  svg.querySelectorAll('.bu').forEach(e=>{set(e,o.unit);e.setAttribute('dy',-d)});
+  svg.classList.toggle('chgon',o.soc!=null&&o.dir>0);svg.classList.toggle('lowon',o.soc!=null&&p<20);
+  svg.setAttribute('aria-label','Battery '+(o.soc==null?'level unknown':n+(o.unit==='km'?' kilometres of range':' percent charge')));
+  return p;
+}
+function drawSport(svg,o){
+  const y=164*(1-level(svg,o,[19.4,15.3])/100);
+  svg.querySelector('.mv').style.transform=`translateY(${y.toFixed(1)}px)`;
+  svg.querySelector('.st0').style.transform=`translateY(${(-y).toFixed(1)}px)`;
+}
+function drawDash(svg,o){
+  const p=level(svg,o,[15,12.6]),q=s=>svg.querySelector(s),w=o.w||0,f=Math.max(-1,Math.min(1,w>0?w/DIAL.charge:w/DIAL.use));
+  q('.up').style.transform=`translateY(${(86*(1-p/100)).toFixed(1)}px)`;
+  const b=q('.bt');b.classList.toggle('w3',o.soc!=null&&Math.round(p)>99);b.classList.toggle('non',o.soc==null);
+  q('.ac').style.strokeDasharray=`${(Math.max(0,f)*100).toFixed(1)} 100`;q('.au').style.strokeDasharray=`${(Math.max(0,-f)*100).toFixed(1)} 100`;
+  q('.ptr').style.transform=`rotate(${(125*f).toFixed(1)}deg)`;
+  set(q('.pw'),o.w==null?'--':Math.abs(Math.round(o.w))+' W');
+  const s=q('.sx');set(s,o.state);s.setAttribute('class','sx '+(o.dir>0?'chg':o.dir<0?'use':'non'));
+  set(q('.tl'),o.time?(o.time.full?'':o.time.chg?'Full in about':'Lasts about'):'');set(q('.tv'),o.time?(o.time.full?'Full':o.time.txt):'');
+}
+$('batt1').innerHTML=sportSVG('s');$('dial3').innerHTML=dashSVG('d');
+
+// ---- battery name ----
+const DEF_NAME='My battery';let bkey='bname';
+function getName(){try{return localStorage.getItem(bkey)||localStorage.getItem('bname')||DEF_NAME}catch(e){return DEF_NAME}}
+function showName(){const n=getName();put('bnm',n);$('bnm').classList.toggle('long',n.length>13)}
+function editName(on){$('nameform').hidden=!on;$('namerow').hidden=$('unit').hidden=on;if(on){const i=$('nameinput');i.value=getName();i.focus();i.select()}else $('brename').focus()}
+$('brename').onclick=()=>editName(true);
+$('namecancel').onclick=()=>editName(false);
+$('nameinput').onkeydown=e=>{if(e.key==='Escape')editName(false)};
+$('nameform').onsubmit=e=>{e.preventDefault();const n=$('nameinput').value.trim().slice(0,24)||DEF_NAME;try{localStorage.setItem(bkey,n);localStorage.setItem('bname',n)}catch(x){}showName();editName(false)};
+
+// ---- range or charge, and the look ----
+function setUnit(u){
+  unit=u;try{localStorage.setItem('unit',u)}catch(e){}
+  document.querySelectorAll('#unit button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===u));
+  put('mr',u==='km'?'Range':'Charge');render();chart();
+}
+document.querySelectorAll('#unit button').forEach(b=>b.onclick=()=>setUnit(b.dataset.u));
+function setLook(l,save){
+  root.dataset.look=l;if(save)try{localStorage.setItem('look',l)}catch(e){}
+  document.querySelectorAll('.lookseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===l));
+  tint();render();chart();
+}
+const tint=()=>{const c=getComputedStyle(root).getPropertyValue('--bg').trim();document.querySelector('meta[name="theme-color"]').content=c;if(NATIVE)NATIVE.tint(c,root.dataset.mode==='dark')};
+new MutationObserver(tint).observe(root,{attributes:true,attributeFilter:['data-mode']});
+function openPick(on){$('pick').hidden=!on;$('app').inert=on;if(on)$('pickh').focus()}
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const first=!$('pick').hidden;setLook(b.dataset.pick,true);if(first){openPick(false);scrollTo(0,0)}});
+
+function render(){
+  if(sample())chart();
+  const dir=S.i==null?null:Math.abs(S.i)<.3?0:S.i>0?1:-1,w=S.v!=null&&S.i!=null?S.v*S.i:null,time=timeLeft();
+  const o={soc:S.soc==null||isNaN(S.soc)?null:S.soc,unit,dir,w,time,state:dir==null?'No data yet':dir>0?'Charging':dir<0?'Using':'Idle'};
+  drawSport($('batt1').firstChild,o);drawDash($('dial3').firstChild,o);
+  put('st1',o.state);$('st1').className=dir>0?'chg':dir<0?'use':'';
+  put('tm1',!time?'':time.full?'Full':(time.chg?'Full in about ':'Lasts about ')+time.txt);
+  put('v',num(S.v,1));put('i',num(S.i,Math.abs(S.i)>=99.95?0:1));put('p',num(w,0));
+  const t=(S.temps||[]).filter(x=>x!=null),hot=t.length?Math.max(...t):S.tmax;
+  put('t',hot==null?'--':num(hot,0)+'°');
+  for(const k of ['chg','dis']){
+    const b=$('t'+k),on=S[k],arm=!!armed[k],w=pend[k];
+    b.setAttribute('aria-checked',!!on);b.setAttribute('aria-busy',!!w);b.disabled=!live||on==null;
+    b.className='sw'+(on==null?'':w?' wait':arm?' arm':on?' on':' off');
+    put('n'+k,w?(w.on?'Turning on':'Turning off'):arm?'Turn off?':NAME[k]);put('l'+k,on==null?'--':w?'Wait…':arm?'Tap again':on?'On':'Off');
+  }
+  const a=['chg','dis'].find(k=>armed[k]);
+  put('swnote',warn||(a?`Tap the ${NAME[a].toLowerCase()} switch again within 4 seconds to turn it off.`:waiting()?'Waiting for the BMS to confirm.':!live?'Connect to your battery to use the switches.':S.dis===false?'Discharging is off, so the load has no power.':'Turning discharging off cuts power to the load.'));
+  $('swnote').classList.toggle('bad',!!warn);
+  const fl=S.gotFaults?S.faults:null,bar=$('alarm'),msg=fl&&fl.length?fl.join('. '):'';
+  bar.hidden=!msg;put('alarm',msg);$('ok').hidden=!fl||!!msg;
+  put('a',fl?String(fl.length):'--');$('a').style.color=fl?(msg?'var(--off)':'var(--chgt)'):'';
+}
+
+$('conn').onclick=()=>live?(stop(),status('Disconnected')):NATIVE?openList():connect(false);
+$('more').onclick=()=>connect(true);
+$('tchg').onclick=()=>setMos('chg');$('tdis').onclick=()=>setMos('dis');
+if(NATIVE)$('webnote').hidden=true;
+else if(!navigator.bluetooth)status('Bluetooth is not available in this browser. Open the page in Chrome or Edge.');
+new ResizeObserver(()=>{const w=$('chart').clientWidth;if(w!==chart.w){chart.w=w;chart()}}).observe($('chart'));
+setUnit(unit);showName();setLook(root.dataset.look,false);
+if(APP.testing){
+  const demo={soc:78,unit:'km',dir:1,w:660,time:{chg:true,txt:'1 h 45 min'},state:'Charging'};
+  for(const [id,svg,fn] of [['card1',sportSVG('p1'),drawSport],['card3',dashSVG('p3'),drawDash]]){$(id).insertAdjacentHTML('afterbegin',svg);const s=$(id).firstChild;fn(s,demo);s.classList.remove('chgon');s.removeAttribute('role');s.removeAttribute('aria-label');s.setAttribute('aria-hidden','true')}
+  if(!APP.chosen)openPick(true);
+}else $('looks').hidden=true;
+setTimeout(()=>{const s=$('splash');if(s)s.remove()},2200);
+if('serviceWorker' in navigator&&!NATIVE)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
