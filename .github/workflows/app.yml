@@ -25,8 +25,9 @@ jobs:
         run: |
           [ "$(cat result/status.txt)" = ok ] || exit 0
           # the tester version, signed with a throwaway key only for this virtual phone
-          B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); $B/zipalign -f -p 4 result/app-release-unsigned.apk /tmp/a.apk && $B/apksigner sign --ks ~/.android/debug.keystore --ks-pass pass:android --out /tmp/tester.apk /tmp/a.apk
-          bash try/phone.sh 35 try-result /tmp/v
+          keytool -genkeypair -keystore /tmp/try.jks -storepass throwaway -alias a -keyalg RSA -validity 30 -dname CN=try 2>/dev/null
+          B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); $B/zipalign -f -p 4 result/app-release-unsigned.apk /tmp/a.apk && $B/apksigner sign --ks /tmp/try.jks --ks-pass pass:throwaway --out /tmp/tester.apk /tmp/a.apk
+          export PATH=$ANDROID_HOME/platform-tools:$PATH; bash try/phone.sh 35 try-result /tmp/v
           timeout 1200 /tmp/v/bin/python try/e2e.py app/build/outputs/apk/debug/app-debug.apk /tmp/tester.apk || true
       - name: Save the results on this branch
         if: always()
@@ -44,7 +45,7 @@ jobs:
         run: |
           mkdir -p old-result; chmod +x gradlew
           ./gradlew --no-daemon assembleDebug > old-result/build.log 2>&1 || exit 0
-          bash try/phone.sh 30 old-result /tmp/v
+          export PATH=$ANDROID_HOME/platform-tools:$PATH; bash try/phone.sh 30 old-result /tmp/v
           OUT=old-result timeout 600 /tmp/v/bin/python try/old.py app/build/outputs/apk/debug/app-debug.apk || true
       - name: Save the results on this branch
         if: always()

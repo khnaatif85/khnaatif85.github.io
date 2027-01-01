@@ -107,6 +107,7 @@ public class OldPhonesTest {
     }
 
     @Test
+    @Config(sdk = {26, 27, 28, 29, 30, 31}) // the simulator has no Bluetooth connections below Android 8
     public void asksSearchesConnectsReadsAndSwitches() throws Exception {
         locationOn(false);
         bt.scan();

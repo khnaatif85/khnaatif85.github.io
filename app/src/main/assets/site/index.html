@@ -657,7 +657,7 @@ const tint=()=>{
   document.querySelector('meta[name="theme-color"]').content=c;
   if(!NATIVE)return;
   const p=(c.length===4?c.replace(/[^#]/g,'$&$&'):c).match(/\w\w/g).map(x=>parseInt(x,16)),hexOf=k=>'#'+p.map(x=>Math.round(x*k).toString(16).padStart(2,'0')).join('');
-  NATIVE.bars(hexOf(open?.38:1),d||open,hexOf(1),d);
+  if(NATIVE.bars)NATIVE.bars(hexOf(open?.38:1),d||open,hexOf(1),d);else NATIVE.tint(hexOf(1),d);// 2.0.0 has one colour for both bars
 };
 new MutationObserver(tint).observe(root,{attributes:true,attributeFilter:['data-mode']});
 function openPick(on){$('pick').hidden=!on;$('app').inert=on;if(on)$('pickh').focus()}

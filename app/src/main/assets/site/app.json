@@ -1,8 +1,8 @@
 {
- "version": 7,
+ "version": 8,
  "app": 2,
  "files": {
-  "index.html": "b2dd0d56ea510f777d59eb1de01982eb80ebbd8741dfe89fb9684cc25437f83c",
+  "index.html": "cc5fe8a9bb9824fce478f710303e8c8e2977c6d753b58c24478ebb7b6d8a7027",
   "logo.png": "1eaae0cd28d452eee3d9ef4f2bb107e6c62063a5c27fac67b8ad991e6ec37cdb",
   "logo-dark.png": "d16ecc69be5ce5fbe4619590c1c69dea989cb3ec8de29fb191996caa8058e070",
   "fonts/exo2-500.woff2": "78b3f89f94236f0298cbb49ef6839627430f3aac63a00c75f468a60477742e03",
