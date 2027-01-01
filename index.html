@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>INOWER LFP</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0E6B5C">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF0EC;--ink:#17211E;--mute:#5C6A65;--accent:#0E6B5C;--warn:#C77700;--bad:#C62F26;--good:#1B8A4B;--bar:#CBD3CD;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1614;--ink:#E6EEEA;--mute:#93A39C;--accent:#4FD1B0;--warn:#F0A63A;--bad:#FF6B5E;--good:#5BD98C;--bar:#26332E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1614;--ink:#E6EEEA;--mute:#93A39C;--accent:#4FD1B0;--warn:#F0A63A;--bad:#FF6B5E;--good:#5BD98C;--bar:#26332E;color-scheme:dark}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Barlow,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 18px 40px}
+.num,h1,h2{font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;font-weight:600;font-variant-numeric:tabular-nums}
+h1{font-size:24px;line-height:1;margin:0 0 4px}
+h2{font-size:17px;margin:0 0 10px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.acts{display:flex;gap:8px}
+.lbl{color:var(--mute);font-size:14px}
+.btn{font:500 15px Barlow,Arial,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{margin:28px 0 0}
+.soc{font-size:92px;line-height:.9;letter-spacing:-.02em}
+.soc small{font-size:36px;color:var(--mute);margin-left:4px}
+.bar{height:10px;background:var(--bar);border-radius:5px;overflow:hidden;margin:12px 0 8px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .6s}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 32px}
+.row3 .num{font-size:36px;line-height:1.05}
+.cells{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(20px,1fr);gap:4px;height:200px;overflow-x:auto;overflow-y:hidden}
+.c{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%}
+.col{flex:1;width:100%;background:var(--bar);border-radius:3px;display:flex;align-items:flex-end;overflow:hidden}
+.col b{display:block;width:100%;background:var(--accent);transition:height .5s}
+.c.lo .col b{background:var(--warn)}.c.hi .col b{background:var(--good)}
+.c span{writing-mode:vertical-rl;font-size:11px;color:var(--mute);height:34px;font-variant-numeric:tabular-nums}
+.sec{margin:0 0 32px}
+dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+dt{color:var(--mute)}dd{margin:0;text-align:right;font-weight:500}
+.ok{color:var(--good)}.bad{color:var(--bad);margin:0 0 4px;font-weight:500}
+.note{color:var(--mute);font-size:13px;margin-top:8px}
+.sw{display:flex;justify-content:space-between;align-items:center;min-height:48px}
+.tog{position:relative;width:56px;height:32px;border-radius:16px;border:0;padding:0;background:var(--bar);cursor:pointer;transition:background .2s}
+.tog::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--mute);transition:transform .2s,background .2s}
+.tog[aria-checked="true"]{background:var(--accent)}
+.tog[aria-checked="true"]::after{transform:translateX(24px);background:var(--bg)}
+.tog:disabled{opacity:.45;cursor:not-allowed}
+.tog.armed{outline:2px solid var(--warn);outline-offset:2px}
+.seg{display:flex;gap:6px;margin:0 0 10px}
+.seg button{font:500 14px Barlow,Arial,sans-serif;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--mute);background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.g{stroke:var(--mute);stroke-width:1;opacity:.3}.z{stroke:var(--ink);stroke-width:1.2}
+.ln{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.tx{fill:var(--mute);font:11px Barlow,Arial,sans-serif}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div><h1>INOWER LFP</h1><div class="lbl" id="status" role="status">Not connected</div></div>
+  <div class="acts"><button class="btn" id="conn">Connect</button><button class="btn alt" id="demo">Try demo</button></div>
+</header>
+
+<section class="hero" aria-label="Range">
+  <div class="num soc"><span id="soc">–</span><small>km</small></div>
+  <div class="bar"><i id="socbar"></i></div>
+  <div id="state" class="lbl">No data yet</div>
+</section>
+
+<section class="row3" aria-label="Pack readings">
+  <div><div class="num" id="v">–</div><div class="lbl">Volts</div></div>
+  <div><div class="num" id="i">–</div><div class="lbl">Amps</div></div>
+  <div><div class="num" id="p">–</div><div class="lbl">Watts</div></div>
+</section>
+
+<section class="sec">
+  <h2>Charge and discharge curve</h2>
+  <div class="seg" role="group" aria-label="Chart metric"><button data-m="p" aria-pressed="true">Power</button><button data-m="i" aria-pressed="false">Current</button><button data-m="r" aria-pressed="false">Range</button></div>
+  <div id="chart"><p class="lbl">Connect to your BMS or try the demo to draw the curve.</p></div>
+  <div class="note" id="chartnote"></div>
+</section>
+
+<section class="sec">
+  <h2>Pack details</h2>
+  <dl>
+    <dt>Temperature</dt><dd id="temp">–</dd>
+    <dt>Charge MOSFET</dt><dd id="chg">–</dd>
+    <dt>Discharge MOSFET</dt><dd id="dis">–</dd>
+    <dt>Remaining capacity</dt><dd id="rem">–</dd>
+    <dt>Charge cycles</dt><dd id="cyc">–</dd>
+  </dl>
+</section>
+
+<section class="sec">
+  <h2>Controls</h2>
+  <div class="sw"><span>Charging</span><button class="tog" id="tchg" role="switch" aria-checked="false" aria-label="Charging" disabled></button></div>
+  <div class="sw"><span>Discharging</span><button class="tog" id="tdis" role="switch" aria-checked="false" aria-label="Discharging" disabled></button></div>
+  <div class="note" id="swnote">Connect to your BMS to use the switches.</div>
+</section>
+
+<section class="sec">
+  <h2>Alarms</h2>
+  <div id="faults" class="lbl">No data yet</div>
+</section>
+
+<p class="note">The charge and discharge switches send commands to the BMS. Everything else is read-only. Bluetooth needs Chrome or Edge on Android, Windows, macOS or Linux, opened directly from its link.</p>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const SVC=0xfff0,NOTIFY=0xfff1,WRITE=0xfff2;
+const CMDS=[0x94,0x90,0x92,0x93,0x96,0x98];
+const FAULTS=[
+["Cell voltage high 1","Cell voltage high 2","Cell voltage low 1","Cell voltage low 2","Pack voltage high 1","Pack voltage high 2","Pack voltage low 1","Pack voltage low 2"],
+["Charge temp high 1","Charge temp high 2","Charge temp low 1","Charge temp low 2","Discharge temp high 1","Discharge temp high 2","Discharge temp low 1","Discharge temp low 2"],
+["Charge overcurrent 1","Charge overcurrent 2","Discharge overcurrent 1","Discharge overcurrent 2","SOC high 1","SOC high 2","SOC low 1","SOC low 2"],
+["Cell spread high 1","Cell spread high 2","Temp spread high 1","Temp spread high 2","","","",""],
+["Charge MOSFET overheating","Discharge MOSFET overheating","Charge MOSFET sensor fault","Discharge MOSFET sensor fault","Charge MOSFET stuck","Discharge MOSFET stuck","Charge MOSFET open","Discharge MOSFET open"],
+["AFE chip error","Cell sampling lost","Temp sensor fault","EEPROM fault","RTC fault","Precharge failed","Vehicle comm fail","BMS comm fail"],
+["Current sensor fault","Pack voltage sensor fault","Short-circuit protection","Charging blocked: low voltage","","","",""]];
+let S={},rx=[],dev=null,wch=null,run=0,demoTimer=null,live=false;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const f=(x,d=1)=>x==null||isNaN(x)?'–':x.toFixed(d);
+const status=t=>$('status').textContent=t;
+
+function frame(c,d=0){const b=new Uint8Array(13);b[0]=0xA5;b[1]=0x40;b[2]=c;b[3]=8;b[4]=d;b[12]=b.slice(0,12).reduce((a,x)=>a+x,0)&255;return b}
+
+function parse(fr){
+  const d=fr.slice(4,12),u16=i=>(d[i]<<8)|d[i+1];
+  switch(fr[2]){
+    case 0x90:S.v=u16(0)/10;S.i=(u16(4)-30000)/10;S.soc=u16(6)/10;break;
+    case 0x91:S.cmax=u16(0)/1000;S.cmaxN=d[2];S.cmin=u16(3)/1000;S.cminN=d[5];break;
+    case 0x92:S.tmax=d[0]-40;S.tmin=d[2]-40;break;
+    case 0x93:{S.rem=((d[4]<<24)|(d[5]<<16)|(d[6]<<8)|d[7])>>>0;for(const [k,v] of [['chg',!!d[1]],['dis',!!d[2]]]){const p=pend[k];if(p&&v!==p.on&&Date.now()<p.until)continue;delete pend[k];S[k]=v}break}
+    case 0x94:S.ncell=d[0];S.nt=d[1];S.cyc=u16(5);break;
+    case 0x95:if(d[0]>0&&d[0]!==255){S.cells=S.cells||[];for(let k=0;k<3;k++){const ix=(d[0]-1)*3+k,v=u16(1+2*k)/1000;if(v>0&&ix<(S.ncell||48))S.cells[ix]=v}}break;
+    case 0x96:if(d[0]>0&&d[0]!==255){S.temps=S.temps||[];for(let k=0;k<7;k++){const ix=(d[0]-1)*7+k;if(ix<(S.nt||0))S.temps[ix]=d[1+k]-40}}break;
+    case 0x98:S.faults=[];for(let b=0;b<7;b++)for(let k=0;k<8;k++)if(d[b]>>k&1&&FAULTS[b][k])S.faults.push(FAULTS[b][k]);S.gotFaults=true;break;
+  }
+}
+
+function onData(dv){
+  rx.push(...new Uint8Array(dv.buffer,dv.byteOffset,dv.byteLength));
+  while(rx.length>=13){
+    const s=rx.indexOf(0xA5);
+    if(s<0){rx=[];break}
+    if(s>0)rx.splice(0,s);
+    if(rx.length<13)break;
+    const fr=rx.slice(0,13);
+    if((fr.slice(0,12).reduce((a,x)=>a+x,0)&255)===fr[12]){rx.splice(0,13);parse(fr)}else rx.shift();
+  }
+  render();
+}
+
+let sendQ=Promise.resolve();
+function send(b){const p=sendQ.then(async()=>{try{await wch.writeValueWithoutResponse(b)}catch(e){await wch.writeValue(b)}});sendQ=p.catch(()=>{});return p}
+
+async function poll(id){
+  while(id===run){
+    for(const c of CMDS){if(id!==run)return;try{await send(frame(c))}catch(e){return}await sleep(80)}
+    await sleep(300);
+  }
+}
+
+async function connect(){
+  if(!navigator.bluetooth){status('This browser has no Bluetooth support. Open the page in Chrome or Edge.');return}
+  try{
+    const d=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[SVC]});
+    stop();S={};rx=[];hist.length=0;dev=d;
+    status('Connecting to '+(d.name||'BMS')+'…');
+    d.addEventListener('gattserverdisconnected',()=>{if(dev===d){stop();status('Disconnected. Tap Connect to reconnect.')}});
+    const srv=await d.gatt.connect(),sv=await srv.getPrimaryService(SVC);
+    const n=await sv.getCharacteristic(NOTIFY);wch=await sv.getCharacteristic(WRITE);
+    n.addEventListener('characteristicvaluechanged',e=>onData(e.target.value));
+    await n.startNotifications();
+    live=true;setBtns();status('Connected to '+(d.name||'BMS'));
+    poll(++run);
+  }catch(e){
+    stop();
+    status(e.name==='NotFoundError'?'No device selected.':e.name==='SecurityError'?'Bluetooth is blocked here. Open the page directly in Chrome or Edge.':'Could not connect: '+e.message);
+  }
+}
+
+function stop(){
+  run++;live=false;clearInterval(demoTimer);demoTimer=null;
+  try{if(dev&&dev.gatt.connected)dev.gatt.disconnect()}catch(e){}
+  dev=null;wch=null;setBtns();
+}
+
+function setBtns(){
+  const on=live||demoTimer;
+  $('conn').textContent=live?'Disconnect':'Connect';
+  $('demo').textContent=demoTimer?'Stop demo':'Try demo';
+  $('conn').disabled=!!demoTimer;$('demo').disabled=live;
+}
+
+function demo(){
+  if(demoTimer){stop();status('Demo stopped');return}
+  hist.length=0;S={ncell:16,nt:2,cyc:142,chg:true,dis:true,faults:[],gotFaults:true};let t=0;
+  const tick=()=>{
+    t++;
+    S.cells=Array.from({length:16},(_,k)=>3.29+0.018*Math.sin(t/9+k)+k*0.0006);
+    S.v=S.cells.reduce((a,x)=>a+x,0);
+    S.i=-10+24*Math.sin(t/14);
+    S.soc=Math.max(5,78-t*0.03);
+    S.rem=S.soc*2800;
+    const mn=Math.min(...S.cells),mx=Math.max(...S.cells);
+    S.cmin=mn;S.cmax=mx;S.cminN=S.cells.indexOf(mn)+1;S.cmaxN=S.cells.indexOf(mx)+1;
+    S.temps=[24+Math.sin(t/20)*2,25+Math.cos(t/25)*2];
+    S.faults=t%40>34?["Cell spread high 1"]:[];
+    render();
+  };
+  demoTimer=setInterval(tick,1000);tick();setBtns();status('Showing demo data');
+}
+
+function render(){
+  if(sample())chart();
+  $('soc').textContent=f(S.soc);
+  $('socbar').style.width=Math.min(100,S.soc||0)+'%';
+  $('v').textContent=f(S.v);$('i').textContent=f(S.i);
+  $('p').textContent=S.v!=null&&S.i!=null?Math.round(S.v*S.i):'–';
+  $('state').textContent=S.i==null?'No data yet':Math.abs(S.i)<0.3?'Idle':S.i>0?'Charging':'Discharging';
+  const t=S.temps&&S.temps.filter(x=>x!=null);
+  $('temp').textContent=t&&t.length?t.map(x=>x.toFixed(0)).join(', ')+' °C':S.tmax!=null?S.tmin+' to '+S.tmax+' °C':'–';
+  $('chg').textContent=S.chg==null?'–':S.chg?'On':'Off';
+  $('dis').textContent=S.dis==null?'–':S.dis?'On':'Off';
+  $('rem').textContent=S.rem==null?'–':f(S.rem/1000,1)+' Ah';
+  $('cyc').textContent=S.cyc==null?'–':S.cyc;
+  for(const k of ['chg','dis']){const t=$('t'+k);t.setAttribute('aria-checked',!!S[k]);t.disabled=!(live||demoTimer)||S[k]==null;t.classList.toggle('armed',!!armed[k])}
+  const a=['chg','dis'].find(k=>armed[k]);
+  $('swnote').textContent=a?`Tap the ${a==='chg'?'charging':'discharging'} switch again within 4 seconds to turn it off.`:(live||demoTimer)?'Turning discharging off cuts power to the load.':'Connect to your BMS to use the switches.';
+  const fl=$('faults');
+  if(S.gotFaults){
+    if(S.faults.length){fl.className='';fl.innerHTML=S.faults.map(x=>`<p class="bad">${x}</p>`).join('')}
+    else{fl.className='ok';fl.textContent='No active alarms'}
+  }
+}
+
+$('conn').onclick=()=>live?(stop(),status('Disconnected')):connect();
+$('demo').onclick=demo;
+const MOS={chg:0xDA,dis:0xD9},armed={},pend={};
+const hist=[],UNIT={p:['W',0,'Power'],i:['A',1,'Current'],r:['km',0,'Range']};let metric='p';
+function sample(){
+  if(S.v==null||S.i==null||S.soc==null)return false;
+  const n=Date.now(),l=hist[hist.length-1];
+  if(l&&n-l.t<1000)return false;
+  hist.push({t:n,i:S.i,p:S.v*S.i,r:S.soc});
+  if(hist.length>900)hist.shift();
+  return true;
+}
+function chart(){
+  const el=$('chart');
+  if(hist.length<2){el.innerHTML='<p class="lbl">The curve appears a few seconds after data starts arriving.</p>';return}
+  const W=560,H=220,L=46,R=8,T=10,B=24,k=metric,[u,dg,nm]=UNIT[k],vals=hist.map(h=>h[k]);
+  let mn=Math.min(...vals),mx=Math.max(...vals);
+  if(k!=='r'){mn=Math.min(mn,0);mx=Math.max(mx,0)}
+  if(mx-mn<1e-6){mx+=1;mn-=1}
+  const pd=(mx-mn)*.08;mx+=pd;mn-=pd;
+  const t0=hist[0].t,span=Math.max(hist[hist.length-1].t-t0,1000);
+  const X=t=>L+(t-t0)/span*(W-L-R),Y=v=>T+(mx-v)/(mx-mn)*(H-T-B);
+  const pts=hist.map(h=>X(h.t).toFixed(1)+','+Y(h[k]).toFixed(1)).join(' ');
+  const zy=Math.min(H-B,Math.max(T,Y(0))).toFixed(1);
+  let g='';
+  for(let j=0;j<=4;j++){const v=mn+(mx-mn)*j/4,y=Y(v);g+=`<line class="g" x1="${L}" x2="${W-R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/><text class="tx" x="${L-6}" y="${(y+4).toFixed(1)}" text-anchor="end">${v.toFixed(dg)}</text>`}
+  const ago=span<120000?Math.round(span/1000)+' s ago':Math.round(span/60000)+' min ago',split=k!=='r';
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${nm} over time"><defs><clipPath id="ca"><rect x="0" y="0" width="${W}" height="${zy}"/></clipPath><clipPath id="cb"><rect x="0" y="${zy}" width="${W}" height="${H-zy}"/></clipPath></defs>${g}`+
+    (split?`<line class="z" x1="${L}" x2="${W-R}" y1="${zy}" y2="${zy}"/><polyline class="ln" style="stroke:var(--good)" clip-path="url(#ca)" points="${pts}"/><polyline class="ln" style="stroke:var(--warn)" clip-path="url(#cb)" points="${pts}"/>`:`<polyline class="ln" style="stroke:var(--accent)" points="${pts}"/>`)+
+    `<text class="tx" x="${L}" y="${H-6}">${ago}</text><text class="tx" x="${W-R}" y="${H-6}" text-anchor="end">now</text></svg>`;
+  $('chartnote').textContent=split?`${nm} in ${u}. Above zero is charging, below zero is discharging.`:`${nm} in ${u}.`;
+}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{metric=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));chart()});
+async function setMos(k){
+  const on=!S[k],name=k==='chg'?'Charging':'Discharging';
+  if(!on&&!armed[k]){armed[k]=setTimeout(()=>{armed[k]=null;render()},4000);render();return}
+  clearTimeout(armed[k]);armed[k]=null;
+  if(demoTimer){S[k]=on;render();return}
+  if(!live)return;
+  S[k]=on;pend[k]={on,until:Date.now()+3000};render();
+  try{await send(frame(MOS[k],on?1:0));status(name+(on?' switched on':' switched off'));await sleep(150);await send(frame(0x93))}
+  catch(e){delete pend[k];S[k]=!on;status('Could not send the command: '+e.message)}
+  render();
+}
+$('tchg').onclick=()=>setMos('chg');$('tdis').onclick=()=>setMos('dis');
+if(!navigator.bluetooth){status('Bluetooth is not available in this browser. You can still try the demo.')}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
