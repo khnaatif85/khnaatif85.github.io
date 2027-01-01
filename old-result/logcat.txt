@@ -1,0 +1,475 @@
+01-01 10:58:26.879     0     0 W regulator: Failed to create debugfs directory
+01-01 10:58:26.881     0     0 W regulator-dummy: Failed to create debugfs directory
+01-01 10:58:27.773     0     0 I uvcvideo: Unable to create debugfs directory
+01-01 10:58:35.537     0     0 I init    : Setting property 'ro.build.fingerprint' to 'google/sdk_gphone_x86_64/generic_x86_64_arm64:11/RSR1.240422.006/12134477:userdebug/dev-keys'
+01-01 10:58:35.612     0     0 I init    : Parsing file /system/etc/init/atrace_userdebug.rc...
+01-01 10:58:35.621     0     0 I init    : Parsing file /system/etc/init/bootstat-debug.rc...
+01-01 10:58:35.659     0     0 I init    : Parsing file /system/etc/init/init-debug.rc...
+01-01 10:58:35.667     0     0 I init    : Parsing file /system/etc/init/llkd-debuggable.rc...
+01-01 10:58:36.564     0     0 I apexd   : Found /system/apex/com.android.art.debug.apex
+01-01 10:58:36.859     0     0 D apexd   : /system/apex/com.android.art.debug.apex: public key matches.
+01-01 10:58:36.862     0     0 I apexd   : Successfully mounted package /system/apex/com.android.art.debug.apex on /apex/com.android.art@1
+01-01 10:58:36.866     0     0 D apexd   : Successfully activated /system/apex/com.android.art.debug.apex package_name: com.android.art version: 1
+01-01 10:58:37.947     0     0 I init    : processing action (ro.debuggable=1 && init) from (/system/etc/init/hw/init.rc:1065)
+01-01 10:58:38.719   193   193 W libc    : Unable to set property "ro.boottime.init.fsck.data" to "31": error code: 0xb
+01-01 10:58:38.733   193   193 W libc    : Unable to set property "ro.boottime.init.mount.data" to "10": error code: 0xb
+01-01 10:58:38.827     1     1 W libc    : Unable to set property "ro.crypto.state" to "unsupported": error code: 0xb
+01-01 10:58:39.038     0     0 E selinux : SELinux:  Could not stat /sys/kernel/debug: No such file or directory.
+01-01 10:58:39.054     0     0 I init    : processing action (post-fs) from (/system/etc/init/atrace_userdebug.rc:7)
+01-01 10:58:39.299     0     0 I apexd   : Found /system/apex/com.android.art.debug.apex
+01-01 10:58:39.882     0     0 D apexd   : /system/apex/com.android.art.debug.apex: public key matches.
+01-01 10:58:39.885     0     0 I apexd   : Successfully mounted package /system/apex/com.android.art.debug.apex on /apex/com.android.art@1
+01-01 10:58:39.890     0     0 D apexd   : Successfully activated /system/apex/com.android.art.debug.apex package_name: com.android.art version: 1
+01-01 10:58:40.434     0     0 I init    : processing action (ro.debuggable=1 && post-fs-data) from (/system/etc/init/clean_scratch_files.rc:1)
+01-01 10:58:40.438     0     0 I init    : Command 'exec_background - root root -- /system/bin/clean_scratch_files' action=ro.debuggable=1 && post-fs-data (/system/etc/init/clean_scratch_files.rc:2) took 0ms and failed: Could not start exec background service: File /system/bin/clean_scratch_files(labeled "u:object_r:system_file:s0") has incorrect label or no domain transition from u:r:init:s0 to another SELinux domain defined. Have you configured your service correctly? https://source.android.com/security/selinux/device-policy#label_new_services_and_address_denials
+01-01 10:58:40.935   153   153 W libc    : Unable to set property "ro.hardware.egl" to "emulation": error code: 0xb
+01-01 10:58:41.207     0     0 I init    : Command 'setprop debug.stagefright.ccodec ${ro.kernel.qemu.media.ccodec}' action=boot (/vendor/etc/init/hw/init.ranchu.rc:77) took 0ms and failed: property 'ro.kernel.qemu.media.ccodec' doesn't exist while expanding '${ro.kernel.qemu.media.ccodec}'
+01-01 10:58:41.034   373   373 I libc    : malloc_limit: Allocation limit enabled, max size 536870912 bytes
+01-01 10:58:41.083   387   387 I RenderEngine: extensions: GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_alloc
+01-01 10:58:41.134   308   308 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+01-01 10:58:41.430     0     0 I init    : processing action (ro.debuggable=1) from (/system/etc/init/hw/init.rc:1058)
+01-01 10:58:41.201   308   308 I AndroidRuntime: Using default boot image
+01-01 10:58:41.201   308   308 I AndroidRuntime: Leaving lock profiling enabled
+01-01 10:58:41.209   308   308 I zygote64: option[24]=--generate-mini-debug-info
+01-01 10:58:41.209   308   308 I zygote64: option[40]=--generate-mini-debug-info
+01-01 10:58:41.209   308   308 I zygote64: option[45]=-Xfingerprint:google/sdk_gphone_x86_64/generic_x86_64_arm64:11/RSR1.240422.006/12134477:userdebug/dev-keys
+01-01 10:58:41.230   311   311 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+01-01 10:58:41.277   311   311 I AndroidRuntime: Using default boot image
+01-01 10:58:41.277   311   311 I AndroidRuntime: Leaving lock profiling enabled
+01-01 10:58:41.286   311   311 I zygote  : option[23]=--generate-mini-debug-info
+01-01 10:58:41.286   311   311 I zygote  : option[39]=--generate-mini-debug-info
+01-01 10:58:41.287   311   311 I zygote  : option[44]=-Xfingerprint:google/sdk_gphone_x86_64/generic_x86_64_arm64:11/RSR1.240422.006/12134477:userdebug/dev-keys
+01-01 10:58:41.738     0     0 I init    : processing action (ro.debuggable=1) from (/system/etc/init/llkd-debuggable.rc:1)
+01-01 10:58:41.741     0     0 I init    : processing action (ro.debuggable=*) from (/system/etc/init/llkd.rc:2)
+01-01 10:58:41.775     0     0 I init    : processing action (debug.atrace.user_initiated= && persist.traced.enable=1) from (/system/etc/init/perfetto.rc:47)
+01-01 10:58:41.629   455   455 I libc    : malloc_limit: Allocation limit enabled, max size 134217728 bytes
+01-01 10:58:41.656   453   453 I libc    : malloc_limit: Allocation limit enabled, max size 824026720 bytes
+01-01 10:58:43.172   538   538 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=8 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --classpath-dir=/apex/com.android.permission/javalib --class-loader-context=PCL[/system/framework/com.android.location.provider.jar:/system/framework/services.jar:/system/framework/ethernet-service.jar] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=server-dexopt
+01-01 10:58:43.272   545   545 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=8 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --classpath-dir=/apex/com.android.wifi/javalib --class-loader-context=PCL[/system/framework/com.android.location.provider.jar:/system/framework/services.jar:/system/framework/ethernet-service.jar:/apex/com.android.permission/javalib/service-permission.jar] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=server-dexopt
+01-01 10:58:43.766   551   551 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=8 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --classpath-dir=/apex/com.android.ipsec/javalib --class-loader-context=PCL[/system/framework/com.android.location.provider.jar:/system/framework/services.jar:/system/framework/ethernet-service.jar:/apex/com.android.permission/javalib/service-permission.jar:/apex/com.android.wifi/javalib/service-wifi.jar] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=server-dexopt
+01-01 10:58:44.162   524   575 E BluetoothAdapter: Bluetooth binder is null
+01-01 10:58:46.102   524   589 I PackageParser2: Parse times for '/system/apex/com.android.art.debug.apex': parse=1804ms, update_cache=0 ms
+01-01 10:58:47.791   629   629 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=quicken --classpath-dir=/apex/com.android.extservices/priv-app/GoogleExtServices --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=first-boot
+01-01 10:58:47.923   637   637 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=quicken --classpath-dir=/apex/com.android.permission/priv-app/GooglePermissionController --class-loader-context=PCL[]{PCL[/system/framework/android.test.base.jar]} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=first-boot
+01-01 10:58:48.248   644   644 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=quicken --classpath-dir=/apex/com.android.tethering/priv-app/TetheringGoogle --class-loader-context=PCL[]{PCL[/system/framework/android.test.base.jar]} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=first-boot
+01-01 10:58:48.338   650   650 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=quicken --classpath-dir=/apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastServiceModule --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=first-boot
+01-01 10:58:48.435   657   657 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=quicken --classpath-dir=/apex/com.android.mediaprovider/priv-app/MediaProviderGoogle --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=first-boot
+01-01 10:58:48.589   663   663 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=quicken --classpath-dir=/apex/com.android.wifi/app/OsuLoginGoogle --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=first-boot
+01-01 10:58:48.871   673   673 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=quicken --classpath-dir=/apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastApp --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=first-boot
+01-01 10:58:49.078   524   524 I ContentCaptureHelper: Setting logging level to DEBUG
+01-01 10:58:49.342   524   524 D AutofillManagerService: setLogLevelFromSettings(): level=2, debug=true, verbose=false
+01-01 10:58:49.434   524   687 E SupplicantStaIfaceHal: Can't call setDebugParams, ISupplicant is null
+01-01 10:58:49.435   524   687 E HostapdHal: Can't call setDebugParams, IHostapd is null
+01-01 10:58:49.484   359   359 W libc    : Unable to set property "vendor.wlan.firmware.version" to "1.0": error code: 0x18
+01-01 10:58:49.512   359   359 W libc    : Unable to set property "vendor.wlan.driver.version" to "1.0": error code: 0x18
+01-01 10:58:49.823   734   734 D BluetoothAdapterService: onCreate()
+01-01 10:58:49.863   734   734 I BluetoothAdapterService: Phone policy enabled
+01-01 10:58:49.881   734   734 D BluetoothAdapterService: setAdapterService() - trying to set service to com.android.bluetooth.btservice.AdapterService@5c13e5a
+01-01 10:58:49.885   734   734 D BluetoothAdapterService: onBind()
+01-01 10:58:50.025   911   911 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-01 10:58:50.029   524   841 I ActivityManager: Process WebViewLoader-x86 (pid 911) has died: psvc PER 
+01-01 10:58:50.043   922   922 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-01 10:58:50.047   524   841 I ActivityManager: Process WebViewLoader-x86_64 (pid 922) has died: psvc PER 
+01-01 10:58:50.516   524   562 D BluetoothAdapter: onBluetoothServiceUp: android.bluetooth.IBluetooth$Stub$Proxy@987e3b6
+01-01 10:58:50.516   734   772 D BluetoothAdapter: onBluetoothServiceUp: com.android.bluetooth.btservice.AdapterService$AdapterServiceBinder@596f1ba
+01-01 10:58:50.516   758  1065 D BluetoothAdapter: onBluetoothServiceUp: android.bluetooth.IBluetooth$Stub$Proxy@60c61b3
+01-01 10:58:50.516   734   756 D BluetoothAdapterService: enable() - Enable called with quiet mode status =  false
+01-01 10:58:50.517   734   885 D BluetoothAdapterService: updateAdapterState() - Broadcasting state BLE_TURNING_ON to 1 receivers.
+01-01 10:58:50.522   734   885 D BluetoothAdapterService: bleOnProcessStart()
+01-01 10:58:50.527   734   885 D BluetoothAdapterService: bleOnProcessStart() - Make Bond State Machine
+01-01 10:58:50.533   734   734 I BtGatt.JNI: classInitNative(L875): classInitNative: Success!
+01-01 10:58:50.534   734   734 D BtGatt.DebugUtils: handleDebugAction() action=null
+01-01 10:58:50.534   734   734 D BluetoothAdapterService: getAdapterService() - returning com.android.bluetooth.btservice.AdapterService@5c13e5a
+01-01 10:58:50.535   734   734 D BluetoothAdapterService: getAdapterService() - returning com.android.bluetooth.btservice.AdapterService@5c13e5a
+01-01 10:58:50.546   734   734 D BluetoothAdapterService: getAdapterService() - returning com.android.bluetooth.btservice.AdapterService@5c13e5a
+01-01 10:58:50.580   734   885 D BluetoothAdapterService: updateAdapterState() - Broadcasting state BLE_ON to 1 receivers.
+01-01 10:58:50.660   734   885 D BluetoothAdapterService: updateAdapterState() - Broadcasting state TURNING_ON to 1 receivers.
+01-01 10:58:50.660   734   885 D BluetoothAdapterService: startCoreServices()
+01-01 10:58:50.667   734   734 D BluetoothAdapterService: getAdapterService() - returning com.android.bluetooth.btservice.AdapterService@5c13e5a
+01-01 10:58:50.668   734   734 D BluetoothAdapterService: getAdapterService() - returning com.android.bluetooth.btservice.AdapterService@5c13e5a
+01-01 10:58:50.692  1236  1236 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:58:50.692  1236  1236 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:58:50.708   734   734 D BluetoothAdapterService: getAdapterService() - returning com.android.bluetooth.btservice.AdapterService@5c13e5a
+01-01 10:58:50.715   734   734 D BluetoothAdapterService: getAdapterService() - returning com.android.bluetooth.btservice.AdapterService@5c13e5a
+01-01 10:58:50.757   734   734 D BluetoothAdapterService: getAdapterService() - returning com.android.bluetooth.btservice.AdapterService@5c13e5a
+01-01 10:58:50.759   734   734 D BluetoothAdapterService: getAdapterService() - returning com.android.bluetooth.btservice.AdapterService@5c13e5a
+01-01 10:58:50.765   734   734 D BluetoothAdapterService: getAdapterService() - returning com.android.bluetooth.btservice.AdapterService@5c13e5a
+01-01 10:58:50.784   734   734 D BluetoothAdapterService: getAdapterService() - returning com.android.bluetooth.btservice.AdapterService@5c13e5a
+01-01 10:58:50.800   734  1315 W BluetoothAdapter: getBluetoothService() called with no BluetoothManagerCallback
+01-01 10:58:50.803   734  1315 W BluetoothAdapter: getBluetoothService() called with no BluetoothManagerCallback
+01-01 10:58:50.803   734  1315 D BluetoothAdapter: listenUsingL2capOn: set assigned channel to 4097
+01-01 10:58:50.809   734   734 D BluetoothAdapterService: getAdapterService() - returning com.android.bluetooth.btservice.AdapterService@5c13e5a
+01-01 10:58:50.812   734   734 D BluetoothAdapterService: getAdapterService() - returning com.android.bluetooth.btservice.AdapterService@5c13e5a
+01-01 10:58:50.815   734   734 D BluetoothAdapterService: getAdapterService() - returning com.android.bluetooth.btservice.AdapterService@5c13e5a
+01-01 10:58:50.820   734   734 D BluetoothAdapterService: updateUuids() - Updating UUIDs for bonded devices
+01-01 10:58:50.820   734   734 I BluetoothAdapterService: initProfileServices: Initializing all bluetooth profile services
+01-01 10:58:50.821   734   885 D BluetoothAdapterService: updateAdapterState() - Broadcasting state ON to 1 receivers.
+01-01 10:58:50.824   734  1328 W BluetoothAdapter: getBluetoothService() called with no BluetoothManagerCallback
+01-01 10:58:50.825   734  1328 W BluetoothAdapter: getBluetoothService() called with no BluetoothManagerCallback
+01-01 10:58:50.826   734   734 D BluetoothAdapterService: isQuetModeEnabled() - Enabled = false
+01-01 10:58:50.826   734  1328 D BluetoothAdapter: listenUsingL2capOn: set assigned channel to 4099
+01-01 10:58:50.826   734   734 W BluetoothAdapter: getBluetoothService() called with no BluetoothManagerCallback
+01-01 10:58:50.827   734   734 D BluetoothAdapter: listenUsingInsecureL2capOn: port=-2
+01-01 10:58:50.827   734   734 W BluetoothAdapter: getBluetoothService() called with no BluetoothManagerCallback
+01-01 10:58:50.827   734   734 D BluetoothAdapter: listenUsingInsecureL2capOn: set assigned channel to 4101
+01-01 10:58:51.178  1121  1121 D TelephonyDebugService: TelephonyDebugService()
+01-01 10:58:51.178  1121  1121 D CarrierConfigLoader: Build fingerprint changed. old: null new: google/sdk_gphone_x86_64/generic_x86_64_arm64:11/RSR1.240422.006/12134477:userdebug/dev-keys
+01-01 10:58:51.849  1402  1431 I GAv4    : Google Analytics 18.5.89 is starting up. To enable debug logging on a device run:
+01-01 10:58:51.849  1402  1431 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+01-01 10:58:51.888  1236  1236 I ChmraDebugLogger: [46] 
+01-01 10:58:51.955  1438  1438 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:58:51.955  1438  1438 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:58:52.755     0     0 E selinux : SELinux: Could not get canonical path for /sys/kernel/debug/tracing/instances/wifi restorecon: No such file or directory.
+01-01 10:58:53.575     0     0 I init    : Command 'setprop debug.sf.nobootanimation 1' action=vendor.qemu.android.bootanim=0 (/vendor/etc/init/hw/init.ranchu.rc:103) took 188ms and succeeded
+01-01 10:58:55.343   227   227 E android.hardware.atrace@1.0-service: Failed to enable tracing on: /sys/kernel/debug/tracing/events/mdss/enable
+01-01 10:58:55.343   227   227 E android.hardware.atrace@1.0-service: Failed to enable tracing on: /sys/kernel/debug/tracing/events/sde/enable
+01-01 10:58:55.343   227   227 E android.hardware.atrace@1.0-service: Failed to enable tracing on: /sys/kernel/debug/tracing/events/mali_systrace/enable
+01-01 10:58:55.343   227   227 E android.hardware.atrace@1.0-service: Failed to disable tracing on: /sys/kernel/debug/tracing/events/mdss/enable
+01-01 10:58:55.343   227   227 E android.hardware.atrace@1.0-service: Failed to disable tracing on: /sys/kernel/debug/tracing/events/sde/enable
+01-01 10:58:55.343   227   227 E android.hardware.atrace@1.0-service: Failed to disable tracing on: /sys/kernel/debug/tracing/events/mali_systrace/enable
+01-01 10:58:55.343   227   227 E android.hardware.atrace@1.0-service: Failed to disable tracing on: /sys/kernel/debug/tracing/events/kmem/ion_alloc_buffer_start/enable
+01-01 10:58:55.343   227   227 E android.hardware.atrace@1.0-service: Failed to enable tracing on: /sys/kernel/debug/tracing/events/kmem/ion_alloc_buffer_start/enable
+01-01 10:58:55.343   227   227 E android.hardware.atrace@1.0-service: Failed to disable tracing on: /sys/kernel/debug/tracing/events/mdss/enable
+01-01 10:58:55.343   227   227 E android.hardware.atrace@1.0-service: Failed to disable tracing on: /sys/kernel/debug/tracing/events/sde/enable
+01-01 10:58:55.344   227   227 E android.hardware.atrace@1.0-service: Failed to disable tracing on: /sys/kernel/debug/tracing/events/mali_systrace/enable
+01-01 10:58:55.344   227   227 E android.hardware.atrace@1.0-service: Failed to disable tracing on: /sys/kernel/debug/tracing/events/kmem/ion_alloc_buffer_start/enable
+01-01 10:58:55.447  1738  1738 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:58:55.448  1738  1738 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:58:56.301  1984  1984 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:58:56.302  1984  1984 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:58:56.340   524   687 W LastMileLogger: Failed to open free_buffer pseudo-file: /sys/kernel/debug/tracing/instances/wifi/free_buffer: open failed: ENOENT (No such file or directory)
+01-01 10:58:56.925  2038  2038 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:58:56.926  2038  2038 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:58:57.024  2031  2031 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:58:57.024  2031  2031 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:58:57.097  1984  2174 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+01-01 10:58:57.437  2333  2333 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:58:57.438  2333  2333 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:58:57.452   524   586 I ActivityManager: Killing 1935:com.google.android.sdksetup/u0a151 (adj 0): change com.google.android.sdksetup
+01-01 10:58:57.518  2038  2258 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+01-01 10:58:58.553   524   687 W LastMileLogger: Failed to stop event tracing: /sys/kernel/debug/tracing/instances/wifi/tracing_on: open failed: ENOENT (No such file or directory)
+01-01 10:58:58.806   524  1880 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.android.chrome/org.chromium.chrome.browser.sharing.click_to_call.ClickToCallMessageHandler$PhoneUnlockedReceiver
+01-01 10:59:00.238   441   441 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+01-01 10:59:01.408  2773  2773 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:01.408  2773  2773 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:01.793   524  2177 I ActivityManager: Killing 1146:com.android.settings:CryptKeeper/1000 (adj 975): empty #17
+01-01 10:59:02.978  2038  2432 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+01-01 10:59:02.978  2038  2432 I FA      : To enable faster debug mode event logging run:
+01-01 10:59:02.978  2038  2432 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.youtube
+01-01 10:59:03.526  1984  2152 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+01-01 10:59:03.526  1984  2152 I FA      : To enable faster debug mode event logging run:
+01-01 10:59:03.526  1984  2152 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.youtube.music
+01-01 10:59:03.773  1769  2371 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+01-01 10:59:03.773  1769  2371 I FA      : To enable faster debug mode event logging run:
+01-01 10:59:03.773  1769  2371 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.messaging
+01-01 10:59:04.103  2031  2383 I cr_CronetLibraryLoader: Cronet version: 84.0.4147.12, arch: i686
+01-01 10:59:04.411  2031  2997 I cr_VariationsUtils: Requesting new seed from IVariationsSeedServer
+01-01 10:59:04.433   524   570 I ActivityManager: Start proc 3000:com.google.android.webview:webview_service/u0a145 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+01-01 10:59:04.487  2031  2992 I cr_LibraryLoader: Loaded native library version number "83.0.4103.106"
+01-01 10:59:04.497  2031  2992 I cr_CachingUmaRecorder: Flushed 3 samples from 3 histograms.
+01-01 10:59:04.539   524   680 I ActivityManager: Killing 1180:com.google.android.setupwizard/u0a115 (adj 985): empty #17
+01-01 10:59:05.667  2773  2854 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-01 10:59:05.667  2773  2854 E libc    : Access denied finding property "service.adb.tls.port"
+01-01 10:59:05.767  1236  1537 D BluetoothAdapter: isLeEnabled(): ON
+01-01 10:59:05.780  1236  1257 D BluetoothLeScanner: onScannerRegistered() - status=0 scannerId=5 mScannerId=0
+01-01 10:59:05.929  1236  2519 I anhw    : Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+01-01 10:59:06.109   524  2161 I ActivityManager: Killing 1588:com.android.carrierconfig/u0a156 (adj 985): empty #17
+01-01 10:59:06.113  3000  3197 I cr_VariationsUtils: Scheduling seed download job
+01-01 10:59:06.308  3000  3199 I cr_VariationsUtils: Downloading new seed
+01-01 10:59:06.887  3150  3175 I BugleRcsEngine: [59] xly.c: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: true
+01-01 10:59:06.996  3000  3199 I cr_VariationsSeedFetch: Fetched first run seed in 672 ms
+01-01 10:59:07.017   524  1998 I ActivityManager: Killing 1769:com.google.android.apps.messaging:rcs/u0a146 (adj 985): empty #17
+01-01 10:59:07.028   524  2171 I ActivityManager: Killing 2163:com.google.android.syncadapters.contacts/u0a141 (adj 985): empty #17
+01-01 10:59:07.791  3150  3384 I BugleRcsEngine: [113] xly.c: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: true
+01-01 10:59:07.803   524   586 V BackupManagerService: [UserID:0] restoreAtInstall pkg=com.inower.lfp token=1 restoreSet=0
+01-01 10:59:07.949  1718  1718 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.inower.lfp. Reason: package android.intent.action.PACKAGE_ADDED
+01-01 10:59:07.949  1738  1738 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.inower.lfp flg=0x4000010 (has extras) }
+01-01 10:59:07.961   734   734 D AvrcpMediaPlayerList: Name of package changed: com.inower.lfp
+01-01 10:59:08.018   524  1424 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.inower.lfp flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+01-01 10:59:08.020   524   569 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.inower.lfp flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+01-01 10:59:08.020   524   569 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.inower.lfp flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+01-01 10:59:08.020   524   569 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.inower.lfp flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+01-01 10:59:08.021   524   569 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.inower.lfp flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+01-01 10:59:08.021   524   569 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.inower.lfp flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+01-01 10:59:08.034  1236  2516 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.inower.lfp flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+01-01 10:59:08.034  1236  2737 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.inower.lfp flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+01-01 10:59:08.045  3415  3415 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:59:08.121  3415  3415 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+01-01 10:59:08.121  3415  3415 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+01-01 10:59:08.121  3415  3415 I AndroidRuntime: Using default boot image
+01-01 10:59:08.121  3415  3415 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+01-01 10:59:08.121  3415  3415 I AndroidRuntime: Leaving lock profiling enabled
+01-01 10:59:08.121  3415  3415 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+01-01 10:59:08.337  1438  2524 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.inower.lfp flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+01-01 10:59:08.339  1438  2734 I FontsPackageChangeOp: Package com.inower.lfp has no metadata
+01-01 10:59:08.349  3470  3470 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:08.350  3470  3470 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:08.468  3415  3415 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 10:59:08.505  3415  3415 D AndroidRuntime: Shutting down VM
+01-01 10:59:08.595  1438  2524 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://OskQrxjpdf9qQsHqX5a1WMwVwx_jjg6ZXS5-1kd4XMA1PRtPcRa1jWUIEamsurYl16xVrp_OXoi8TnUCvEqpGw==@com.inower.lfp/ was not found. Marking affiliation data as stale...
+01-01 10:59:08.749  3470  3527 I GAv4    : Google Analytics 202.3.00 is starting up. To enable debug logging on a device run:
+01-01 10:59:08.749  3470  3527 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+01-01 10:59:08.896  3297  3297 I BugleRcsEngine: [2] xly.c: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: true
+01-01 10:59:08.943  3297  3583 I BugleRcsEngine: [98] xly.c: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: true
+01-01 10:59:09.330  1438  2730 I PeopleInitIntentOp: Not initializing debuggability
+01-01 10:59:09.424   524  2171 I ActivityManager: Killing 1901:com.android.keychain/1000 (adj 975): empty #17
+01-01 10:59:09.453  3150  3250 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+01-01 10:59:09.453  3150  3250 I FA      : To enable faster debug mode event logging run:
+01-01 10:59:09.453  3150  3250 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.messaging
+01-01 10:59:09.623  2773  2854 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-01 10:59:09.623  2773  2854 E libc    : Access denied finding property "service.adb.tls.port"
+01-01 10:59:09.682  3618  3618 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:09.683  3618  3618 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:09.727   524  2009 I ActivityManager: Killing 1694:com.android.cellbroadcastreceiver/u0a80 (adj 975): empty #17
+01-01 10:59:10.112  3297  3424 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+01-01 10:59:10.112  3297  3424 I FA      : To enable faster debug mode event logging run:
+01-01 10:59:10.112  3297  3424 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.messaging
+01-01 10:59:10.297   524  1866 I ActivityManager: Killing 2489:com.android.localtransport/1000 (adj 985): empty #17
+01-01 10:59:10.393   524  2177 I ActivityManager: Killing 2045:com.android.printspooler/u0a110 (adj 985): empty #17
+01-01 10:59:10.475   524  1857 I ActivityManager: Killing 1984:com.google.android.apps.youtube.music/u0a140 (adj 985): empty #17
+01-01 10:59:10.578   524  2173 I ActivityManager: Killing 1402:com.google.android.deskclock/u0a129 (adj 985): empty #17
+01-01 10:59:10.619  2773  3086 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-01 10:59:10.619  2773  3086 E libc    : Access denied finding property "service.adb.tls.port"
+01-01 10:59:10.695   524   586 I ActivityManager: Killing 3816:com.android.nfc/1027 (adj 0): change com.android.nfc
+01-01 10:59:10.843   524  1762 I ActivityManager: Killing 2038:com.google.android.youtube/u0a147 (adj 985): empty #17
+01-01 10:59:11.117   524   586 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{f15631c com.google.android.googlequicksearchbox/10123} BLOCKED
+01-01 10:59:11.117   524   586 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{3f5eb25 com.google.android.apps.messaging/10146} BLOCKED
+01-01 10:59:11.117   524   586 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{f894fa com.android.camera2/10133} BLOCKED
+01-01 10:59:11.117   524   586 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{a97caab com.google.android.gm/10134} BLOCKED
+01-01 10:59:11.117   524   586 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{da39508 com.google.android.apps.docs/10143} BLOCKED
+01-01 10:59:11.117   524   586 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{23f14a1 com.google.android.partnersetup/10116} BLOCKED
+01-01 10:59:11.117   524   586 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{62fcf81 com.google.android.calendar/10144} BLOCKED
+01-01 10:59:11.221  3150  3174 I BugleRcsEngine: [58] xly.c: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: true
+01-01 10:59:12.016  3150  3384 I BugleRcsEngine: [113] xly.c: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: true
+01-01 10:59:12.067  2773  2795 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-01 10:59:12.067  2773  2795 E libc    : Access denied finding property "service.adb.tls.port"
+01-01 10:59:12.087  1236  1537 D BluetoothAdapter: isLeEnabled(): ON
+01-01 10:59:12.687   524   837 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.inower.lfp/.MainActivity} from uid 2000
+01-01 10:59:12.754  3150  3241 W .apps.messagin: Verification of java.net.URLConnection org.chromium.net.impl.CronetUrlRequestContext.openConnection(java.net.URL, java.net.Proxy) took 208.066ms (307.59 bytecodes/s) (1728B approximate peak alloc)
+01-01 10:59:12.787   524   570 I ActivityManager: Start proc 3991:com.inower.lfp/u0a167 for pre-top-activity {com.inower.lfp/com.inower.lfp.MainActivity}
+01-01 10:59:12.877  3991  3991 I com.inower.lfp: Late-enabling -Xcheck:jni
+01-01 10:59:12.905  3991  3991 I com.inower.lfp: Unquickening 12 vdex files!
+01-01 10:59:12.906  3991  3991 W com.inower.lfp: Unexpected CPU variant for X86 using defaults: x86_64
+01-01 10:59:12.969  3150  3241 I cr_CronetLibraryLoader: Cronet version: 81.0.4044.96, arch: i686
+01-01 10:59:13.299  3991  3991 I com.inower.lfp: The ClassLoaderContext is a special shared library.
+01-01 10:59:13.343  3991  3991 I com.inower.lfp: The ClassLoaderContext is a special shared library.
+01-01 10:59:13.423  3991  3991 I cr_LibraryLoader: Loaded native library version number "83.0.4103.106"
+01-01 10:59:13.425  3991  3991 I cr_CachingUmaRecorder: Flushed 3 samples from 3 histograms.
+01-01 10:59:13.450  3991  3991 E cr_VariationsSeedLoader: Failed loading variations seed. Variations disabled.
+01-01 10:59:13.477  3991  4050 I cr_VariationsUtils: Requesting new seed from IVariationsSeedServer
+01-01 10:59:13.668   524  1762 I ActivityManager: Start proc 4055:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.inower.lfp/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 10:59:13.722  3991  3991 E chromium: [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/com.inower.lfp/cache/WebView/Crashpad: No such file or directory (2)
+01-01 10:59:13.934  4055  4055 I cr_ChildProcessService: Creating new ChildProcessService pid=4055
+01-01 10:59:14.005  3991  3991 I TetheringManager: registerTetheringEventCallback:com.inower.lfp
+01-01 10:59:14.035  3991  4088 W chromium: [WARNING:dns_config_service_posix.cc(341)] Failed to read DnsConfig.
+01-01 10:59:14.118  3991  4098 W com.inower.lfp: Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (greylist, reflection, allowed)
+01-01 10:59:14.203  4055  4090 I cr_LibraryLoader: Loaded native library version number "83.0.4103.106"
+01-01 10:59:14.203  4055  4090 I cr_CachingUmaRecorder: Flushed 1 samples from 1 histograms.
+01-01 10:59:14.355  3991  4115 W cr_MediaCodecUtil: HW encoder for video/avc is not available on this device.
+01-01 10:59:14.418  1236  1537 D BluetoothAdapter: isLeEnabled(): ON
+01-01 10:59:14.446  1236  1260 D BluetoothLeScanner: onScannerRegistered() - status=0 scannerId=5 mScannerId=0
+01-01 10:59:14.834  2773  2797 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-01 10:59:14.835  2773  2797 E libc    : Access denied finding property "service.adb.tls.port"
+01-01 10:59:14.878  2773  2795 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-01 10:59:14.878  2773  2795 E libc    : Access denied finding property "service.adb.tls.port"
+01-01 10:59:15.152   524   568 D ArtManagerInternalImpl: /data/misc/iorapd/com.inower.lfp/3/com.inower.lfp.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+01-01 10:59:15.198  3000  3197 I cr_VariationsUtils: Throttling seed download job
+01-01 10:59:15.198  3000  3197 I cr_VariationsUtils: Writing new seed to app's data directory
+01-01 10:59:15.351   524   568 I ActivityTaskManager: Displayed com.inower.lfp/.MainActivity: +2s465ms
+01-01 10:59:16.183   524  1857 I ActivityManager: Killing 2935:com.android.externalstorage/u0a86 (adj 985): empty #17
+01-01 10:59:16.431  2773  2887 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-01 10:59:16.431  2773  2887 E libc    : Access denied finding property "service.adb.tls.port"
+01-01 10:59:17.153   524   558 I ActivityManager: Killing 3350:com.google.android.documentsui/u0a92 (adj 985): empty #17
+01-01 10:59:17.711   441   441 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+01-01 10:59:18.683  2773  4120 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-01 10:59:18.684  2773  4120 E libc    : Access denied finding property "service.adb.tls.port"
+01-01 10:59:19.186  4216  4346 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+01-01 10:59:19.186  4216  4346 I FA      : To enable faster debug mode event logging run:
+01-01 10:59:19.186  4216  4346 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.maps
+01-01 10:59:19.214   524  1762 I ActivityManager: Killing 3425:com.google.android.packageinstaller/u0a88 (adj 975): empty #17
+01-01 10:59:19.771  1947  4391 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:19.787  1947  4391 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:19.861  1947  4392 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:19.861  1947  4392 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:20.148  2773  3086 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-01 10:59:20.192  2773  3086 E libc    : Access denied finding property "service.adb.tls.port"
+01-01 10:59:20.487  1236  1537 D BluetoothAdapter: isLeEnabled(): ON
+01-01 10:59:21.169  1947  4433 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:21.170  1947  4433 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:21.235  4434  4434 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:21.258   524   586 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{f15631c com.google.android.googlequicksearchbox/10123} BLOCKED
+01-01 10:59:21.258   524   586 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{3f5eb25 com.google.android.apps.messaging/10146} BLOCKED
+01-01 10:59:21.258   524   586 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{bb17166 com.google.android.apps.wellbeing/10113} BLOCKED
+01-01 10:59:21.258   524   586 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{6edd7a4 com.google.android.apps.maps/10135} BLOCKED
+01-01 10:59:21.258   524   586 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{5fe8ca7 com.google.android.apps.photos/10137} BLOCKED
+01-01 10:59:21.236  4434  4434 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:21.451  3150  3277 I BugleRcsEngine: [102] xly.c: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: true
+01-01 10:59:21.539   524  1941 I ActivityManager: Killing 2333:com.google.android.gm/u0a134 (adj 925): empty #17
+01-01 10:59:21.712  4434  4488 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+01-01 10:59:21.862  2773  2854 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-01 10:59:21.862  2773  2854 E libc    : Access denied finding property "service.adb.tls.port"
+01-01 10:59:21.934  3150  3384 I BugleRcsEngine: [113] xly.c: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: true
+01-01 10:59:22.226  1236  1537 D BluetoothAdapter: isLeEnabled(): ON
+01-01 10:59:22.239  1236  1260 D BluetoothLeScanner: onScannerRegistered() - status=0 scannerId=5 mScannerId=0
+01-01 10:59:22.394   524  1974 I ActivityManager: Killing 3618:com.google.android.gms.ui/u0a122 (adj 985): empty #17
+01-01 10:59:22.534   524   840 I ActivityManager: Killing 1610:com.google.android.cellbroadcastreceiver/u0a159 (adj 985): empty #17
+01-01 10:59:22.649  4654  4679 I GAv4    : Google Analytics 18.5.89 is starting up. To enable debug logging on a device run:
+01-01 10:59:22.649  4654  4679 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+01-01 10:59:22.713   524  2554 I ActivityManager: Killing 3743:com.android.camera2/u0a133 (adj 985): empty #17
+01-01 10:59:22.777  4688  4688 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:22.778  4688  4688 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:22.790  4434  4486 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+01-01 10:59:22.790  4434  4486 I FA      : To enable faster debug mode event logging run:
+01-01 10:59:22.790  4434  4486 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.youtube.music
+01-01 10:59:23.001   524  1974 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{a97caab com.google.android.gm/10134} BLOCKED
+01-01 10:59:23.001   524   586 I ActivityManager: Killing 4688:com.google.android.gm/u0a134 (adj 0): change com.google.android.gm
+01-01 10:59:23.059  4773  4773 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:23.060  4773  4773 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:23.393  1236  2719 I NearbyMediums: BluetoothAdapter's name was not set by Nearby Connections, ignoring call to restore device name [CONTEXT service_id=54 ]
+01-01 10:59:23.395  2773  4120 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-01 10:59:23.395  2773  4120 E libc    : Access denied finding property "service.adb.tls.port"
+01-01 10:59:23.419   524   570 I ActivityManager: Start proc 4832:com.android.chrome/u0a131 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+01-01 10:59:23.478  4832  4832 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:23.478  4832  4832 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:23.499  3150  3733 I BugleRcsEngine: [122] xly.c: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: true
+01-01 10:59:23.544   524  2171 I ActivityManager: Killing 3767:com.android.contacts/u0a120 (adj 985): empty #17
+01-01 10:59:23.605   524   840 I ActivityManager: Killing 3791:com.android.dynsystem/1000 (adj 985): empty #17
+01-01 10:59:23.712   524  2171 I ActivityManager: Killing 2752:com.android.managedprovisioning/u0a91 (adj 985): empty #17
+01-01 10:59:23.947  3150  3384 I BugleRcsEngine: [113] xly.c: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: true
+01-01 10:59:24.004  4969  4969 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:24.004  4969  4969 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:24.149   524  2177 I ActivityManager: Killing 1273:com.android.settings/1000 (adj 985): empty #17
+01-01 10:59:24.188  2773  2854 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-01 10:59:24.189  2773  2854 E libc    : Access denied finding property "service.adb.tls.port"
+01-01 10:59:24.288  4996  4996 I GAv4    : Google Analytics 201.7.02 is starting up. To enable debug logging on a device run:
+01-01 10:59:24.288  4996  4996 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+01-01 10:59:24.482   524  2554 I ActivityManager: Killing 3839:com.android.shell/2000 (adj 985): empty #17
+01-01 10:59:24.533  1438  4484 I PeopleInitIntentOp: Not initializing debuggability
+01-01 10:59:24.665   524  1258 I ActivityManager: Killing 3865:com.android.traceur/u0a102 (adj 985): empty #17
+01-01 10:59:24.732   524  2275 I ActivityManager: Killing 3470:com.google.android.apps.docs/u0a143 (adj 985): empty #17
+01-01 10:59:24.803   524  2554 I ActivityManager: Killing 3000:com.google.android.webview:webview_service/u0a145 (adj 975): empty #17
+01-01 10:59:25.027  2773  2854 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-01 10:59:25.028  2773  2854 E libc    : Access denied finding property "service.adb.tls.port"
+01-01 10:59:25.106  2773  2887 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-01 10:59:25.106  2773  2887 E libc    : Access denied finding property "service.adb.tls.port"
+01-01 10:59:25.440   524  2013 I ActivityManager: Killing 4216:com.google.android.apps.maps/u0a135 (adj 935): empty #17
+01-01 10:59:25.441  5230  5230 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:25.442  5230  5230 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:25.458   524  1975 I ActivityManager: Killing 3297:com.google.android.apps.messaging:rcs/u0a146 (adj 935): empty #17
+01-01 10:59:25.589  5230  5279 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+01-01 10:59:26.075   524   841 I ActivityManager: Killing 4353:com.google.android.apps.wallpaper/u0a152 (adj 985): empty #17
+01-01 10:59:26.226   524  2177 I ActivityManager: Killing 2970:com.google.android.apps.photos/u0a137 (adj 985): empty #17
+01-01 10:59:26.459   524   558 I ActivityManager: Killing 4434:com.google.android.apps.youtube.music/u0a140 (adj 985): empty #17
+01-01 10:59:26.486  5230  5322 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+01-01 10:59:26.488  5230  5322 I FA      : To enable faster debug mode event logging run:
+01-01 10:59:26.488  5230  5322 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.youtube
+01-01 10:59:26.823  5357  5422 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+01-01 10:59:26.823  5357  5422 I FA      : To enable faster debug mode event logging run:
+01-01 10:59:26.823  5357  5422 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.messaging
+01-01 10:59:26.910  1947  5462 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:26.911  1947  5462 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:27.171   524  2554 I ActivityManager: Killing 4581:com.google.android.configupdater/u0a118 (adj 985): empty #17
+01-01 10:59:27.262   524  1258 I ActivityManager: Killing 4654:com.google.android.deskclock/u0a129 (adj 975): empty #17
+01-01 10:59:27.309  5522  5522 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:27.309  5522  5522 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:27.381  5522  5555 I GAv4    : Google Analytics 202.3.00 is starting up. To enable debug logging on a device run:
+01-01 10:59:27.381  5522  5555 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+01-01 10:59:27.454   524  1764 I ActivityManager: Killing 4773:com.google.android.gm/u0a134 (adj 985): empty #17
+01-01 10:59:27.610  5463  5549 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+01-01 10:59:27.610  5463  5549 I FA      : To enable faster debug mode event logging run:
+01-01 10:59:27.610  5463  5549 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.maps
+01-01 10:59:27.853   524  2161 I ActivityManager: Killing 4832:com.android.chrome/u0a131 (adj 985): empty #17
+01-01 10:59:27.972  2773  4120 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-01 10:59:27.972  2773  4120 E libc    : Access denied finding property "service.adb.tls.port"
+01-01 10:59:27.991   524  1258 I ActivityManager: Killing 4899:com.google.android.onetimeinitializer/u0a149 (adj 985): empty #17
+01-01 10:59:28.257   524  1424 I ActivityManager: Killing 4927:com.google.android.packageinstaller/u0a88 (adj 985): empty #17
+01-01 10:59:28.271  1236  1537 D BluetoothAdapter: isLeEnabled(): ON
+01-01 10:59:28.639  5745  5745 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:28.639  5745  5745 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:28.693   524  1762 I ActivityManager: Killing 5061:com.google.android.projection.gearhead:car/u0a117 (adj 975): empty #17
+01-01 10:59:28.740  5745  5791 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+01-01 10:59:28.859   524  1258 I ActivityManager: Killing 4996:com.google.android.projection.gearhead:shared/u0a117 (adj 985): empty #17
+01-01 10:59:28.906  5745  5780 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+01-01 10:59:28.907  5745  5780 I FA      : To enable faster debug mode event logging run:
+01-01 10:59:28.907  5745  5780 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.youtube.music
+01-01 10:59:28.909  5845  5845 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:28.910  5845  5845 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-01 10:59:29.018   524  2176 I ActivityManager: Killing 5101:com.google.android.setupwizard/u0a115 (adj 975): empty #17
+01-01 10:59:29.455  1236  2547 I ChmraDebugLogger: [53] +vision.ocr:-1
+01-01 10:59:31.097  2773  4120 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-01 10:59:31.097  2773  4120 E libc    : Access denied finding property "service.adb.tls.port"
+01-01 10:59:32.534  5993  5993 I GAv4    : Google Analytics 201.7.02 is starting up. To enable debug logging on a device run:
+01-01 10:59:32.534  5993  5993 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+01-01 10:59:32.853   524   837 I ActivityManager: Killing 5127:com.google.android.syncadapters.contacts/u0a141 (adj 975): empty #17
+01-01 10:59:32.919   524   586 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{5a41e42 com.google.android.youtube/10147} BLOCKED
+01-01 10:59:32.919   524   586 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{a97caab com.google.android.gm/10134} BLOCKED
+01-01 10:59:32.919   524   586 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{1252e53 com.google.android.setupwizard/10115} BLOCKED
+01-01 10:59:32.919   524   586 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{6edd7a4 com.google.android.apps.maps/10135} BLOCKED
+01-01 10:59:32.919   524   586 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{8243390 com.google.android.videos/10142} BLOCKED
+01-01 10:59:32.919   524   586 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{178ddc2 com.google.android.projection.gearhead/10117} BLOCKED
+01-01 10:59:33.409  1236  2719 I NearbyMediums: BluetoothAdapter's name was not set by Nearby Connections, ignoring call to restore device name [CONTEXT service_id=54 ]
+01-01 10:59:33.954  1236  1537 D BluetoothAdapter: isLeEnabled(): ON
+01-01 10:59:33.956  1236  2856 D BluetoothLeScanner: onScannerRegistered() - status=0 scannerId=5 mScannerId=0
+01-01 10:59:35.245  1236  4548 I PTCommittedOperation: Receive new configuration for com.google.android.gms.chimera_debug
+01-01 10:59:39.223   524   524 I ActivityManager: Killing 4969:com.google.android.gms.ui/u0a122 (adj 985): empty #17
+01-01 10:59:39.772  6174  6174 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:59:39.788  6174  6174 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+01-01 10:59:39.788  6174  6174 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+01-01 10:59:39.788  6174  6174 I AndroidRuntime: Using default boot image
+01-01 10:59:39.788  6174  6174 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+01-01 10:59:39.788  6174  6174 I AndroidRuntime: Leaving lock profiling enabled
+01-01 10:59:39.788  6174  6174 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+01-01 10:59:39.954  1236  1537 D BluetoothAdapter: isLeEnabled(): ON
+01-01 10:59:40.041  6174  6174 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 10:59:40.065   783   783 V GrantPermissionsActivity: Logged buttons presented and clicked permissionGroupName=android.permission-group.LOCATION uid=10167 package=com.inower.lfp presentedButtons=44 clickedButton=0 sessionId=-2128390898972439405
+01-01 10:59:40.065   783   783 V GrantPermissionsActivity: Permission grant result requestId=-2128390898972439405 callingUid=10167 callingPackage=com.inower.lfp permission=android.permission.ACCESS_FINE_LOCATION isImplicit=false result=11
+01-01 10:59:40.065   783   783 V GrantPermissionsActivity: Permission grant result requestId=-2128390898972439405 callingUid=10167 callingPackage=com.inower.lfp permission=android.permission.ACCESS_COARSE_LOCATION isImplicit=true result=11
+01-01 10:59:40.107  6174  6174 D AndroidRuntime: Shutting down VM
+01-01 10:59:41.249   524   558 I ActivityManager: Killing 5357:com.google.android.apps.messaging:rcs/u0a146 (adj 965): empty #17
+01-01 10:59:45.690   524  2171 I ActivityManager: Killing 1656:android.process.acore/u0a79 (adj 985): empty #17
+01-01 10:59:46.263  6269  6269 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:59:46.266  6269  6269 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+01-01 10:59:46.266  6269  6269 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+01-01 10:59:46.266  6269  6269 I AndroidRuntime: Using default boot image
+01-01 10:59:46.266  6269  6269 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+01-01 10:59:46.266  6269  6269 I AndroidRuntime: Leaving lock profiling enabled
+01-01 10:59:46.266  6269  6269 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+01-01 10:59:46.491  6269  6269 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 10:59:47.610  6269  6269 D AndroidRuntime: Shutting down VM
+01-01 10:59:47.687   524   558 I ActivityManager: Killing 5424:com.google.android.cellbroadcastreceiver/u0a159 (adj 985): empty #17
+01-01 10:59:48.379  6289  6289 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:59:48.385  6289  6289 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+01-01 10:59:48.385  6289  6289 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+01-01 10:59:48.385  6289  6289 I AndroidRuntime: Using default boot image
+01-01 10:59:48.385  6289  6289 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+01-01 10:59:48.385  6289  6289 I AndroidRuntime: Leaving lock profiling enabled
+01-01 10:59:48.386  6289  6289 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+01-01 10:59:48.565  6289  6289 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 10:59:48.601  6289  6289 D AndroidRuntime: Shutting down VM
+01-01 10:59:48.664   783   783 V GrantPermissionsActivity: Logged buttons presented and clicked permissionGroupName=android.permission-group.LOCATION uid=10167 package=com.inower.lfp presentedButtons=44 clickedButton=4 sessionId=478465565847639097
+01-01 10:59:48.687   783   783 V GrantPermissionsActivity: Permission grant result requestId=478465565847639097 callingUid=10167 callingPackage=com.inower.lfp permission=android.permission.ACCESS_FINE_LOCATION isImplicit=false result=4
+01-01 10:59:48.688   783   783 V GrantPermissionsActivity: Permission grant result requestId=478465565847639097 callingUid=10167 callingPackage=com.inower.lfp permission=android.permission.ACCESS_COARSE_LOCATION isImplicit=true result=4
+01-01 10:59:49.750  6309  6309 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --classpath-dir=/apex/com.android.os.statsd/javalib --class-loader-context=PCL[];PCL[/system/framework/com.android.location.provider.jar:/system/framework/services.jar:/system/framework/ethernet-service.jar:/apex/com.android.permission/javalib/service-permission.jar:/apex/com.android.wifi/javalib/service-wifi.jar:/apex/com.android.ipsec/javalib/android.net.ipsec.ike.jar] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+01-01 10:59:49.920   524  6308 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~SQsnGZAGY3B3rvsnNiaD0A==/com.inower.lfp-H1lDk_bxOLgRO7cufuXr5g==/base.apk pkg=com.inower.lfp isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~SQsnGZAGY3B3rvsnNiaD0A==/com.inower.lfp-H1lDk_bxOLgRO7cufuXr5g==/oat classLoaderContext=PCL[]{}
+01-01 10:59:49.921   448   539 V installd: DexInv: --- BEGIN '/data/app/~~SQsnGZAGY3B3rvsnNiaD0A==/com.inower.lfp-H1lDk_bxOLgRO7cufuXr5g==/base.apk' ---
+01-01 10:59:49.932  6315  6315 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~SQsnGZAGY3B3rvsnNiaD0A==/com.inower.lfp-H1lDk_bxOLgRO7cufuXr5g== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+01-01 10:59:49.980   448   539 V installd: DexInv: --- END '/data/app/~~SQsnGZAGY3B3rvsnNiaD0A==/com.inower.lfp-H1lDk_bxOLgRO7cufuXr5g==/base.apk' (success) ---
+01-01 10:59:50.073   524  6308 I BackgroundDexOptService: Pinning optimized code {android, com.inower.lfp}
+01-01 10:59:50.073   524  6308 D IorapForwardingService: onPackagesUpdated: com.inower.lfp
+01-01 10:59:50.702   524  1941 I ActivityManager: Killing 3207:com.android.providers.calendar/u0a84 (adj 975): empty #17
+01-01 10:59:52.161   524   840 I ActivityManager: Killing 5745:com.google.android.apps.youtube.music/u0a140 (adj 935): empty #17
+01-01 10:59:52.494  6374  6374 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:59:52.500  6374  6374 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+01-01 10:59:52.500  6374  6374 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+01-01 10:59:52.500  6374  6374 I AndroidRuntime: Using default boot image
+01-01 10:59:52.500  6374  6374 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+01-01 10:59:52.500  6374  6374 I AndroidRuntime: Leaving lock profiling enabled
+01-01 10:59:52.500  6374  6374 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+01-01 10:59:52.574  1236  1537 D BluetoothAdapter: isLeEnabled(): ON
+01-01 10:59:52.575  1236  2330 D BluetoothLeScanner: onScannerRegistered() - status=0 scannerId=5 mScannerId=0
+01-01 10:59:52.591  6374  6374 D AndroidRuntime: Calling main entry com.android.commands.svc.Svc
+01-01 10:59:52.595  6374  6374 D BluetoothAdapter: enable(): BT already enabled!
+01-01 10:59:52.595  6374  6374 D AndroidRuntime: Shutting down VM
+01-01 10:59:53.125   524  2000 I ActivityManager: Killing 5154:com.google.android.videos/u0a142 (adj 975): empty #17
+01-01 10:59:53.860   524  2177 I ActivityManager: Killing 5230:com.google.android.youtube/u0a147 (adj 935): empty #17
+01-01 10:59:54.142   524   586 I AppsFilter: interaction: PackageSetting{91e748f com.inower.lfp/10167} -> PackageSetting{a97caab com.google.android.gm/10134} BLOCKED
