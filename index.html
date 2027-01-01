@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Inower</title>
-<meta name="claude:search" content="Live battery monitor for a Daly smart BMS over Web Bluetooth: a round power dial with the battery in the middle and round push buttons. Shows range in km or percent, volts, amps, watts, temperature, time to full, a power curve, alarms, and charging and discharging switches. Light and dark. Similar to a BMS or battery management app.">
+<meta name="claude:search" content="Live battery monitor for a Daly smart BMS over Web Bluetooth: a round power dial with the charge in percent in the middle and two toggle switches. Shows volts, amps, watts, temperature, time to full, a power curve, alarms, and charging and discharging switches. Light and dark. Similar to a BMS or battery management app.">
 <meta name="theme-color" content="#dfe2e5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -24,83 +24,87 @@
 @font-face{font-family:"Saira Semi Condensed";font-weight:700;font-display:swap;src:url(fonts/saira-700.woff2) format("woff2")}
 
 /* ---- colours, light and dark ---- */
-:root{color-scheme:light;--ff:"Saira Semi Condensed","Segoe UI",Roboto,Arial,sans-serif;--pb:clamp(84px,26.6vw,104px);
+:root{color-scheme:light;--ff:"Saira Semi Condensed","Segoe UI",Roboto,Arial,sans-serif;
+/* the whole screen fits on one page: --h is its height (set by the script), --u one hundredth of it, --w the width of the page,
+   --dh the height of the dial and --sh the height of the two switches; the curve takes whatever height is left */
+--h:100vh;--u:calc(var(--h)/100);--w:min(100vw,max(430px,calc(var(--h)*.52)));--dh:min(calc((var(--w) - 40px)*.9026),calc(var(--h)*.4));--sh:clamp(32px,calc(var(--h)*.047),56px);
 --bg:#dfe2e5;--ink:#0e0f11;--mute:#4f545a;--hair:#c3c8cd;--bd:#0e0f11;--seg:#fff;--sel:#0e0f11;--selk:#fff;--q:#0e0f11;--qk:#fff;
 --face:#fff;--bz1:#6f757d;--bz2:#b9bfc6;--track:#dfe3e7;--tick:#868c94;--ring:#a9afb7;
---case:#fff;--frame:#0e0f11;--neg:#0e0f11;--negk:#fff;--empty:#e3e6e9;--good:#4fd17f;--warn:#ffb347;--bad:#ff6b62;--fillk:#0e0f11;
+--good:#0e7a34;--warn:#b85400;--bad:#d3121b;
 --on:#12853e;--onk:#fff;--off:#e1141e;--offk:#fff;--chg:#169b49;--use:#f08a00;--chgt:#0e7a34;--uset:#a34e00;--axis:#0e0f11}
 :root[data-mode="dark"]{color-scheme:dark;
 --bg:#1b1d20;--ink:#fff;--mute:#b4b9c0;--hair:#3c4046;--bd:#6f757d;--seg:#0a0b0d;--sel:#fff;--selk:#0a0b0d;--q:#33373c;--qk:#fff;
 --face:#0a0b0d;--bz1:#a3a9b1;--bz2:#3a3e44;--track:#2b2e33;--tick:#7b818a;--ring:#3c4046;
---case:#0a0b0d;--frame:#fff;--neg:#fff;--negk:#000;--empty:#24272b;--good:#128040;--warn:#b86200;--bad:#c4121b;--fillk:#fff;
+--good:#4ade80;--warn:#ffb454;--bad:#ff6b62;
 --on:#22c55e;--onk:#06200f;--chg:#22c55e;--use:#ff9f1c;--chgt:#4ade80;--uset:#ffb454;--axis:#fff}
 
 /* ---- page ---- */
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-html{background:var(--bg);-webkit-text-size-adjust:100%}
+html{background:var(--bg);-webkit-text-size-adjust:100%;overscroll-behavior:none}
+:root[data-short]{--dh:min(calc((var(--w) - 40px)*.9026),calc(var(--h)*.345))}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 var(--ff)}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:disabled{cursor:not-allowed}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 p{margin:0}
-main{max-width:430px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 20px calc(28px + env(safe-area-inset-bottom,0px))}
+main{display:flex;flex-direction:column;width:var(--w);height:max(var(--h),500px);margin:0 auto;padding:calc(clamp(6px,var(--u)*1.7,18px) + env(safe-area-inset-top,0px)) 20px env(safe-area-inset-bottom,0px)}
+main>*{flex:none}
 .sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html[data-mode="light"] .lg-d,html[data-mode="dark"] .lg-l{display:none}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{display:block;width:128px;height:auto}
+.logo{display:block;width:auto;height:clamp(44px,calc(var(--u)*6.8),53px)}
 .btn{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--sel);color:var(--selk);font-weight:600;white-space:nowrap}
 .btn.alt,.live #conn{background:var(--q);color:var(--qk)}
 .btn.alt{box-shadow:inset 0 0 0 1.5px var(--bd)}
-#status{margin-top:8px;color:var(--mute);font-size:15px}
+#status{color:var(--mute);font-size:15px;line-height:1.3}
 /* shown only when the battery was not in the list */
 .more{min-height:44px;margin-top:8px;padding:0 16px;border:1.5px solid var(--bd);border-radius:22px;background:none;color:var(--ink);font-weight:600}
-#alarm{margin-top:10px;padding:12px 14px;border-radius:8px;background:#e1141e;color:#fff;font-size:17px;font-weight:700}
-.nb{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;margin-top:6px}
-.bname{display:flex;align-items:center;min-width:0}
+#alarm{padding:6px 12px;border-radius:8px;background:#e1141e;color:#fff;font-size:16px;line-height:1.3;font-weight:700}
+#alarm:not([hidden])+#status,#nameform:not([hidden])~#status{display:none}
+.nb{min-height:48px;margin-top:clamp(4px,var(--u)*1,10px)}
+.bname{display:flex;align-items:center;min-width:0;min-height:28px}
 .nm{min-width:0;font-size:21px;line-height:1.15;font-weight:700;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
-.nm.long{font-size:17px}
-.ibtn{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--mute)}
-#nameform{flex:1;display:flex;min-width:0}#nameform button{margin-left:8px}
+.ibtn{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-8px 0;padding:0;border:0;background:none;color:var(--mute)}
+#nameform{display:flex;min-width:0}#nameform button{margin-left:8px}
 #nameform input{flex:1;min-width:0;height:44px;padding:0 12px;border:1.5px solid var(--bd);border-radius:8px;background:transparent;font-size:16px}
 #nameform .btn{padding:0 14px}
-.unit{flex:none;display:flex;border-radius:22px;background:var(--seg)}
-.unit button{width:56px;height:44px;padding:0;border:0;border-radius:22px;background:none;font-size:17px;font-weight:700}
-.unit button[aria-pressed="true"]{background:var(--sel);color:var(--selk)}
-.hero{margin:8px -20px 0}
-.hero svg{display:block;width:100%;height:auto;overflow:visible}
+.hero{margin-top:clamp(4px,var(--u)*1,10px)}
+.hero svg{display:block;width:100%;height:var(--dh);overflow:visible}
 
-/* ---- readings around the two push buttons ---- */
-.panel{display:grid;grid-template-columns:minmax(0,1fr) var(--pb) var(--pb) minmax(0,1fr);grid-template-areas:"v c d t" "i c d a";column-gap:12px;align-items:center;margin-top:12px}
-.rd{display:flex;flex-direction:column;min-width:0;font-size:clamp(13px,4vw,15px);color:var(--mute)}
-.rd b{color:var(--ink);font-size:clamp(18px,6vw,25px);line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.rv{grid-area:v}.ri{grid-area:i}.rt{grid-area:t;text-align:right}.ra{grid-area:a;text-align:right}
-#tchg{grid-area:c}#tdis{grid-area:d}
-.sw{display:flex;flex-direction:column-reverse;align-items:center;padding:0;border:0;border-radius:12px;background:none;font-weight:600}
-.sv{display:flex;align-items:center;justify-content:center;width:var(--pb);height:var(--pb);margin-bottom:8px;padding:8px;border:6px solid var(--ring);border-radius:50%;box-shadow:inset 0 0 0 3px var(--face);background:var(--seg);color:var(--mute);font-size:29px;line-height:1;font-weight:700;text-align:center;transition:background-color .25s,color .25s}
-.sw.on .sv{background:var(--on);color:var(--onk)}
-.sw.off .sv{background:var(--off);color:var(--offk)}
-.sw.wait .sv{background:#ffb60a;color:#000;font-size:24px;animation:wait .7s ease-in-out infinite alternate}
-.sw.arm .sv{background:var(--ink);color:var(--bg);font-size:20px}
+/* ---- four readings on the left, the two switches below one another on the right ---- */
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.25fr);grid-template-areas:"v i c" "t a d";align-items:center;margin-top:clamp(4px,var(--u)*1.1,12px)}
+.rd{min-width:0;color:var(--mute);font-size:clamp(13px,4vw,15px);line-height:1.2}
+.rv{grid-area:v}.ri{grid-area:i}.rt{grid-area:t}.ra{grid-area:a}#tchg{grid-area:c}#tdis{grid-area:d}
+.rd b{display:block;color:var(--ink);font-size:min(6vw,clamp(20px,var(--u)*3.2,27px));line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* a switch: its name and state in words on the left, a plain toggle on the right; --x is where the knob stands, 0 off, 1 on */
+.sw{--x:0;display:flex;align-items:center;justify-content:space-between;min-width:0;min-height:clamp(44px,var(--u)*6.2,70px);padding:0 0 0 14px;border:0;border-left:1.5px solid var(--hair);background:none;line-height:1.2;text-align:left;white-space:nowrap}
+.sl{font-size:min(4.6vw,17px);font-weight:600}.sl span{display:block}.sl span+span{min-height:1.2em;color:var(--mute);font-size:min(4vw,15px)}
+.sv{position:relative;flex:none;width:calc(var(--sh)*1.72);height:var(--sh);border-radius:99px;background:var(--ring);touch-action:none;transition:background-color .25s}
+.sv i{position:absolute;top:3px;left:calc(3px + (100% - var(--sh))*var(--x));width:calc(var(--sh) - 6px);height:calc(var(--sh) - 6px);border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:left .22s ease-out}
+.sw.on,.sw.arm,.sw.wait.to1{--x:1}
+.sw.on .sv,.sw.arm .sv{background:var(--on)}.sw.on .sl span+span{color:var(--chgt)}
+.sw.off .sv{background:var(--off)}.sw.off .sl span+span,.sw.arm .sl span+span{color:var(--bad)}
+.sw.wait .sv{background:#ffb60a;animation:wait .7s ease-in-out infinite alternate}
+.sw.drag .sv i{transition:none}
 @keyframes wait{to{background-color:#ffd873}}
-.note{margin-top:10px;color:var(--mute);font-size:14px;text-align:center}
-.note.bad{padding:12px 14px;border-radius:8px;background:#e1141e;color:#fff;font-size:16px;font-weight:700}
+.note{margin-top:clamp(3px,var(--u)*.8,10px);color:var(--mute);font-size:14px;line-height:1.3;text-align:center}
+.note.bad{padding:7px 12px;border-radius:8px;background:#e1141e;color:#fff;font-size:16px;font-weight:700}
 
 /* ---- curve ---- */
-.curve{margin-top:12px}
+main>.curve{flex:1;display:flex;flex-direction:column;min-height:0;margin-top:clamp(0px,var(--u)*.5,8px)}.curve>*{flex:none}
 .tabs{display:flex;align-items:center}.tabs button+button{margin-left:20px}
-.tabs button{height:44px;padding:0;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font-weight:600}
+.tabs button{height:clamp(34px,var(--u)*5.1,44px);padding:0;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font-weight:600}
 .tabs button[aria-pressed="true"]{border-color:#e1141e;color:var(--ink);font-weight:700}
 .tabs span{margin-left:auto;color:var(--mute);font-size:14px}
-#leg{display:flex;flex-wrap:wrap;gap:2px 16px;min-height:20px;margin:10px 0 8px;font-size:14px}
-#leg:empty{display:none}
-#leg i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px}
-#chart{margin:0 -20px;background:var(--face)}
-#chart svg{display:block}
-#chart p{padding:28px 20px;color:var(--mute);font-size:15px}
-.foot{margin-top:18px;color:var(--mute);font-size:14px}
-.foot+.foot{margin-top:4px}.foot a{display:inline-block;padding:12px 0;color:inherit;text-underline-offset:3px}#ver{margin-left:16px}
+#leg{display:flex;flex-wrap:wrap;margin:clamp(3px,var(--u)*.9,10px) 0 clamp(3px,var(--u)*.6,8px);font-size:14px;line-height:1.3}
+#leg:empty{margin-bottom:0}#leg span+span{margin-left:16px}
+#leg i{display:inline-block;width:12px;height:10px;margin-right:6px}#leg .chg{background:var(--chg);clip-path:polygon(50% 0,100% 100%,0 100%)}#leg .use{background:var(--use);clip-path:polygon(0 0,100% 0,50% 100%)}
+.curve>#chart{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:10px;background:var(--face)}
+#chart svg,#chart p{position:absolute;top:0;left:0}
+#chart p{display:flex;align-items:center;width:100%;height:100%;padding:0 14px;color:var(--mute);font-size:15px;line-height:1.3}
+.foot{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;line-height:1.3}.foot a,.foot span{padding:clamp(5px,var(--u)*1,10px) 0;color:inherit}.foot a{text-underline-offset:3px}
 
 /* ---- the dial ---- */
 svg text{font-family:var(--ff);font-variant-numeric:tabular-nums}
@@ -109,23 +113,15 @@ svg text{font-family:var(--ff);font-variant-numeric:tabular-nums}
 .ac{stroke:var(--chg)}.au{stroke:var(--use)}
 .t1{fill:none;stroke:var(--tick);stroke-width:1.5}.t2{fill:none;stroke:var(--ink);stroke-width:2.5}.t0{stroke:var(--ink);stroke-width:4}
 .ptr{fill:#f0242e;transform-origin:195px 178px;transition:transform .6s ease-out}
-.neg{fill:var(--neg)}.negk{fill:none;stroke:var(--negk);stroke-width:2.5}
-.case{fill:var(--case);stroke:var(--frame);stroke-width:3}.emp{fill:var(--empty)}
-.lvl{fill:var(--lv);transition:fill .4s}.up{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.sh{fill:#fff;opacity:0}
-.chgon .sh{animation:rise 2.6s ease-in-out infinite}
-.lowon .lvl{animation:pulse 1.8s ease-in-out infinite}
-@keyframes rise{0%{transform:translateY(0);opacity:0}20%,75%{opacity:.28}100%{transform:translateY(-80px);opacity:0}}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
 .dial text{fill:var(--ink);text-anchor:middle}
-.dial .pw{font-size:34px;font-weight:700}.dial .sx{font-size:16px;font-weight:600}
-.dial .bt{fill:var(--fillk);font-size:78px;font-weight:700;letter-spacing:-1px}.dial .bt.w3{font-size:64px}.dial .bt.non{fill:var(--ink)}
-.dial .bu{font-size:28px;letter-spacing:0}
-.dial .tl{font-size:16px;fill:var(--mute)}.dial .tv{font-size:26px;font-weight:600}
-.dial .e{font-size:15px}.dial text.chg{fill:var(--chgt)}.dial text.use{fill:var(--uset)}.dial text.non{fill:var(--mute)}
-.ar.c{fill:var(--chg)}.ar.u{fill:var(--use)}.ar.r{fill:var(--mute);fill-opacity:.35}
-.ln{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
-.ax{stroke:var(--axis);stroke-width:1.5}
+.dial .pw{font-size:34px;font-weight:700}.dial .sx{font-size:17.5px;font-weight:600}
+.dial .bt{fill:var(--lv);font-size:116px;font-weight:700;letter-spacing:-1px;transition:fill .4s}.dial .bt.w3{font-size:104px}.dial .bt.non{fill:var(--ink)}
+.dial .bu{font-size:44px;letter-spacing:0}
+.dial .tl{font-size:17.5px;fill:var(--mute)}.dial .tv{font-size:26px;font-weight:600}
+.dial .e{font-size:16.5px}.dial .e.use{text-anchor:start}.dial .e.chg{text-anchor:end}
+:root[data-short] .dial .sx{font-size:22px;transform:translateY(5px)}:root[data-short] .dial .tl{font-size:22px;transform:translateY(3px)}:root[data-short] .dial .tv{font-size:31px;transform:translateY(8px)}:root[data-short] .dial .e{display:none}.dial text.chg{fill:var(--chgt)}.dial text.use{fill:var(--uset)}.dial text.non{fill:var(--mute)}
+.ar{stroke-width:2.5;stroke-linejoin:round;fill-opacity:.35}.ar.c{fill:var(--chg);stroke:var(--chg)}.ar.u{fill:var(--use);stroke:var(--use)}.ar.r{fill:var(--mute);stroke:var(--mute)}
+.ax{stroke:var(--axis);stroke-width:2.5}
 
 /* ---- battery list ---- */
 #list{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.62)}
@@ -145,7 +141,7 @@ svg text{font-family:var(--ff);font-variant-numeric:tabular-nums}
 .sig{flex:none;display:flex;align-items:flex-end;margin-left:14px}.sig i+i{margin-left:3px}.sig i{width:5px;border-radius:1px;background:var(--hair)}
 .sig i:nth-child(1){height:7px}.sig i:nth-child(2){height:12px}.sig i:nth-child(3){height:17px}.sig i:nth-child(4){height:22px}
 .sig[data-g="1"] i:nth-child(-n+1),.sig[data-g="2"] i:nth-child(-n+2),.sig[data-g="3"] i:nth-child(-n+3),.sig[data-g="4"] i{background:var(--chg)}
-.la{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.la .more{margin-top:0}
+.la{display:flex;flex-wrap:wrap;margin:-2px 0 0 -8px}.la>*{margin:8px 0 0 8px!important}.la .more{margin-top:0}
 
 /* ---- opening screen in the browser; the Android app shows the logo itself ---- */
 #splash{position:fixed;top:0;right:0;bottom:0;left:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg);animation:spin .45s ease both,spout .45s ease 1.6s forwards}
@@ -155,7 +151,7 @@ html[data-app] #splash{display:none}
 @keyframes spin{from{opacity:0;transform:scale(.94)}}
 @keyframes spout{to{opacity:0;visibility:hidden}}
 @keyframes scan{0%,100%{transform:scaleX(.2)}50%{transform:scaleX(1)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.chgon .sh,.lowon .lvl,#splash i,#listmsg.busy::before,.sw.wait .sv{animation:none}#splash{animation:spout .01s linear 1.5s forwards}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}#splash i,#listmsg.busy::before,.sw.wait .sv{animation:none}#splash{animation:spout .01s linear 1.5s forwards}}
 </style>
 </head>
 <body>
@@ -175,15 +171,13 @@ html[data-app] #splash{display:none}
 <div><h1 class="sr">Inower</h1><img class="logo lg-l" src="logo.png" alt="INOWER Innovative Power" width="128" height="53"><img class="logo lg-d" src="logo-dark.png" alt="INOWER Innovative Power" width="128" height="53"></div>
 <button class="btn" id="conn">Connect</button>
 </header>
-<p id="status" role="status">Not connected</p>
-<button class="more" id="more" hidden>Show all Bluetooth devices</button>
-<p class="note" id="newname" hidden></p>
-<div id="alarm" role="alert" hidden></div>
-
 <div class="nb">
 <div class="bname" id="namerow"><span class="nm" id="bnm">My battery</span><button class="ibtn" id="brename" aria-label="Rename battery"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4 20 7.5 8.5 19 4 20z"/></svg></button></div>
 <form id="nameform" hidden><input id="nameinput" type="text" maxlength="24" autocomplete="off" aria-label="Battery name"><button class="btn" type="submit">Save</button><button class="btn alt" type="button" id="namecancel">Cancel</button></form>
-<div class="unit" id="unit" role="group" aria-label="Show battery level as"><button data-u="km" aria-label="Range in km" aria-pressed="true">km</button><button data-u="%" aria-label="Charge in percent" aria-pressed="false">%</button></div>
+<div id="alarm" role="alert" hidden></div>
+<p id="status" role="status">Not connected</p>
+<button class="more" id="more" hidden>Show all Bluetooth devices</button>
+<p class="note" id="newname" hidden></p>
 </div>
 
 <section class="hero" aria-label="Battery level">
@@ -195,17 +189,16 @@ html[data-app] #splash{display:none}
 <div class="rd ri"><b id="i">--</b>amps</div>
 <div class="rd rt"><b id="t">--</b>temp</div>
 <div class="rd ra"><b id="a">--</b>alarms</div>
-<button class="sw" id="tchg" role="switch" aria-checked="false" disabled><span id="nchg">Charging</span><span class="sv" id="lchg">--</span></button>
-<button class="sw" id="tdis" role="switch" aria-checked="false" disabled><span id="ndis">Discharging</span><span class="sv" id="ldis">--</span></button>
+<button class="sw" id="tchg" role="switch" aria-checked="false" disabled><span class="sl"><span id="nchg">Charging</span><span id="lchg">--</span></span><span class="sv"><i></i></span></button>
+<button class="sw" id="tdis" role="switch" aria-checked="false" disabled><span class="sl"><span id="ndis">Discharging</span><span id="ldis">--</span></span><span class="sv"><i></i></span></button>
 </section>
 <p class="note" id="swnote">Connect to your battery to use the switches.</p>
 
 <section class="curve" aria-label="Charge and discharge curve">
-<div class="tabs" id="metrics" role="group" aria-label="Curve shows"><button data-m="p" aria-pressed="true">Power</button><button data-m="i" aria-pressed="false">Current</button><button data-m="r" aria-pressed="false" id="mr">Range</button><span id="span"></span></div>
+<div class="tabs" id="metrics" role="group" aria-label="Curve shows"><button data-m="p" aria-pressed="true">Power</button><button data-m="i" aria-pressed="false">Current</button><button data-m="r" aria-pressed="false">Charge</button><span id="span"></span></div>
 <div id="leg"></div>
 <div id="chart"></div>
 </section>
-<p class="foot">The charging and discharging switches send commands to the BMS. Everything else only reads from it.<span id="webnote"> Bluetooth needs Chrome or Edge on Android, Windows, macOS or Linux.</span></p>
 <p class="foot"><a href="https://khnaatif85.github.io/privacy.html">Privacy policy</a><span id="ver"></span></p>
 </main>
 
@@ -223,8 +216,8 @@ const ALARMS=[
 [0,4,'Pack voltage high'],[0,5,'Pack voltage high (severe)'],[0,6,'Pack voltage low'],[0,7,'Pack voltage low (severe)'],
 [1,0,'Charge temperature high'],[1,1,'Charge temperature high (severe)'],[1,2,'Charge temperature low'],[1,3,'Charge temperature low (severe)'],
 [1,4,'Discharge temperature high'],[1,5,'Discharge temperature high (severe)'],[1,6,'Discharge temperature low'],[1,7,'Discharge temperature low (severe)']];
-let S={},rx=[],dev=null,wch=null,run=0,live=false,unit='km';
-try{unit=localStorage.getItem('unit')==='%'?'%':'km'}catch(e){}
+let S={},rx=[],dev=null,wch=null,run=0,live=false;
+try{localStorage.removeItem('unit')}catch(e){}// left over from older versions
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const put=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t};
 const num=(x,d)=>x==null||isNaN(x)?'--':(x<0&&Math.abs(x)>=.5/10**d?'−':'')+Math.abs(x).toFixed(d);
@@ -452,10 +445,10 @@ function failed(k,why){
   const t=warn=why+NAME[k]+' did not switch '+(on?'on':'off')+'. Try again'+(k==='dis'&&!on?', or cut the power by hand':'')+'.';
   render();setTimeout(()=>{if(warn===t){warn='';render()}},15000);
 }
-async function setMos(k){
+async function setMos(k,sure){
   if(!live||S[k]==null||pend[k])return;
   const on=!S[k];warn='';
-  if(!on&&!armed[k]){armed[k]=setTimeout(()=>{armed[k]=null;render()},4000);render();return}
+  if(!on&&!sure&&!armed[k]){armed[k]=setTimeout(()=>{armed[k]=null;render()},4000);render();return}
   clearTimeout(armed[k]);armed[k]=null;
   const p=pend[k]={on},end=Date.now()+WAIT;render();
   try{
@@ -466,6 +459,28 @@ async function setMos(k){
     }
     if(pend[k]===p)failed(k,'');
   }catch(e){if(pend[k]===p)failed(k,'The command could not be sent. ')}
+}
+
+// Pulling the knob all the way across switches at once, in either direction, because that is a deliberate movement.
+// A plain tap works too; switching off by tap asks for a second tap.
+let pulled=null;
+function slider(k){
+  const b=$('t'+k),t=b.querySelector('.sv'),knob=t.querySelector('i');let d=null,slid=0;
+  t.onpointerdown=e=>{
+    slid=0;const r=knob.getBoundingClientRect(),way=t.clientWidth-6-r.width;
+    if(d||!e.isPrimary||e.button||!live||S[k]==null||pend[k]||e.clientX<r.left-14||e.clientX>r.right+14)return;
+    d={id:e.pointerId,x:e.clientX,from:S[k]?1:0,at:S[k]?1:0,way,moved:false};t.setPointerCapture(e.pointerId);
+  };
+  t.onpointermove=e=>{
+    if(!d||e.pointerId!==d.id)return;const m=e.clientX-d.x;if(!d.moved&&Math.abs(m)<6)return;
+    d.moved=true;pulled=b;d.at=Math.max(0,Math.min(1,d.from+m/d.way));b.classList.add('drag');b.style.setProperty('--x',d.at.toFixed(3));
+  };
+  t.onpointerup=t.onpointercancel=e=>{
+    if(!d||e.pointerId!==d.id)return;const p=d;d=null;if(!p.moved)return;
+    pulled=null;slid=Date.now();b.classList.remove('drag');b.style.removeProperty('--x');
+    if(e.type==='pointerup'&&Math.abs(p.at-p.from)>.85&&!!S[k]===!!p.from)setMos(k,true);
+  };
+  b.onclick=()=>{if(Date.now()-slid<400)return;setMos(k)};
 }
 
 // ---- history, time estimate and curve ----
@@ -485,6 +500,7 @@ function timeLeft(){
   if(S.soc==null||S.i==null||!S.rem||S.soc<1)return null;
   const chg=S.i>=.3,have=S.rem/1000,size=have*100/S.soc,n=Date.now();
   if(chg&&S.soc>=99.5)return{full:true};
+  if(!chg&&S.dis===false)return null;// switched off: nothing is being used
   if(size<2||size>2000)return null;
   let sum=0,c=0,gap=0,gs=0,back=0;
   for(let k=hist.length-1;k>=0&&n-hist[k].t<=(chg?60000:300000);k--){
@@ -502,52 +518,49 @@ function timeLeft(){
 function chart(){
   const el=$('chart');
   if(hist.length<2){el.innerHTML='<p>The curve appears a few seconds after you connect.</p>';$('leg').innerHTML='';put('span','');return}
-  const W=el.clientWidth||350,H=138,k=metric,val=hist.map(h=>h[k]),big=Math.max(...val),small=Math.min(...val);
-  let mx=100,mn=0;
-  if(k!=='r'){const m=k==='p'?50:1;mx=Math.max(big*1.08,small<-m?0:m);mn=Math.min(small*1.08,big>m?0:-m);mx=Math.max(mx,0);mn=Math.min(mn,0)}
+  const W=el.clientWidth||350,H=Math.max(16,el.clientHeight),k=metric,val=hist.map(h=>h[k]),big=Math.max(...val),small=Math.min(...val);
+  // power and current have a reference line that always stays in the middle: charging above it, using below it, both to the
+  // same scale; the charge in percent rises from the bottom
+  const pct=k==='r',L=12,z=pct?H-8:H/2,mx=pct?104:Math.max(big,-small,k==='p'?50:1)*1.06;
   const t0=hist[0].t,span=Math.max(hist[hist.length-1].t-t0,1000);
-  const X=t=>((t-t0)/span*W).toFixed(1),Y=v=>(4+(mx-v)/(mx-mn)*(H-8)).toFixed(1),z=Y(0);
-  const line=hist.map(h=>X(h.t)+' '+Y(h[k])).join('L'),area=`M0 ${z}L${line}L${W} ${z}Z`;
-  const name=k==='p'?'Power':k==='i'?'Current':unit==='km'?'Range':'Charge',u=k==='p'?' W':k==='i'?' A':unit==='km'?' km':'%',dg=k==='i'?1:0;
-  const body=k==='r'?`<path class="ar r" d="${area}"/><path class="ln" d="M${line}"/>`:
-    `<g clip-path="url(#ca)"><path class="ar c" d="${area}"/></g><g clip-path="url(#cb)"><path class="ar u" d="${area}"/></g>`;
-  el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${name} over time"><defs><clipPath id="ca"><rect width="${W}" height="${z}"/></clipPath><clipPath id="cb"><rect y="${z}" width="${W}" height="${(H-z).toFixed(1)}"/></clipPath></defs>${body}<path class="ax" d="M0 ${z}H${W}"/></svg>`;
+  const X=t=>(L+(t-t0)/span*(W-2*L)).toFixed(1),Y=v=>(z-v/mx*(z-6)).toFixed(1);
+  const area=(c,f)=>`<path class="ar ${c}" d="M${L} ${z}L${hist.map(h=>X(h.t)+' '+Y(f(h[k]))).join('L')}L${W-L} ${z}Z"/>`;
+  const name=k==='p'?'Power':k==='i'?'Current':'Charge',u=k==='p'?' W':k==='i'?' A':'%',dg=k==='i'?1:0;
+  const body=pct?area('r',v=>v):(big>0?area('c',v=>Math.max(0,v)):'')+(small<0?area('u',v=>Math.min(0,v)):'');
+  el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${name} over time">${body}<path class="ax" d="M${L} ${z}H${W-L}"/></svg>`;
   put('span',span<120000?'last '+Math.round(span/1000)+' s':'last '+Math.round(span/60000)+' min');
-  const lim=k==='p'?15:.3,part=(c,t)=>`<span><i style="background:var(--${c})"></i>${t}</span>`;
+  const lim=k==='p'?15:.3,part=(c,t)=>`<span><i class="${c}"></i>${t}</span>`;
   $('leg').innerHTML=k==='r'?`<span>From ${Math.round(val[0])}${u} to ${Math.round(val[val.length-1])}${u}</span>`:
-    (big>=lim?part('chg',`Charging, peak ${big.toFixed(dg)}${u}`):'')+(small<=-lim?part('use',`Using, peak ${Math.abs(small).toFixed(dg)}${u}`):'')||'<span>No current yet</span>';
+    (big>=lim?part('chg',`Charging, peak ${k==='p'?watts(big):big.toFixed(dg)+u}`):'')+(small<=-lim?part('use',`Using, peak ${k==='p'?watts(-small):(-small).toFixed(dg)+u}`):'')||'<span>No current yet</span>';
 }
 document.querySelectorAll('#metrics button').forEach(b=>b.onclick=()=>{metric=b.dataset.m;document.querySelectorAll('#metrics button').forEach(x=>x.setAttribute('aria-pressed',x===b));chart()});
 
-// ---- the dial with the battery: built once, then only updated, so the movement never restarts ----
+// ---- the dial: built once, then only updated, so the movement never restarts ----
 function dialSVG(){
   const c=(t,r)=>{const a=t*Math.PI/180;return (195+r*Math.sin(a)).toFixed(1)+' '+(178-r*Math.cos(a)).toFixed(1)};
   let t1='',t2='';for(let k=-20;k<=20;k++){if(!k)continue;k%5?t1+=`M${c(k*6.25,130)}L${c(k*6.25,137)}`:t2+=`M${c(k*6.25,126)}L${c(k*6.25,137)}`}
-  return `<svg class="dial" viewBox="0 0 390 352" role="img"><defs><linearGradient id="db" x2="0" y2="1"><stop offset="0" style="stop-color:var(--bz1)"/><stop offset="1" style="stop-color:var(--bz2)"/></linearGradient><clipPath id="dc"><rect x="118" y="133" width="154" height="86" rx="4"/></clipPath></defs>`+
+  return `<svg class="dial" viewBox="0 0 390 352" role="img"><defs><linearGradient id="db" x2="0" y2="1"><stop offset="0" style="stop-color:var(--bz1)"/><stop offset="1" style="stop-color:var(--bz2)"/></linearGradient></defs>`+
   `<circle cx="195" cy="178" r="174" fill="url(#db)"/><circle cx="195" cy="178" r="170" style="fill:var(--face)"/>`+
   `<path class="trk" d="M72.1 264A150 150 0 1 1 317.9 264"/><path class="ac" pathLength="100" d="M195 28A150 150 0 0 1 317.9 264"/><path class="au" pathLength="100" d="M195 28A150 150 0 0 0 72.1 264"/>`+
   `<path class="t1" d="${t1}"/><path class="t2" d="${t2}"/><path class="t0" d="M195 20V36"/><path class="ptr" d="M195 16L201.500 46H188.500Z"/>`+
-  `<text class="pw" x="195" y="88">--</text><text class="sx non" x="195" y="106"></text>`+
-  `<rect x="131" y="113" width="36" height="16" rx="3" fill="#e1141e"/><path d="M144 120.5h10M149 115.5v10" stroke="#fff" stroke-width="2"/><rect class="neg" x="223" y="113" width="36" height="16" rx="3"/><path class="negk" d="M236 120.5h10"/>`+
-  `<rect class="case" x="112.5" y="127.5" width="165" height="97" rx="9"/><g clip-path="url(#dc)"><rect class="emp" x="118" y="133" width="154" height="86"/><g class="up"><rect class="lvl" x="118" y="133" width="154" height="86"/><rect class="sh" x="118" y="201" width="154" height="18"/></g></g>`+
-  `<text class="bt" x="195" y="204"><tspan class="bn"></tspan><tspan class="bu" dx="5"></tspan></text>`+
-  `<text class="tl" x="195" y="252"></text><text class="tv" x="195" y="280"></text><text class="e use" x="100" y="294">Using</text><text class="e chg" x="290" y="294">Charging</text></svg>`;
+  `<text class="pw" x="195" y="88">--</text><text class="sx non" x="195" y="108"></text>`+
+  `<text class="bt" x="195" y="216"><tspan class="bn"></tspan><tspan class="bu" dx="5">%</tspan></text>`+
+  `<text class="tl" x="195" y="247"></text><text class="tv" x="195" y="274"></text><text class="e use" x="86" y="298">Using</text><text class="e chg" x="304" y="298">Charging</text></svg>`;
 }
 const set=(e,t)=>{if(e.textContent!==t)e.textContent=t};
+const watts=x=>x<9999.5?Math.round(x)+' W':(x/1000).toFixed(1)+' kW';
 function drawDial(svg,o){
-  const q=s=>svg.querySelector(s),p=o.soc==null?0:Math.max(0,Math.min(100,o.soc)),km=o.unit==='km',n=o.soc==null?'--':String(Math.round(p));
-  // battery: colour and height of the level, and the number; two dashes drop a little, level with the middle of "km" or "%"
-  const d=o.soc==null?(km?15:12.6):0,w=o.w||0,f=Math.max(-1,Math.min(1,w>0?w/DIAL.charge:w/DIAL.use));
+  const q=s=>svg.querySelector(s),p=o.soc==null?0:Math.max(0,Math.min(100,o.soc)),n=o.soc==null?'--':String(Math.round(p));
+  // the number is green from 50, orange below 50 and red below 20; two dashes drop a little, level with the middle of the percent sign
+  const d=o.soc==null?18.4:0,w=o.w||0,f=Math.max(-1,Math.min(1,w>0?w/DIAL.charge:w/DIAL.use));
   svg.style.setProperty('--lv',p<20?'var(--bad)':p<50?'var(--warn)':'var(--good)');
-  q('.up').style.transform=`translateY(${(86*(1-p/100)).toFixed(1)}px)`;
-  set(q('.bn'),n);q('.bn').setAttribute('dy',d);set(q('.bu'),o.unit);q('.bu').setAttribute('dy',-d);
+  set(q('.bn'),n);q('.bn').setAttribute('dy',d);q('.bu').setAttribute('dy',-d);
   const b=q('.bt');b.classList.toggle('w3',o.soc!=null&&Math.round(p)>99);b.classList.toggle('non',o.soc==null);
-  svg.classList.toggle('chgon',o.soc!=null&&o.dir>0);svg.classList.toggle('lowon',o.soc!=null&&p<20);
-  svg.setAttribute('aria-label','Battery '+(o.soc==null?'level unknown':n+(km?' kilometres of range':' percent charge')));
+  svg.setAttribute('aria-label','Battery '+(o.soc==null?'level unknown':n+' percent'));
   // power: needle, coloured arc and watts
   q('.ac').style.strokeDasharray=`${(Math.max(0,f)*100).toFixed(1)} 100`;q('.au').style.strokeDasharray=`${(Math.max(0,-f)*100).toFixed(1)} 100`;
   q('.ptr').style.transform=`rotate(${(125*f).toFixed(1)}deg)`;
-  set(q('.pw'),o.w==null?'--':Math.abs(Math.round(o.w))+' W');
+  set(q('.pw'),o.w==null?'--':watts(Math.abs(o.w)));
   const s=q('.sx');set(s,o.state);s.setAttribute('class','sx '+(o.dir>0?'chg':o.dir<0?'use':'non'));
   set(q('.tl'),o.time?(o.time.full?'':o.time.chg?'Full in about':'Lasts about'):'');set(q('.tv'),o.time?(o.time.full?'Full':o.time.txt):'');
 }
@@ -557,20 +570,14 @@ $('dial').innerHTML=dialSVG();
 const DEF_NAME='My battery';let bkey='bname';
 const inDemo=()=>bkey==='bname:demo';
 function getName(){const d=inDemo()?DEMO:DEF_NAME;try{return localStorage.getItem(bkey)||(!inDemo()&&localStorage.getItem('bname'))||d}catch(e){return d}}
-function showName(){const n=getName();put('bnm',n);$('bnm').classList.toggle('long',n.length>13)}
-function editName(on){$('nameform').hidden=!on;$('namerow').hidden=$('unit').hidden=on;if(on){const i=$('nameinput');i.value=getName();i.focus();i.select()}else $('brename').focus()}
+function showName(){put('bnm',getName())}
+function editName(on){$('nameform').hidden=!on;$('namerow').hidden=on;if(on){const i=$('nameinput');i.value=getName();i.focus();i.select()}else{$('brename').focus();setTimeout(fit,1200)}}
 $('brename').onclick=()=>editName(true);
 $('namecancel').onclick=()=>editName(false);
 $('nameinput').onkeydown=e=>{if(e.key==='Escape')editName(false)};
 $('nameform').onsubmit=e=>{e.preventDefault();const n=$('nameinput').value.trim().slice(0,24)||(inDemo()?DEMO:DEF_NAME);try{localStorage.setItem(bkey,n);if(!inDemo())localStorage.setItem('bname',n)}catch(x){}showName();editName(false)};
 
-// ---- range or charge ----
-function setUnit(u){
-  unit=u;try{localStorage.setItem('unit',u)}catch(e){}
-  document.querySelectorAll('#unit button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===u));
-  put('mr',u==='km'?'Range':'Charge');render();chart();
-}
-document.querySelectorAll('#unit button').forEach(b=>b.onclick=()=>setUnit(b.dataset.u));
+// ---- colours around the page ----
 // the bars above and below the page take its colour; while the list is open the top one is dimmed like the page behind the list
 const tint=()=>{
   const c=getComputedStyle(root).getPropertyValue('--bg').trim(),d=root.dataset.mode==='dark',open=!$('list').hidden;
@@ -584,7 +591,7 @@ new MutationObserver(tint).observe(root,{attributes:true,attributeFilter:['data-
 function render(){
   if(sample())chart();
   const dir=S.i==null?null:Math.abs(S.i)<.3?0:S.i>0?1:-1,w=S.v!=null&&S.i!=null?S.v*S.i:null,time=timeLeft();
-  const o={soc:S.soc==null||isNaN(S.soc)?null:S.soc,unit,dir,w,time,state:dir==null?'No data yet':dir>0?'Charging':dir<0?'Using':'Idle'};
+  const o={soc:S.soc==null||isNaN(S.soc)?null:S.soc,dir,w,time,state:dir==null?'No data yet':dir>0?'Charging':dir<0?'Using':'Idle'};
   drawDial($('dial').firstChild,o);
   put('v',num(S.v,1));put('i',num(S.i,Math.abs(S.i)>=99.95?0:1));
   const t=(S.temps||[]).filter(x=>x!=null),hot=t.length?Math.max(...t):S.tmax;
@@ -592,24 +599,29 @@ function render(){
   for(const k of ['chg','dis']){
     const b=$('t'+k),on=S[k],arm=!!armed[k],w=pend[k];
     b.setAttribute('aria-checked',!!on);b.setAttribute('aria-busy',!!w);b.disabled=!live||on==null;
-    b.className='sw'+(on==null?'':w?' wait':arm?' arm':on?' on':' off');
+    b.className='sw'+(on==null?'':w?' wait to'+(w.on?1:0):arm?' arm':on?' on':' off')+(b===pulled?' drag':'');
     put('n'+k,w?(w.on?'Turning on':'Turning off'):arm?'Turn off?':NAME[k]);put('l'+k,on==null?'--':w?'Wait…':arm?'Tap again':on?'On':'Off');
   }
   const a=['chg','dis'].find(k=>armed[k]);
-  put('swnote',warn||(a?`Tap the ${NAME[a].toLowerCase()} switch again within 4 seconds to turn it off.`:waiting()?'Waiting for the BMS to confirm.':!live?'Connect to your battery to use the switches.':S.dis===false?'Discharging is off, so the load has no power.':'Turning discharging off cuts power to the load.'));
+  put('swnote',warn||(a?'Tap again within 4 seconds to turn it off.':waiting()?'Waiting for the BMS to confirm.':!live?'Connect to your battery to use the switches.':S.dis===false?'Discharging is off, so the load has no power.':'Turning discharging off cuts power to the load.'));
   $('swnote').classList.toggle('bad',!!warn);
-  const fl=S.gotFaults?S.faults:null,bar=$('alarm'),msg=fl&&fl.length?fl.join('. '):'';
+  const fl=S.gotFaults?S.faults:null,bar=$('alarm'),msg=fl?fl.map((t,n)=>n?t.toLowerCase():t).join(', '):'';
   bar.hidden=!msg;put('alarm',msg);
   put('a',fl?String(fl.length):'--');$('a').style.color=fl?(msg?'var(--off)':'var(--chgt)'):'';
 }
 
 $('conn').onclick=()=>live?(stop(),status('Disconnected')):NATIVE?openList():connect(false);
 $('more').onclick=()=>connect(true);
-$('tchg').onclick=()=>setMos('chg');$('tdis').onclick=()=>setMos('dis');
-if(NATIVE){$('webnote').hidden=true;try{const a=JSON.parse(NATIVE.about()).app;if(a)put('ver','Version '+a)}catch(e){}}
+for(const k of ['chg','dis'])slider(k);
+if(NATIVE){try{const a=JSON.parse(NATIVE.about()).app;if(a)put('ver','Version '+a)}catch(e){}}
 else if(!navigator.bluetooth)status('Bluetooth is not available in this browser. Open the page in Chrome or Edge.');
-new ResizeObserver(()=>{const w=$('chart').clientWidth;if(w!==chart.w){chart.w=w;chart()}}).observe($('chart'));
-setUnit(unit);showName();tint();
+// Android's back gesture starts at the right edge too; the app asks it to stay out of the strip with the switches
+const strip=()=>{if(NATIVE&&NATIVE.strip)NATIVE.strip($('tchg').getBoundingClientRect().top,$('tdis').getBoundingClientRect().bottom)};
+new ResizeObserver(()=>{const e=$('chart'),w=e.clientWidth+'x'+e.clientHeight;if(w!==chart.w){chart.w=w;chart();strip()}}).observe($('chart'));
+// the page is exactly as high as the screen; while a name is typed it keeps its height, so the keyboard doesn't squeeze it
+const fit=()=>{const h=innerHeight;if(h&&$('nameform').hidden){root.style.setProperty('--h',h+'px');root.toggleAttribute('data-short',h<640)}};
+addEventListener('resize',fit);fit();
+render();chart();showName();tint();
 setTimeout(()=>{const s=$('splash');if(s)s.remove()},2200);
 if('serviceWorker' in navigator&&!NATIVE)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
