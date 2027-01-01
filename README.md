@@ -1,12 +1,10 @@
-# INOWER LFP - installable app package
+# INOWER LFP website
 
-Files: index.html (the app), manifest.webmanifest, sw.js (offline cache), icons/.
+This folder is the app. The Android app on customers' phones opens this website, so replacing these files updates the app.
 
-1. Host this folder over HTTPS (e.g. GitHub Pages).
-2. Open the hosted address at pwabuilder.com, choose Android, and generate the package (.aab).
-   Choose a package ID such as com.inower.lfp and let PWABuilder create the signing key. Keep the key file and its password safe.
-3. Upload the .aab in Play Console: Test and release > Testing > Internal testing.
-4. Add the Digital Asset Links file (.well-known/assetlinks.json) to the hosted site using the SHA-256 fingerprint from Play Console
-   (Test and release > App integrity > App signing), otherwise the app shows a browser address bar.
+- `index.html` is the whole app. Near the top, `window.APP={testing:true,look:'1'}` controls the testing phase. Set `testing` to `false` and `look` to `'1'` (Sport) or `'3'` (Vintage) when one look is chosen.
+- `sw.js` keeps a copy on the phone for use without internet. Raise the version number in it with every upload.
+- `manifest.webmanifest` and `icons` hold the app name and icon.
+- `fonts` holds Exo 2 and Saira Semi Condensed, both under the SIL Open Font License 1.1 (https://openfontlicense.org).
 
-The icon is a placeholder; replace the files in icons/ with the approved INOWER logo.
+Do not delete `.well-known/assetlinks.json` or `.nojekyll` from the repository. Without them the Android app shows a browser address bar.
