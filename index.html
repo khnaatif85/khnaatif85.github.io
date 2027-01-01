@@ -70,6 +70,9 @@ html[data-mode="light"] .lg-d,html[data-mode="dark"] .lg-l{display:none}
 html[data-look="3"] .btn{border-radius:22px}
 html[data-look="3"] .live #conn{box-shadow:none}
 #status{margin-top:8px;color:var(--mute);font-size:15px}
+/* shown only when the battery was not in the list */
+.more{min-height:44px;margin-top:8px;padding:0 16px;border:1.5px solid var(--bd);border-radius:8px;background:none;color:var(--ink);font-weight:600}
+html[data-look="3"] .more{border-radius:22px}
 #alarm{margin-top:10px;padding:12px 14px;border-radius:8px;background:#e1141e;color:#fff;font-size:17px;font-weight:700}
 .nb{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;margin-top:6px}
 .bname{display:flex;align-items:center;min-width:0}
@@ -226,6 +229,8 @@ html[data-mode="dark"] #splash{background:#000;color:#fff}
 <button class="btn" id="conn">Connect</button>
 </header>
 <p id="status" role="status">Not connected</p>
+<button class="more" id="more" hidden>Show all Bluetooth devices</button>
+<p class="note" id="newname" hidden></p>
 <div id="alarm" role="alert" hidden></div>
 
 <div class="nb">
@@ -272,7 +277,7 @@ html[data-mode="dark"] #splash{background:#000;color:#fff}
 <script>
 const $=id=>document.getElementById(id),root=document.documentElement;
 const SVC=0xfff0,NOTIFY=0xfff1,WRITE=0xfff2;
-// Only Bluetooth devices whose name starts with one of these appear in the device list.
+// Bluetooth names that appear in the device list start with one of these.
 // If you rename the BMS Bluetooth name for your customers (e.g. "INOWER-"), change or add it here.
 const ALLOWED_PREFIXES=['DL-','Daly','JK'];
 // Vintage look: watts at the end of the dial, on the charging side and on the using side.
@@ -331,31 +336,64 @@ async function poll(id){
   }
 }
 
-async function connect(){
+// The list shows names from ALLOWED_PREFIXES, anything that offers the Daly service (so a renamed BMS appears too),
+// and batteries this phone has used before. If the battery is still missing, the customer can list every device.
+const KNOWN='bnames';
+function knownNames(){try{return JSON.parse(localStorage.getItem(KNOWN)||'[]').filter(n=>typeof n==='string'&&n)}catch(e){return[]}}
+function remember(n){if(n)try{localStorage.setItem(KNOWN,JSON.stringify([...new Set([n,...knownNames()])].slice(0,8)))}catch(e){}}
+const usual=n=>ALLOWED_PREFIXES.some(p=>(n||'').startsWith(p));
+function choices(all){
+  if(all)return{acceptAllDevices:true,optionalServices:[SVC]};
+  return{filters:[...ALLOWED_PREFIXES.map(p=>({namePrefix:p})),{services:[SVC]},...knownNames().map(n=>({name:n}))],optionalServices:[SVC]};
+}
+async function openBms(d){
+  const srv=await d.gatt.connect(),sv=await srv.getPrimaryService(SVC);
+  const n=await sv.getCharacteristic(NOTIFY),w=await sv.getCharacteristic(WRITE);
+  n.addEventListener('characteristicvaluechanged',onNotify);
+  await n.startNotifications();
+  return w;
+}
+const onNotify=e=>onData(e.target.value);
+async function connect(all){
   if(!navigator.bluetooth){status('This browser has no Bluetooth support. Open the page in Chrome or Edge.');return}
-  try{
-    const d=await navigator.bluetooth.requestDevice({filters:ALLOWED_PREFIXES.map(p=>({namePrefix:p})),optionalServices:[SVC]});
-    if(/^JK/i.test(d.name||'')){status('Found '+d.name+'. JK BMS support is not in this version yet.');return}
-    stop();S={};rx=[];hist.length=0;dev=d;bkey='bname:'+d.id;showName();
-    status('Connecting to '+(d.name||'BMS')+'…');
-    d.addEventListener('gattserverdisconnected',()=>{if(dev===d){const w=waiting();stop();status(w?'Connection lost before the BMS confirmed. Check by hand that the switch worked.':'Disconnected. Tap Connect to reconnect.')}});
-    const srv=await d.gatt.connect(),sv=await srv.getPrimaryService(SVC);
-    const n=await sv.getCharacteristic(NOTIFY);wch=await sv.getCharacteristic(WRITE);
-    n.addEventListener('characteristicvaluechanged',e=>onData(e.target.value));
-    await n.startNotifications();
-    live=true;setBtns();status('Connected to '+(d.name||'BMS'));
-    const id=++run;poll(id);
-    setTimeout(()=>{if(id===run&&S.v==null)status('Connected to '+(d.name||'BMS')+', but it is not sending readings. Please tell INOWER this name.')},8000);
-  }catch(e){
-    stop();
-    status(e.name==='NotFoundError'?'No device selected.':e.name==='SecurityError'?'Bluetooth is blocked here. Open the page directly in Chrome or Edge.':'Could not connect: '+e.message);
+  let d;
+  try{d=await navigator.bluetooth.requestDevice(choices(all))}
+  catch(e){
+    if(e.name==='NotFoundError'){status(all?'No device selected.':'No battery selected. Is yours missing from the list?');$('more').hidden=false}
+    else status(e.name==='SecurityError'?'Bluetooth is blocked here. Open the page directly in Chrome or Edge.':'Could not search: '+e.message);
+    return;
   }
+  const name=d.name||'BMS';
+  if(/^JK/i.test(name)){status('Found '+name+'. JK BMS support is not in this version yet.');return}
+  stop();S={};rx=[];hist.length=0;$('more').hidden=true;
+  // The first try often fails on Android, so try up to three times before giving up.
+  let w=null,err=null;const mine=++run;
+  for(let t=1;t<=3&&!w;t++){
+    status(t===1?'Connecting to '+name+'…':'Connecting to '+name+'… (try '+t+' of 3)');
+    const go=openBms(d);go.catch(()=>{});
+    try{w=await Promise.race([go,sleep(12000).then(()=>{throw new Error('no answer')})])}
+    catch(e){err=e;try{d.gatt.disconnect()}catch(x){}if(mine!==run)return;if(/no services|not found/i.test(e.message)||e.name==='NotFoundError')break;if(t<3)await sleep(700)}
+    if(mine!==run){try{d.gatt.disconnect()}catch(x){}return}
+  }
+  if(!w){
+    status(/no services|not found/i.test(err.message)||err.name==='NotFoundError'?name+' is not a Daly BMS, or it does not answer like one.':
+      'Could not connect to '+name+'. Close the Daly app and any other phone that uses this battery, go closer and try again. ('+err.message+')');
+    $('more').hidden=false;return;
+  }
+  dev=d;wch=w;bkey='bname:'+d.id;showName();remember(d.name);
+  if(!d.inowerWatched){d.inowerWatched=true;d.addEventListener('gattserverdisconnected',()=>{if(dev===d){const q=waiting();stop();status(q?'Connection lost before the BMS confirmed. Check by hand that the switch worked.':'Disconnected. Tap Connect to reconnect.')}})}
+  if(!d.gatt.connected){stop();status('The connection to '+name+' was lost at once. Go closer and try again.');return}
+  live=true;setBtns();status('Connected to '+name);
+  const id=++run;poll(id);
+  setTimeout(()=>{if(id===run&&S.v==null)status('Connected to '+name+', but it is not sending readings. Please tell INOWER this name.')},8000);
+  if(!usual(d.name))$('newname').textContent='This battery uses the Bluetooth name "'+name+'". Please tell INOWER, so it is added to the list.';
+  $('newname').hidden=usual(d.name);
 }
 
 function stop(){
   run++;live=false;
   try{if(dev&&dev.gatt.connected)dev.gatt.disconnect()}catch(e){}
-  dev=null;wch=null;S={};clearSwitches();setBtns();render();
+  dev=null;wch=null;S={};$('newname').hidden=true;clearSwitches();setBtns();render();
 }
 function setBtns(){put('conn',live?'Disconnect':'Connect');document.body.classList.toggle('live',live)}
 
@@ -546,7 +584,8 @@ function render(){
   put('a',fl?String(fl.length):'--');$('a').style.color=fl?(msg?'var(--off)':'var(--chgt)'):'';
 }
 
-$('conn').onclick=()=>live?(stop(),status('Disconnected')):connect();
+$('conn').onclick=()=>live?(stop(),status('Disconnected')):connect(false);
+$('more').onclick=()=>connect(true);
 $('tchg').onclick=()=>setMos('chg');$('tdis').onclick=()=>setMos('dis');
 if(!navigator.bluetooth){status('Bluetooth is not available in this browser. Open the page in Chrome or Edge.')}
 new ResizeObserver(()=>{const w=$('chart').clientWidth;if(w!==chart.w){chart.w=w;chart()}}).observe($('chart'));
