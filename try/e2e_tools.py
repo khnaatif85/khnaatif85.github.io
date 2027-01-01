@@ -30,6 +30,10 @@ def film_end(f, name):
     try: f.wait(40)
     except Exception: f.kill()
     time.sleep(1); adb('pull', f'/sdcard/{name}.mp4', str(OUT / f'{name}.mp4'))
+def web_box():
+    """where the app's screens are on the glass: left, top, right, bottom"""
+    m = re.search(r'class="android.webkit.WebView"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', screen())
+    return list(map(int, m.groups())) if m else [0, 0, 0, 0]
 def tap_text(*texts):
     x = screen()
     for t in texts:

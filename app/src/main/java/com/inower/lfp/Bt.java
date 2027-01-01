@@ -146,6 +146,12 @@ public final class Bt {
         });
     }
 
+    /** The strip of the screen with the two switches, so that pulling one of them is not taken for a back gesture. */
+    @JavascriptInterface
+    public void strip(double top, double bottom) {
+        run(() -> act.strip(top, bottom));
+    }
+
     /** Colours as #rrggbb for the bars above and below the screens; dark means white symbols on it. */
     @JavascriptInterface
     public void bars(String top, boolean topDark, String bottom, boolean bottomDark) {

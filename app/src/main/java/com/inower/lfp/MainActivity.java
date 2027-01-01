@@ -207,6 +207,18 @@ public class MainActivity extends Activity {
         }
     }
 
+    /**
+     * The switches stand near the right edge, where Android also looks for its back gesture. Inside this strip (in screen
+     * units, from the top of the screens) Android leaves the finger to the app, so a pulled switch never closes the app.
+     */
+    void strip(double top, double bottom) {
+        if (Build.VERSION.SDK_INT < 29 || web == null || !(bottom > top) || top < 0) return;
+        float d = getResources().getDisplayMetrics().density;
+        int w = web.getWidth(), h = web.getHeight();
+        web.setSystemGestureExclusionRects(java.util.Collections.singletonList(
+                new Rect(w / 2, (int) Math.min(h, top * d), w, (int) Math.min(h, bottom * d))));
+    }
+
     private static final class TwoColours extends Drawable {
         private final Paint top = new Paint(), bottom = new Paint();
 

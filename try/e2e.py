@@ -16,6 +16,7 @@ async def main():
     sh('am start -W -a android.settings.SETTINGS; input keyevent KEYCODE_HOME'); await asyncio.sleep(2); f = film('opening-first', 14); await asyncio.sleep(1.5)
     t = time.time(); say(re.sub(r'\s+', ' ', start())); shot('01-opening'); p = await Page().open(); say('screens open after', round(time.time() - t, 1), 's |', await p.js('InowerBT.about()'))
     await asyncio.sleep(2.5); shot('02-start'); film_end(f, 'opening-first'); ok('opens straight on the dial, with no choice and no theme name', await p.js("!!$('dial').firstChild&&!$('pick')&&!/sport|vintage|look|theme/i.test(document.body.innerText)"))
+    one = "[document.documentElement.scrollHeight-innerHeight,Math.round(document.querySelector('.foot').getBoundingClientRect().bottom)-innerHeight].join()"; ok('everything on one page, nothing to scroll', await p.js(one) == '0,0', await p.js(one + "+' of '+innerWidth+'x'+innerHeight+', graph '+$('chart').clientHeight"))
     ok('fonts and logo are inside the app', await p.js("[...document.fonts].filter(f=>f.status==='loaded').length>=3&&[...document.images].filter(i=>i.naturalWidth).length>=1"))
     # 2 permission
     await p.js("$('conn').click()"); await asyncio.sleep(3); shot('04-permission'); ok('Android asks for permission', f'text="Allow"' in screen(), 'dialog on screen')
@@ -35,12 +36,20 @@ async def main():
     ok('messages arrive intact', not [x for x in bms.log if x[0] == 'bad'], len(bms.log))
     # 5 switches
     async def off(): await p.js("$('tdis').click()"); await asyncio.sleep(.3); await p.js("$('tdis').click()")
-    await off(); first = await p.js("$('tdis').className"); w = await p.until("$('tdis').className==='sw off'"); ok('discharging off, only after the BMS confirms', first == 'sw wait' and bms.dis == 0 and w is not None, f'{w} s'); await asyncio.sleep(.6); shot('08-off')
+    await off(); first = await p.js("$('tdis').className"); w = await p.until("$('tdis').className==='sw off'"); ok('discharging off, only after the BMS confirms', first == 'sw wait to0' and bms.dis == 0 and w is not None, f'{w} s'); await asyncio.sleep(.6); shot('08-off')
     await p.js("$('tdis').click()"); w = await p.until("$('tdis').className==='sw on'"); ok('discharging on again', bms.dis == 1 and w is not None, f'{w} s')
     bms.obey = False; await off(); await asyncio.sleep(1); shot('09-waiting'); w = await p.until("$('swnote').classList.contains('bad')"); ok('a BMS that does not obey gives a warning', w is not None and await p.js("$('tdis').className") == 'sw on', await p.js("$('swnote').textContent")); bms.obey = True
     await asyncio.sleep(6); bms.switched.clear()
     T = await p.js("(async n=>{const b=$('tdis'),T=[];for(let k=0;k<n;k++){b.click();await sleep(250);b.click();let t=performance.now();while(b.className!=='sw off'&&performance.now()-t<6000)await sleep(5);const off=Math.round(performance.now()-t);await sleep(700);b.click();t=performance.now();while(b.className!=='sw on'&&performance.now()-t<6000)await sleep(5);T.push([off,Math.round(performance.now()-t)]);await sleep(700)}return T})(8)")
     ok('switching is quick every time (milliseconds off, on)', max(max(x) for x in T) < 1000, f'{T}, commands received {len(bms.switched)} for 16 switchings')
+    # 5b pulling the knob with a finger, starting close to the edge of the screen, where Android's back gesture begins too
+    sh('cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural'); await asyncio.sleep(3)
+    async def pull():
+        q = web_box(); m = json.loads(await p.js("(()=>{const r=$('tdis').querySelector('.sv').getBoundingClientRect(),d=devicePixelRatio,on=S.dis;return JSON.stringify({from:(on?r.right-4:r.left+6)*d,to:(on?r.left-12:r.right+2)*d,y:(r.top+r.height/2)*d,edge:innerWidth-r.right+4})})()"))
+        sh(f"input swipe {round(q[0] + m['from'])} {round(q[1] + m['y'])} {round(q[0] + m['to'])} {round(q[1] + m['y'])} 260"); return m
+    m = await pull(); w = await p.until("$('tdis').className==='sw off'", 6); ok('pulled to off with a finger, without a second tap', bms.dis == 0 and w is not None, f"{w} s, starting {round(m['edge'])} dp from the edge, navigation mode {sh('settings get secure navigation_mode')}"); shot('09b-pulled')
+    ok('the app stays open, no back gesture', PKG in sh('dumpsys activity activities | grep -m1 topResumedActivity') and await p.js('live')); await asyncio.sleep(1)
+    await pull(); w = await p.until("$('tdis').className==='sw on'", 6); ok('pulled back to on', bms.dis == 1 and w is not None, f'{w} s')
     # 6 steady for a while
     n = len(bms.log); await asyncio.sleep(20); ok('stays connected and keeps reading', await p.js('live') and len(bms.log) - n > 60, f'{len(bms.log) - n} messages in 20 s'); ok('time estimate appears', 'Lasts about' in await p.js("[...$('dial').querySelectorAll('.tl,.tv')].map(e=>e.textContent).join(' ').trim()"), await p.js("[...$('dial').querySelectorAll('.tl,.tv')].map(e=>e.textContent).join(' ').trim()"))
     # 7 dark mode while connected
@@ -57,18 +66,22 @@ async def main():
     for n in ('JK-B2A24S', 'boAt Airdopes'):
         await p.js("$('conn').click()"); await p.js("$('listall').click()"); await p.until(f"[...document.querySelectorAll('#listul .dev b')].some(b=>b.textContent==='{n}')", 20)
         await p.js(f"[...document.querySelectorAll('#listul .dev')].find(b=>b.textContent.includes('{n}')).click()"); w = await p.until("!live&&/Daly|JK|read/.test($('status').textContent)&&!/Connecting/.test($('status').textContent)", 45); ok(f'{n}: says why it cannot be read', w is not None, f"{w} s, " + await p.js("$('status').textContent"))
-    # 11 percent instead of km, and connect again
-    await p.js("setUnit('%')"); await p.js("$('conn').click()"); await asyncio.sleep(4); shot('11-list-again'); await p.js("[...document.querySelectorAll('#listul .dev')].find(b=>b.textContent.includes('DL-4052')).click()"); await p.until("live&&S.v!=null"); await asyncio.sleep(2.5); shot('12-percent')
+    # 11 connect again
+    await p.js("$('conn').click()"); await asyncio.sleep(4); shot('11-list-again'); await p.js("[...document.querySelectorAll('#listul .dev')].find(b=>b.textContent.includes('DL-4052')).click()"); await p.until("live&&S.v!=null"); await asyncio.sleep(2.5); shot('12-again')
+    # 11b a name, typed with the keyboard on the screen
+    sh('settings put secure show_ime_with_hard_keyboard 1'); await p.js("$('brename').click()"); w = await p.until("innerHeight<parseFloat(getComputedStyle(root).getPropertyValue('--h'))-80", 8); shot('12b-name'); x = await p.js("(()=>{const r=$('nameinput').getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom),innerHeight,getComputedStyle(root).getPropertyValue('--h'),Math.round($('dial').getBoundingClientRect().height)].join()})()")
+    ok('the keyboard does not squeeze the dial, the name field stays visible', w is not None and float(x.split(',')[1]) < float(x.split(',')[2]), x)
+    sh('input text Scooter'); await asyncio.sleep(.5); sh('input keyevent 66'); w = await p.until("$('nameform').hidden&&$('bnm').textContent==='Scooter'", 6); await asyncio.sleep(2.5); ok('the new name is shown, and again one page', w is not None and await p.js(one) == '0,0', await p.js("$('bnm').textContent") + ' ' + await p.js(one)); shot('12c-named')
     # 12 Bluetooth switched off
     sh('svc bluetooth disable'); w = await p.until('!live', 20); ok('Bluetooth switched off while connected: shown at once', w is not None, f"{w} s, " + await p.js("$('status').textContent")); await asyncio.sleep(3); ok('the app is still open', PKG in sh('dumpsys activity activities | grep -m1 topResumedActivity')); await p.js("$('conn').click()"); await asyncio.sleep(3); shot('13-bluetooth-off'); x = screen(); ok('offers to turn Bluetooth on', 'Bluetooth' in x and 'text="Allow"' in x); tap_text('Allow'); w = await p.until("[...document.querySelectorAll('#listul .dev')].some(b=>b.textContent.includes('DL-4052'))", 25); ok('after allowing, the list fills', w is not None); sh('svc bluetooth disable'); w = await p.until("$('listmsg').textContent==='Bluetooth is off.'", 20); ok('Bluetooth switched off while the list is open: says so', w is not None, await p.js("$('listmsg').textContent")); sh('svc bluetooth enable'); w = await p.until("[...document.querySelectorAll('#listul .dev')].some(b=>b.textContent.includes('DL-4052'))", 30); ok('and goes on searching when it is back on', w is not None, f'{w} s'); await p.js("$('listx').click()")
     # 13 no internet at all, then newer screens from the website
-    sh('svc wifi disable; svc data disable'); stop(); t = time.time(); start(); p = await Page().open(); ok('opens without internet', await p.js("!!$('dial').firstChild&&unit==='%'"), f'{round(time.time() - t, 1)} s'); sh('svc wifi enable; svc data enable'); await asyncio.sleep(8)
+    sh('svc wifi disable; svc data disable'); stop(); t = time.time(); start(); p = await Page().open(); ok('opens without internet', await p.js("!!$('dial').firstChild&&$('dial').querySelector('.bu').textContent==='%'"), f'{round(time.time() - t, 1)} s'); sh('svc wifi enable; svc data enable'); await asyncio.sleep(8)
     W = pathlib.Path('/tmp/website'); shutil.rmtree(W, ignore_errors=True); shutil.copytree('app/src/main/assets/site', W); j = json.loads((W / 'app.json').read_text()); h = (W / 'index.html').read_text().replace('Choose your battery', 'Choose your NEW battery'); (W / 'index.html').write_text(h); j['version'] += 1
     (W / 'app.json').write_text(json.dumps({**j, 'files': {**j['files'], 'index.html': '0' * 64}}))
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(W)); srv = http.server.ThreadingHTTPServer(('0.0.0.0', 8900), handler); threading.Thread(target=srv.serve_forever, daemon=True).start()
     stop(); start(); await asyncio.sleep(14); stop(); start(); p = await Page().open(); ok('a damaged update is refused', 'NEW' not in await p.js("$('listh').textContent"))
     (W / 'app.json').write_text(json.dumps({**j, 'files': {**j['files'], 'index.html': hashlib.sha256(h.encode()).hexdigest()}}))
-    stop(); start(); await asyncio.sleep(14); p = await Page().open(); now = await p.js("$('listh').textContent"); stop(); start(); p = await Page().open(); ok('newer screens arrive by themselves and are used from the next start', 'NEW' not in now and 'NEW' in await p.js("$('listh').textContent"), await p.js('InowerBT.about()')); ok('settings are kept', await p.js("unit") == '%')
+    stop(); start(); await asyncio.sleep(14); p = await Page().open(); now = await p.js("$('listh').textContent"); stop(); start(); p = await Page().open(); ok('newer screens arrive by themselves and are used from the next start', 'NEW' not in now and 'NEW' in await p.js("$('listh').textContent"), await p.js('InowerBT.about()')); ok('settings are kept', await p.js("$('bnm').textContent") == 'Scooter', await p.js("$('bnm').textContent"))
     # 14 leaving with Back
     sh('input keyevent KEYCODE_BACK'); await asyncio.sleep(2); ok('Back leaves the app', PKG not in sh('dumpsys activity activities | grep -m1 topResumedActivity'))
     sh('input keyevent KEYCODE_HOME'); await asyncio.sleep(1); W_, H_ = map(int, re.findall(r'(\d+)x(\d+)', sh('wm size'))[-1]); sh(f'input swipe {W_ // 2} {H_ * 85 // 100} {W_ // 2} {H_ * 20 // 100} 300'); await asyncio.sleep(3); shot('14-app-list')
@@ -76,7 +89,7 @@ async def main():
     if len(sys.argv) > 2:
         adb('uninstall', PKG); sh('cmd uimode night yes')
         if len(sys.argv) > 3: # a tester who has the version before this one
-            say('before:', adb('install', sys.argv[3], timeout=180).split()[-1]); start(); await asyncio.sleep(9); shot('19-before'); stop()
+            say('before:', adb('install', sys.argv[3], timeout=180).split()[-1]); start(); await asyncio.sleep(12); shot('19-before'); stop(); await asyncio.sleep(1); start(); await asyncio.sleep(7); x = screen(); shot('19b-before-new-screens'); ok('the version the testers have now shows the new screens from the website', 'Charge' in x and 'Range' not in x and 'km' not in re.findall(r'text="([^"]*)"', x), ' | '.join(t for t in re.findall(r'text="([^"]+)"', x))[:260]); stop()
         say('tester version over it:', re.sub(r'\s+', ' ', adb('install', '-r', sys.argv[2], timeout=180))[-60:]); sh('input keyevent KEYCODE_HOME'); await asyncio.sleep(3)
         f = film('opening-tester', 14); await asyncio.sleep(1.5); start(); film_end(f, 'opening-tester'); await asyncio.sleep(4); shot('20-tester-start'); screen(); await asyncio.sleep(2); x = screen(); ok('the update opens on the dial', 'Power' in x and 'Not connected' in x)
         say('tapped', tap_near('Connect')); await asyncio.sleep(3); say('tapped', tap_text('Allow')); await asyncio.sleep(6); shot('21-tester-list')
