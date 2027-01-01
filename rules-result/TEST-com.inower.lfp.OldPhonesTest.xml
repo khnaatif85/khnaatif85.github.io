@@ -1,50 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.inower.lfp.OldPhonesTest" tests="26" skipped="0" failures="0" errors="0" timestamp="2027-01-01T14:23:47" hostname="runnervmdxvd2" time="22.764">
+<testsuite name="com.inower.lfp.OldPhonesTest" tests="26" skipped="0" failures="0" errors="0" timestamp="2027-01-01T16:05:36" hostname="ip-10-0-139-241" time="20.241">
   <properties/>
-  <testcase name="switchingBluetoothOffWhileSearchingIsShown[24]" classname="com.inower.lfp.OldPhonesTest" time="5.598"/>
-  <testcase name="switchingBluetoothOffWhileSearchingIsShown[28]" classname="com.inower.lfp.OldPhonesTest" time="2.483"/>
-  <testcase name="switchingBluetoothOffWhileSearchingIsShown[29]" classname="com.inower.lfp.OldPhonesTest" time="2.512"/>
-  <testcase name="switchingBluetoothOffWhileSearchingIsShown[30]" classname="com.inower.lfp.OldPhonesTest" time="2.376"/>
-  <testcase name="switchingBluetoothOffWhileSearchingIsShown" classname="com.inower.lfp.OldPhonesTest" time="2.645"/>
-  <testcase name="closingTheQuestionIsNotAFinalNo[24]" classname="com.inower.lfp.OldPhonesTest" time="0.122"/>
-  <testcase name="closingTheQuestionIsNotAFinalNo[28]" classname="com.inower.lfp.OldPhonesTest" time="0.181"/>
-  <testcase name="closingTheQuestionIsNotAFinalNo[29]" classname="com.inower.lfp.OldPhonesTest" time="0.177"/>
-  <testcase name="closingTheQuestionIsNotAFinalNo[30]" classname="com.inower.lfp.OldPhonesTest" time="0.199"/>
-  <testcase name="closingTheQuestionIsNotAFinalNo" classname="com.inower.lfp.OldPhonesTest" time="0.19"/>
-  <testcase name="otherPagesCannotUseBluetooth[24]" classname="com.inower.lfp.OldPhonesTest" time="0.091"/>
-  <testcase name="otherPagesCannotUseBluetooth[28]" classname="com.inower.lfp.OldPhonesTest" time="0.147"/>
-  <testcase name="otherPagesCannotUseBluetooth[29]" classname="com.inower.lfp.OldPhonesTest" time="0.177"/>
-  <testcase name="otherPagesCannotUseBluetooth[30]" classname="com.inower.lfp.OldPhonesTest" time="0.158"/>
-  <testcase name="otherPagesCannotUseBluetooth" classname="com.inower.lfp.OldPhonesTest" time="0.181"/>
-  <testcase name="saysWhenBluetoothIsOff[24]" classname="com.inower.lfp.OldPhonesTest" time="0.111"/>
-  <testcase name="saysWhenBluetoothIsOff[28]" classname="com.inower.lfp.OldPhonesTest" time="0.111"/>
-  <testcase name="saysWhenBluetoothIsOff[29]" classname="com.inower.lfp.OldPhonesTest" time="0.147"/>
-  <testcase name="saysWhenBluetoothIsOff[30]" classname="com.inower.lfp.OldPhonesTest" time="0.113"/>
-  <testcase name="saysWhenBluetoothIsOff" classname="com.inower.lfp.OldPhonesTest" time="0.114"/>
-  <testcase name="asksSearchesConnectsReadsAndSwitches[26]" classname="com.inower.lfp.OldPhonesTest" time="1.675"/>
-  <testcase name="asksSearchesConnectsReadsAndSwitches[27]" classname="com.inower.lfp.OldPhonesTest" time="2.34"/>
-  <testcase name="asksSearchesConnectsReadsAndSwitches[28]" classname="com.inower.lfp.OldPhonesTest" time="0.113"/>
-  <testcase name="asksSearchesConnectsReadsAndSwitches[29]" classname="com.inower.lfp.OldPhonesTest" time="0.185"/>
-  <testcase name="asksSearchesConnectsReadsAndSwitches[30]" classname="com.inower.lfp.OldPhonesTest" time="0.243"/>
-  <testcase name="asksSearchesConnectsReadsAndSwitches" classname="com.inower.lfp.OldPhonesTest" time="0.37"/>
+  <testcase name="switchingBluetoothOffWhileSearchingIsShown[24]" classname="com.inower.lfp.OldPhonesTest" time="4.153"/>
+  <testcase name="switchingBluetoothOffWhileSearchingIsShown[28]" classname="com.inower.lfp.OldPhonesTest" time="2.05"/>
+  <testcase name="switchingBluetoothOffWhileSearchingIsShown[29]" classname="com.inower.lfp.OldPhonesTest" time="2.474"/>
+  <testcase name="switchingBluetoothOffWhileSearchingIsShown[30]" classname="com.inower.lfp.OldPhonesTest" time="2.129"/>
+  <testcase name="switchingBluetoothOffWhileSearchingIsShown" classname="com.inower.lfp.OldPhonesTest" time="2.27"/>
+  <testcase name="closingTheQuestionIsNotAFinalNo[24]" classname="com.inower.lfp.OldPhonesTest" time="0.168"/>
+  <testcase name="closingTheQuestionIsNotAFinalNo[28]" classname="com.inower.lfp.OldPhonesTest" time="0.184"/>
+  <testcase name="closingTheQuestionIsNotAFinalNo[29]" classname="com.inower.lfp.OldPhonesTest" time="0.242"/>
+  <testcase name="closingTheQuestionIsNotAFinalNo[30]" classname="com.inower.lfp.OldPhonesTest" time="0.195"/>
+  <testcase name="closingTheQuestionIsNotAFinalNo" classname="com.inower.lfp.OldPhonesTest" time="0.249"/>
+  <testcase name="otherPagesCannotUseBluetooth[24]" classname="com.inower.lfp.OldPhonesTest" time="0.083"/>
+  <testcase name="otherPagesCannotUseBluetooth[28]" classname="com.inower.lfp.OldPhonesTest" time="0.162"/>
+  <testcase name="otherPagesCannotUseBluetooth[29]" classname="com.inower.lfp.OldPhonesTest" time="0.213"/>
+  <testcase name="otherPagesCannotUseBluetooth[30]" classname="com.inower.lfp.OldPhonesTest" time="0.154"/>
+  <testcase name="otherPagesCannotUseBluetooth" classname="com.inower.lfp.OldPhonesTest" time="0.145"/>
+  <testcase name="saysWhenBluetoothIsOff[24]" classname="com.inower.lfp.OldPhonesTest" time="0.089"/>
+  <testcase name="saysWhenBluetoothIsOff[28]" classname="com.inower.lfp.OldPhonesTest" time="0.127"/>
+  <testcase name="saysWhenBluetoothIsOff[29]" classname="com.inower.lfp.OldPhonesTest" time="0.153"/>
+  <testcase name="saysWhenBluetoothIsOff[30]" classname="com.inower.lfp.OldPhonesTest" time="0.106"/>
+  <testcase name="saysWhenBluetoothIsOff" classname="com.inower.lfp.OldPhonesTest" time="0.115"/>
+  <testcase name="asksSearchesConnectsReadsAndSwitches[26]" classname="com.inower.lfp.OldPhonesTest" time="1.599"/>
+  <testcase name="asksSearchesConnectsReadsAndSwitches[27]" classname="com.inower.lfp.OldPhonesTest" time="1.825"/>
+  <testcase name="asksSearchesConnectsReadsAndSwitches[28]" classname="com.inower.lfp.OldPhonesTest" time="0.576"/>
+  <testcase name="asksSearchesConnectsReadsAndSwitches[29]" classname="com.inower.lfp.OldPhonesTest" time="0.183"/>
+  <testcase name="asksSearchesConnectsReadsAndSwitches[30]" classname="com.inower.lfp.OldPhonesTest" time="0.298"/>
+  <testcase name="asksSearchesConnectsReadsAndSwitches" classname="com.inower.lfp.OldPhonesTest" time="0.287"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
 Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
-Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@e48eea7], context=[android.app.ContextImpl@3305fbf9], intentFilter=[android.content.IntentFilter@31c95ef6]], Wrapper[receiver=[com.inower.lfp.Bt$1@1e7be62d], context=[android.app.ContextImpl@3305fbf9], intentFilter=[android.content.IntentFilter@578f0e93]]]
-Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@e48eea7], context=[android.app.ContextImpl@3305fbf9], intentFilter=[android.content.IntentFilter@31c95ef6]], Wrapper[receiver=[com.inower.lfp.Bt$1@1e7be62d], context=[android.app.ContextImpl@3305fbf9], intentFilter=[android.content.IntentFilter@578f0e93]]]
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@b52bb99], context=[android.app.ContextImpl@c6b30ea], intentFilter=[android.content.IntentFilter@64f35aa1]], Wrapper[receiver=[com.inower.lfp.Bt$1@2c582627], context=[android.app.ContextImpl@c6b30ea], intentFilter=[android.content.IntentFilter@3248de46]]]
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@b52bb99], context=[android.app.ContextImpl@c6b30ea], intentFilter=[android.content.IntentFilter@64f35aa1]], Wrapper[receiver=[com.inower.lfp.Bt$1@2c582627], context=[android.app.ContextImpl@c6b30ea], intentFilter=[android.content.IntentFilter@3248de46]]]
 Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
 Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
-Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@43e189ce], context=[android.app.ContextImpl@70a54f58], intentFilter=[android.content.IntentFilter@45f7022f]], Wrapper[receiver=[com.inower.lfp.Bt$1@160d1bdf], context=[android.app.ContextImpl@70a54f58], intentFilter=[android.content.IntentFilter@59ed5f29]]]
-Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@43e189ce], context=[android.app.ContextImpl@70a54f58], intentFilter=[android.content.IntentFilter@45f7022f]], Wrapper[receiver=[com.inower.lfp.Bt$1@160d1bdf], context=[android.app.ContextImpl@70a54f58], intentFilter=[android.content.IntentFilter@59ed5f29]]]
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@2dc70963], context=[android.app.ContextImpl@115c620e], intentFilter=[android.content.IntentFilter@639c7299]], Wrapper[receiver=[com.inower.lfp.Bt$1@526a3b6a], context=[android.app.ContextImpl@115c620e], intentFilter=[android.content.IntentFilter@47f3bc55]]]
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@2dc70963], context=[android.app.ContextImpl@115c620e], intentFilter=[android.content.IntentFilter@639c7299]], Wrapper[receiver=[com.inower.lfp.Bt$1@526a3b6a], context=[android.app.ContextImpl@115c620e], intentFilter=[android.content.IntentFilter@47f3bc55]]]
 Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
-Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@64aa6945], context=[android.app.ContextImpl@162d4f4], intentFilter=[android.content.IntentFilter@10b6c13d]], Wrapper[receiver=[com.inower.lfp.Bt$1@2a0a2c3c], context=[android.app.ContextImpl@162d4f4], intentFilter=[android.content.IntentFilter@1ddd8879]]]
-Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@64aa6945], context=[android.app.ContextImpl@162d4f4], intentFilter=[android.content.IntentFilter@10b6c13d]], Wrapper[receiver=[com.inower.lfp.Bt$1@2a0a2c3c], context=[android.app.ContextImpl@162d4f4], intentFilter=[android.content.IntentFilter@1ddd8879]]]
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@6934e654], context=[android.app.ContextImpl@238978ae], intentFilter=[android.content.IntentFilter@e8549b8]], Wrapper[receiver=[com.inower.lfp.Bt$1@6fc56450], context=[android.app.ContextImpl@238978ae], intentFilter=[android.content.IntentFilter@210d29ba]]]
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@6934e654], context=[android.app.ContextImpl@238978ae], intentFilter=[android.content.IntentFilter@e8549b8]], Wrapper[receiver=[com.inower.lfp.Bt$1@6fc56450], context=[android.app.ContextImpl@238978ae], intentFilter=[android.content.IntentFilter@210d29ba]]]
 Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
-Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@116a4fc3], context=[android.app.ContextImpl@52fc28bb], intentFilter=[android.content.IntentFilter@747c76b3]], Wrapper[receiver=[com.inower.lfp.Bt$1@1a8f8d40], context=[android.app.ContextImpl@52fc28bb], intentFilter=[android.content.IntentFilter@5958dd85]]]
-Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@116a4fc3], context=[android.app.ContextImpl@52fc28bb], intentFilter=[android.content.IntentFilter@747c76b3]], Wrapper[receiver=[com.inower.lfp.Bt$1@1a8f8d40], context=[android.app.ContextImpl@52fc28bb], intentFilter=[android.content.IntentFilter@5958dd85]]]
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@50439587], context=[android.app.ContextImpl@3fe8c49], intentFilter=[android.content.IntentFilter@33baf737]], Wrapper[receiver=[com.inower.lfp.Bt$1@5e58e8b1], context=[android.app.ContextImpl@3fe8c49], intentFilter=[android.content.IntentFilter@127ba150]]]
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@50439587], context=[android.app.ContextImpl@3fe8c49], intentFilter=[android.content.IntentFilter@33baf737]], Wrapper[receiver=[com.inower.lfp.Bt$1@5e58e8b1], context=[android.app.ContextImpl@3fe8c49], intentFilter=[android.content.IntentFilter@127ba150]]]
 Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
-Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@55bcbff7], context=[android.app.ContextImpl@74fa0892], intentFilter=[android.content.IntentFilter@68112eb8]], Wrapper[receiver=[com.inower.lfp.Bt$1@30dbc8fb], context=[android.app.ContextImpl@74fa0892], intentFilter=[android.content.IntentFilter@288a10]]]
-Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@55bcbff7], context=[android.app.ContextImpl@74fa0892], intentFilter=[android.content.IntentFilter@68112eb8]], Wrapper[receiver=[com.inower.lfp.Bt$1@30dbc8fb], context=[android.app.ContextImpl@74fa0892], intentFilter=[android.content.IntentFilter@288a10]]]
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@b06ecf], context=[android.app.ContextImpl@52e05bd7], intentFilter=[android.content.IntentFilter@492a7623]], Wrapper[receiver=[com.inower.lfp.Bt$1@29b325b3], context=[android.app.ContextImpl@52e05bd7], intentFilter=[android.content.IntentFilter@2a76e05c]]]
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@b06ecf], context=[android.app.ContextImpl@52e05bd7], intentFilter=[android.content.IntentFilter@492a7623]], Wrapper[receiver=[com.inower.lfp.Bt$1@29b325b3], context=[android.app.ContextImpl@52e05bd7], intentFilter=[android.content.IntentFilter@2a76e05c]]]
 Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
 Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
 Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
