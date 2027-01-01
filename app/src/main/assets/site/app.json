@@ -1,14 +1,10 @@
 {
- "version": 9,
+ "version": 11,
  "app": 2,
  "files": {
-  "index.html": "8b67d1c19abf1e1b33f9c5c77543d31ebc30c8f62c550edcba812ffaff1edd1c",
+  "index.html": "f22c5cbedee39a67cf160f024bd67cc045e21c643016a40a98648ef9b89a357c",
   "logo.png": "1eaae0cd28d452eee3d9ef4f2bb107e6c62063a5c27fac67b8ad991e6ec37cdb",
   "logo-dark.png": "d16ecc69be5ce5fbe4619590c1c69dea989cb3ec8de29fb191996caa8058e070",
-  "fonts/exo2-500.woff2": "78b3f89f94236f0298cbb49ef6839627430f3aac63a00c75f468a60477742e03",
-  "fonts/exo2-600.woff2": "fd2112e53440975a4885179f3d09058787b97b711e7e141c55fcaecaf48fbcb6",
-  "fonts/exo2-700.woff2": "96c87b1597aed754e0ad45970883774e851a390788e7fba7b3f49f8d1f6e5a6b",
-  "fonts/exo2-800i.woff2": "82306bad68848703afce2593b60ce1862148c700279045ac373753ea016ab0a1",
   "fonts/saira-500.woff2": "d5adc47713eef25ae9a51d888d6477e18f95c0cd49bba03f5e14a7d2ebcb0f6b",
   "fonts/saira-600.woff2": "2c55a397b6bf357e52d3ddb64d3815e6c4d47e3052d021e772b71d8bee3f3d6f",
   "fonts/saira-700.woff2": "0a9365135efb8da7a2c5c831788227a484ada6448b5bf0d02918c119c8958d94"

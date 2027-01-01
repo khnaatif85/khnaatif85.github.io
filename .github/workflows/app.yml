@@ -8,7 +8,6 @@ permissions:
   contents: write
 jobs:
   app:
-    if: ${{ !contains(github.event.head_commit.message, 'only older') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -28,8 +27,9 @@ jobs:
           # the tester version, signed with a throwaway key only for this virtual phone
           keytool -genkeypair -keystore /tmp/try.jks -storepass throwaway -alias a -keyalg RSA -validity 30 -dname CN=try 2>/dev/null
           B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); $B/zipalign -f -p 4 result/app-release-unsigned.apk /tmp/a.apk && $B/apksigner sign --ks /tmp/try.jks --ks-pass pass:throwaway --out /tmp/tester.apk /tmp/a.apk
+          $B/zipalign -f -p 4 try/before.apk /tmp/b.apk && $B/apksigner sign --ks /tmp/try.jks --ks-pass pass:throwaway --out /tmp/before.apk /tmp/b.apk
           export PATH=$ANDROID_HOME/platform-tools:$PATH; bash try/phone.sh 35 try-result /tmp/v
-          timeout 1200 /tmp/v/bin/python try/e2e.py app/build/outputs/apk/debug/app-debug.apk /tmp/tester.apk || true
+          timeout 1200 /tmp/v/bin/python try/e2e.py app/build/outputs/apk/debug/app-debug.apk /tmp/tester.apk /tmp/before.apk || true
       - name: Save the results on this branch
         if: always()
         shell: bash
@@ -53,7 +53,6 @@ jobs:
         shell: bash
         run: bash try/save.sh old-result
   bluetooth-rules:
-    if: ${{ !contains(github.event.head_commit.message, 'only older') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
