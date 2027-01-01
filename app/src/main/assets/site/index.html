@@ -100,6 +100,7 @@ html[data-mode="light"] .lg-d,html[data-mode="dark"] .lg-l{display:none}
 #chart svg{display:block}
 #chart p{padding:28px 20px;color:var(--mute);font-size:15px}
 .foot{margin-top:18px;color:var(--mute);font-size:14px}
+.foot+.foot{margin-top:4px}.foot a{display:inline-block;padding:12px 0;color:inherit;text-underline-offset:3px}#ver{margin-left:16px}
 
 /* ---- the dial ---- */
 svg text{font-family:var(--ff);font-variant-numeric:tabular-nums}
@@ -140,6 +141,7 @@ svg text{font-family:var(--ff);font-variant-numeric:tabular-nums}
 .dev{display:flex;align-items:center;width:100%;min-height:66px;margin-bottom:8px;padding:10px 14px;border:1.5px solid var(--bd);border-radius:10px;background:none;text-align:left}
 .dev:active{background:var(--sel);color:var(--selk)}.dev:active small{color:inherit}
 .dt{flex:1;min-width:0}.dev b{display:block;font-size:19px;line-height:1.2;overflow-wrap:anywhere}.dev small{display:block;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.demo{width:100%;margin-top:16px;border-style:dashed}
 .sig{flex:none;display:flex;align-items:flex-end;margin-left:14px}.sig i+i{margin-left:3px}.sig i{width:5px;border-radius:1px;background:var(--hair)}
 .sig i:nth-child(1){height:7px}.sig i:nth-child(2){height:12px}.sig i:nth-child(3){height:17px}.sig i:nth-child(4){height:22px}
 .sig[data-g="1"] i:nth-child(-n+1),.sig[data-g="2"] i:nth-child(-n+2),.sig[data-g="3"] i:nth-child(-n+3),.sig[data-g="4"] i{background:var(--chg)}
@@ -165,6 +167,7 @@ html[data-app] #splash{display:none}
 <button class="btn" id="listfix" hidden></button>
 <ul id="listul"></ul>
 <div class="la"><button class="btn" id="listagain" hidden>Search again</button><button class="more" id="listall">Show all Bluetooth devices</button></div>
+<button class="dev demo" id="listdemo"><span class="dt"><b>Demo battery</b><small>No battery here? Look around with made-up numbers.</small></span></button>
 </div></div>
 
 <main id="app">
@@ -203,6 +206,7 @@ html[data-app] #splash{display:none}
 <div id="chart"></div>
 </section>
 <p class="foot">The charging and discharging switches send commands to the BMS. Everything else only reads from it.<span id="webnote"> Bluetooth needs Chrome or Edge on Android, Windows, macOS or Linux.</span></p>
+<p class="foot"><a href="https://khnaatif85.github.io/privacy.html">Privacy policy</a><span id="ver"></span></p>
 </main>
 
 <script>
@@ -281,6 +285,7 @@ function choices(all){
   return{filters:[...ALLOWED_PREFIXES.map(p=>({namePrefix:p})),{services:[SVC]},...knownNames().map(n=>({name:n}))],optionalServices:[SVC]};
 }
 async function openBms(d){
+  if(d.demo)return d.open();
   if(NATIVE)return new Promise((ok,no)=>{link={d,ok,no};NATIVE.connect(d.id)});
   const srv=await d.gatt.connect(),sv=await srv.getPrimaryService(SVC);
   const n=await sv.getCharacteristic(NOTIFY),w=await sv.getCharacteristic(WRITE);
@@ -300,6 +305,7 @@ async function connect(all){
   }
   use(d);
 }
+const joined=()=>dev&&dev.demo?'This is a demo. All numbers are made up.':'Connected to '+(dev&&dev.name||'BMS');
 async function use(d){
   const name=d.name||'BMS';
   if(/^JK/i.test(name)){status('Found '+name+'. JK BMS support is not in this version yet.');return}
@@ -318,10 +324,10 @@ async function use(d){
       'Could not connect to '+name+'. Close the Daly app and any other phone that uses this battery, go closer and try again. ('+err.message+')');
     $('more').hidden=!!NATIVE;return;
   }
-  dev=d;wch=w;bkey='bname:'+d.id;showName();remember(d.name);used(d);
+  dev=d;wch=w;bkey='bname:'+d.id;showName();if(!d.demo){remember(d.name);used(d)}
   if(!d.inowerWatched){d.inowerWatched=true;d.addEventListener('gattserverdisconnected',()=>{if(dev===d){const q=waiting();stop();status(q?'Connection lost before the BMS confirmed. Check by hand that the switch worked.':'Disconnected. Tap Connect to reconnect.')}})}
   if(!d.gatt.connected){stop();status('The connection to '+name+' was lost at once. Go closer and try again.');return}
-  live=true;setBtns();status('Connected to '+name);
+  live=true;setBtns();status(joined());
   const id=++run;poll(id);
   setTimeout(()=>{if(id===run&&S.v==null)status('Connected to '+name+', but it is not sending readings. Please tell INOWER this name.')},8000);
   if(!usual(d.name))$('newname').textContent='This battery uses the Bluetooth name "'+name+'". Please tell INOWER, so it is added to the list.';
@@ -331,6 +337,7 @@ async function use(d){
 function stop(){
   run++;live=false;
   try{if(dev&&dev.gatt.connected)dev.gatt.disconnect()}catch(e){}
+  if(bkey==='bname:demo'){bkey='bname';showName()}
   dev=null;wch=null;S={};$('newname').hidden=true;clearSwitches();setBtns();render();
 }
 function setBtns(){put('conn',live?'Disconnect':'Connect');document.body.classList.toggle('live',live)}
@@ -346,6 +353,39 @@ const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
 function nativeDevice(id,name){
   const d=new EventTarget();d.id=id;d.name=name;
   d.gatt={connected:false,disconnect(){link=null;NATIVE.disconnect();if(d.gatt.connected){d.gatt.connected=false;d.dispatchEvent(new Event('gattserverdisconnected'))}}};
+  return d;
+}
+// The demo battery is for people without a battery, such as testers. It answers like a Daly BMS, but every number is made up:
+// 34 s riding, 7 s stop, 19 s riding, 30 s charging, and so on. The level moves thirty times faster than in a real 100 Ah battery.
+const DEMO='Demo battery';
+function demoDevice(){
+  const d=new EventTarget(),t0=Date.now(),B={chg:1,dis:1,ah:78,i:0,at:t0,fill:false},two=n=>[n>>8&255,n&255];
+  const tick=()=>{
+    const n=Date.now(),s=(n-t0)/1000,k=s%90,dt=Math.min(2,(n-B.at)/1000);B.at=n;
+    if(B.ah<10)B.fill=true;else if(B.ah>72)B.fill=false;
+    let i=B.fill?20:k<34?-(22+11*Math.sin(s/3)+5*Math.sin(s/1.1)):k<41?0:k<60?-(26+8*Math.sin(s/2.4)):15;
+    if(i<0&&!B.dis||i>0&&!B.chg)i=0;
+    B.i=i;B.ah+=i*dt/120;return s;
+  };
+  const answer=c=>{
+    const s=tick(),r=Math.round(B.ah*1000),t=71+Math.round(Math.min(6,s/40)),none=[0,0,0,0,0,0,0,0];
+    return{0x90:[...two(Math.round((51.2+(B.ah-50)*.03+B.i*.012)*10)),0,0,...two(30000-Math.round(B.i*10)),...two(Math.round(B.ah*10))],
+      0x92:[t,1,t-2,2,0,0,0,0],0x93:[B.i>0?1:B.i<0?2:0,B.chg,B.dis,0,r>>>24,r>>16&255,r>>8&255,r&255],
+      0x94:[16,2,0,0,0,0,12,0],0x96:[1,t,t-2,0,0,0,0,0],0x98:none}[c];
+  };
+  d.id='demo';d.name=DEMO;d.demo=true;
+  d.gatt={connected:false,disconnect(){if(d.gatt.connected){d.gatt.connected=false;d.dispatchEvent(new Event('gattserverdisconnected'))}}};
+  d.open=async()=>{
+    await sleep(500);d.gatt.connected=true;
+    return{writeValueWithoutResponse:async b=>{
+      if(!d.gatt.connected)throw new Error('not connected');
+      const c=b[2],k=c===MOS.chg?'chg':c===MOS.dis?'dis':'';
+      if(k){const on=b[4];setTimeout(()=>{B[k]=on},350);return}
+      const a=answer(c);if(!a)return;
+      const f=new Uint8Array([0xA5,1,c,8,...a,0]);f[12]=f.slice(0,12).reduce((x,y)=>x+y,0)&255;
+      setTimeout(()=>{if(d.gatt.connected)onData(new DataView(f.buffer))},20);
+    }};
+  };
   return d;
 }
 // everything the Android side reports arrives here
@@ -391,7 +431,7 @@ function drawList(){
     const sig=li.querySelector('.sig');sig.dataset.g=g;sig.setAttribute('role','img');sig.setAttribute('aria-label',['','Very weak','Weak','Good','Strong'][g]+' signal');
   });
 }
-$('listx').onclick=closeList;$('listagain').onclick=()=>{needs=null;scanning=true;drawList();NATIVE.scan()};$('listall').onclick=()=>{showAll=true;drawList()};
+$('listx').onclick=closeList;$('listdemo').onclick=()=>{closeList();use(demoDevice())};$('listagain').onclick=()=>{needs=null;scanning=true;drawList();NATIVE.scan()};$('listall').onclick=()=>{showAll=true;drawList()};
 $('listfix').onclick=()=>{const w=needs&&needs.what;if(w==='location')NATIVE.settings('location');else if(w==='permission'&&needs.forever)NATIVE.settings('app');else{needs=null;scanning=true;drawList();NATIVE.scan()}};
 $('list').onclick=e=>{if(e.target===$('list'))closeList()};
 
@@ -405,7 +445,7 @@ function clearSwitches(){for(const k of ['chg','dis']){clearTimeout(armed[k]);ar
 function confirmed(k){
   const on=pend[k].on,t=NAME[k]+' is '+(on?'on':'off')+', confirmed by the BMS';
   delete pend[k];status(t);
-  setTimeout(()=>{if(live&&dev&&$('status').textContent===t)status('Connected to '+(dev.name||'BMS'))},6000);
+  setTimeout(()=>{if(live&&dev&&$('status').textContent===t)status(joined())},6000);
 }
 function failed(k,why){
   const on=pend[k].on;delete pend[k];
@@ -515,13 +555,14 @@ $('dial').innerHTML=dialSVG();
 
 // ---- battery name ----
 const DEF_NAME='My battery';let bkey='bname';
-function getName(){try{return localStorage.getItem(bkey)||localStorage.getItem('bname')||DEF_NAME}catch(e){return DEF_NAME}}
+const inDemo=()=>bkey==='bname:demo';
+function getName(){const d=inDemo()?DEMO:DEF_NAME;try{return localStorage.getItem(bkey)||(!inDemo()&&localStorage.getItem('bname'))||d}catch(e){return d}}
 function showName(){const n=getName();put('bnm',n);$('bnm').classList.toggle('long',n.length>13)}
 function editName(on){$('nameform').hidden=!on;$('namerow').hidden=$('unit').hidden=on;if(on){const i=$('nameinput');i.value=getName();i.focus();i.select()}else $('brename').focus()}
 $('brename').onclick=()=>editName(true);
 $('namecancel').onclick=()=>editName(false);
 $('nameinput').onkeydown=e=>{if(e.key==='Escape')editName(false)};
-$('nameform').onsubmit=e=>{e.preventDefault();const n=$('nameinput').value.trim().slice(0,24)||DEF_NAME;try{localStorage.setItem(bkey,n);localStorage.setItem('bname',n)}catch(x){}showName();editName(false)};
+$('nameform').onsubmit=e=>{e.preventDefault();const n=$('nameinput').value.trim().slice(0,24)||(inDemo()?DEMO:DEF_NAME);try{localStorage.setItem(bkey,n);if(!inDemo())localStorage.setItem('bname',n)}catch(x){}showName();editName(false)};
 
 // ---- range or charge ----
 function setUnit(u){
@@ -565,7 +606,7 @@ function render(){
 $('conn').onclick=()=>live?(stop(),status('Disconnected')):NATIVE?openList():connect(false);
 $('more').onclick=()=>connect(true);
 $('tchg').onclick=()=>setMos('chg');$('tdis').onclick=()=>setMos('dis');
-if(NATIVE)$('webnote').hidden=true;
+if(NATIVE){$('webnote').hidden=true;try{const a=JSON.parse(NATIVE.about()).app;if(a)put('ver','Version '+a)}catch(e){}}
 else if(!navigator.bluetooth)status('Bluetooth is not available in this browser. Open the page in Chrome or Edge.');
 new ResizeObserver(()=>{const w=$('chart').clientWidth;if(w!==chart.w){chart.w=w;chart()}}).observe($('chart'));
 setUnit(unit);showName();tint();

@@ -20,7 +20,9 @@ async def main():
     # 2 permission
     await p.js("$('conn').click()"); await asyncio.sleep(3); shot('04-permission'); ok('Android asks for permission', f'text="Allow"' in screen(), 'dialog on screen')
     say('tapped', tap_text("Don’t allow", "Don't allow")); await asyncio.sleep(2); shot('05-refused'); ok('refusing is explained', await p.js("!$('listfix').hidden&&$('listfix').textContent==='Allow'"), await p.js("$('listmsg').textContent"))
-    await p.js("$('listfix').click()"); await asyncio.sleep(3); say('tapped', tap_text('Allow'))
+    await p.js("$('listdemo').click()"); w = await p.until("live&&S.v!=null&&S.dis!=null", 10); await asyncio.sleep(3); shot('05b-demo'); ok('demo battery works without any permission', w is not None, f"{w} s, " + await p.js("$('status').textContent+' '+$('v').textContent+' V, '+$('ver').textContent"))
+    await p.js("$('tdis').click()"); await asyncio.sleep(.3); await p.js("$('tdis').click()"); w = await p.until("$('tdis').className==='sw off'"); ok('switches work in the demo', w is not None, f'{w} s'); ok('no real battery was touched', not any(b.log for b in packs))
+    await p.js("$('conn').click()"); await asyncio.sleep(.5); await p.js("$('conn').click()"); await asyncio.sleep(3); say('tapped', tap_text('Allow'))
     # 3 list
     w = await p.until("[...document.querySelectorAll('#listul .dev b')].map(b=>b.textContent).sort().join()==='DL-4052,INOWER 48V,JK-B2A24S'", 20); shot('06-list')
     from PIL import Image
@@ -73,11 +75,12 @@ async def main():
     # 15 the version for the testers (no developer connection, real website), in dark mode, from a fresh install
     if len(sys.argv) > 2:
         adb('uninstall', PKG); sh('cmd uimode night yes')
-        if len(sys.argv) > 3: # a tester who has 2.0.1, with the other look chosen
-            say('2.0.1:', adb('install', sys.argv[3], timeout=180).split()[-1]); start(); await asyncio.sleep(9); say('tapped', tap_near('Sport')); await asyncio.sleep(2); shot('19-before'); stop()
+        if len(sys.argv) > 3: # a tester who has the version before this one
+            say('before:', adb('install', sys.argv[3], timeout=180).split()[-1]); start(); await asyncio.sleep(9); shot('19-before'); stop()
         say('tester version over it:', re.sub(r'\s+', ' ', adb('install', '-r', sys.argv[2], timeout=180))[-60:]); sh('input keyevent KEYCODE_HOME'); await asyncio.sleep(3)
-        f = film('opening-tester', 14); await asyncio.sleep(1.5); start(); film_end(f, 'opening-tester'); await asyncio.sleep(4); shot('20-tester-start'); x = screen(); ok('update from 2.0.1: dial only, nothing to choose', 'Power' in x and not re.search('Sport|Vintage|Choose your look|two looks', x))
+        f = film('opening-tester', 14); await asyncio.sleep(1.5); start(); film_end(f, 'opening-tester'); await asyncio.sleep(4); shot('20-tester-start'); screen(); await asyncio.sleep(2); x = screen(); ok('the update opens on the dial', 'Power' in x and 'Not connected' in x)
         say('tapped', tap_near('Connect')); await asyncio.sleep(3); say('tapped', tap_text('Allow')); await asyncio.sleep(6); shot('21-tester-list')
+        say('tapped', tap_near('Demo battery')); await asyncio.sleep(5); x = screen(); shot('21b-tester-demo'); ok('tester version: the demo opens', 'This is a demo' in x); say('tapped', tap_near('Disconnect')); await asyncio.sleep(1); say('tapped', tap_near('Connect')); await asyncio.sleep(6)
         say('tapped', tap_near('DL-4052')); await asyncio.sleep(7); shot('22-tester-connected'); x = screen(); ok('tester version connects and reads', '51.9' in x and bms.connection is not None, ' '.join(re.findall(r'text="([^"]+)"', x))[:300])
         say('tapped', tap_near('Discharging')); time.sleep(.5); say('tapped', tap_near('Turn off')); await asyncio.sleep(3); ok('tester version switches discharging off', bms.dis == 0, bms.switched[-1:]); shot('23-tester-off')
         ok('no developer connection in the tester version', 'webview_devtools_remote' not in sh("cat /proc/net/unix | grep webview_devtools_remote_$(pidof com.inower.lfp)"))
