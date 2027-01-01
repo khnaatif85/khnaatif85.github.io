@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.inower.lfp.OldPhonesTest" tests="26" skipped="0" failures="0" errors="0" timestamp="2027-01-01T14:23:47" hostname="runnervmdxvd2" time="22.764">
+  <properties/>
+  <testcase name="switchingBluetoothOffWhileSearchingIsShown[24]" classname="com.inower.lfp.OldPhonesTest" time="5.598"/>
+  <testcase name="switchingBluetoothOffWhileSearchingIsShown[28]" classname="com.inower.lfp.OldPhonesTest" time="2.483"/>
+  <testcase name="switchingBluetoothOffWhileSearchingIsShown[29]" classname="com.inower.lfp.OldPhonesTest" time="2.512"/>
+  <testcase name="switchingBluetoothOffWhileSearchingIsShown[30]" classname="com.inower.lfp.OldPhonesTest" time="2.376"/>
+  <testcase name="switchingBluetoothOffWhileSearchingIsShown" classname="com.inower.lfp.OldPhonesTest" time="2.645"/>
+  <testcase name="closingTheQuestionIsNotAFinalNo[24]" classname="com.inower.lfp.OldPhonesTest" time="0.122"/>
+  <testcase name="closingTheQuestionIsNotAFinalNo[28]" classname="com.inower.lfp.OldPhonesTest" time="0.181"/>
+  <testcase name="closingTheQuestionIsNotAFinalNo[29]" classname="com.inower.lfp.OldPhonesTest" time="0.177"/>
+  <testcase name="closingTheQuestionIsNotAFinalNo[30]" classname="com.inower.lfp.OldPhonesTest" time="0.199"/>
+  <testcase name="closingTheQuestionIsNotAFinalNo" classname="com.inower.lfp.OldPhonesTest" time="0.19"/>
+  <testcase name="otherPagesCannotUseBluetooth[24]" classname="com.inower.lfp.OldPhonesTest" time="0.091"/>
+  <testcase name="otherPagesCannotUseBluetooth[28]" classname="com.inower.lfp.OldPhonesTest" time="0.147"/>
+  <testcase name="otherPagesCannotUseBluetooth[29]" classname="com.inower.lfp.OldPhonesTest" time="0.177"/>
+  <testcase name="otherPagesCannotUseBluetooth[30]" classname="com.inower.lfp.OldPhonesTest" time="0.158"/>
+  <testcase name="otherPagesCannotUseBluetooth" classname="com.inower.lfp.OldPhonesTest" time="0.181"/>
+  <testcase name="saysWhenBluetoothIsOff[24]" classname="com.inower.lfp.OldPhonesTest" time="0.111"/>
+  <testcase name="saysWhenBluetoothIsOff[28]" classname="com.inower.lfp.OldPhonesTest" time="0.111"/>
+  <testcase name="saysWhenBluetoothIsOff[29]" classname="com.inower.lfp.OldPhonesTest" time="0.147"/>
+  <testcase name="saysWhenBluetoothIsOff[30]" classname="com.inower.lfp.OldPhonesTest" time="0.113"/>
+  <testcase name="saysWhenBluetoothIsOff" classname="com.inower.lfp.OldPhonesTest" time="0.114"/>
+  <testcase name="asksSearchesConnectsReadsAndSwitches[26]" classname="com.inower.lfp.OldPhonesTest" time="1.675"/>
+  <testcase name="asksSearchesConnectsReadsAndSwitches[27]" classname="com.inower.lfp.OldPhonesTest" time="2.34"/>
+  <testcase name="asksSearchesConnectsReadsAndSwitches[28]" classname="com.inower.lfp.OldPhonesTest" time="0.113"/>
+  <testcase name="asksSearchesConnectsReadsAndSwitches[29]" classname="com.inower.lfp.OldPhonesTest" time="0.185"/>
+  <testcase name="asksSearchesConnectsReadsAndSwitches[30]" classname="com.inower.lfp.OldPhonesTest" time="0.243"/>
+  <testcase name="asksSearchesConnectsReadsAndSwitches" classname="com.inower.lfp.OldPhonesTest" time="0.37"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@e48eea7], context=[android.app.ContextImpl@3305fbf9], intentFilter=[android.content.IntentFilter@31c95ef6]], Wrapper[receiver=[com.inower.lfp.Bt$1@1e7be62d], context=[android.app.ContextImpl@3305fbf9], intentFilter=[android.content.IntentFilter@578f0e93]]]
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@e48eea7], context=[android.app.ContextImpl@3305fbf9], intentFilter=[android.content.IntentFilter@31c95ef6]], Wrapper[receiver=[com.inower.lfp.Bt$1@1e7be62d], context=[android.app.ContextImpl@3305fbf9], intentFilter=[android.content.IntentFilter@578f0e93]]]
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@43e189ce], context=[android.app.ContextImpl@70a54f58], intentFilter=[android.content.IntentFilter@45f7022f]], Wrapper[receiver=[com.inower.lfp.Bt$1@160d1bdf], context=[android.app.ContextImpl@70a54f58], intentFilter=[android.content.IntentFilter@59ed5f29]]]
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@43e189ce], context=[android.app.ContextImpl@70a54f58], intentFilter=[android.content.IntentFilter@45f7022f]], Wrapper[receiver=[com.inower.lfp.Bt$1@160d1bdf], context=[android.app.ContextImpl@70a54f58], intentFilter=[android.content.IntentFilter@59ed5f29]]]
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@64aa6945], context=[android.app.ContextImpl@162d4f4], intentFilter=[android.content.IntentFilter@10b6c13d]], Wrapper[receiver=[com.inower.lfp.Bt$1@2a0a2c3c], context=[android.app.ContextImpl@162d4f4], intentFilter=[android.content.IntentFilter@1ddd8879]]]
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@64aa6945], context=[android.app.ContextImpl@162d4f4], intentFilter=[android.content.IntentFilter@10b6c13d]], Wrapper[receiver=[com.inower.lfp.Bt$1@2a0a2c3c], context=[android.app.ContextImpl@162d4f4], intentFilter=[android.content.IntentFilter@1ddd8879]]]
+Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@116a4fc3], context=[android.app.ContextImpl@52fc28bb], intentFilter=[android.content.IntentFilter@747c76b3]], Wrapper[receiver=[com.inower.lfp.Bt$1@1a8f8d40], context=[android.app.ContextImpl@52fc28bb], intentFilter=[android.content.IntentFilter@5958dd85]]]
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@116a4fc3], context=[android.app.ContextImpl@52fc28bb], intentFilter=[android.content.IntentFilter@747c76b3]], Wrapper[receiver=[com.inower.lfp.Bt$1@1a8f8d40], context=[android.app.ContextImpl@52fc28bb], intentFilter=[android.content.IntentFilter@5958dd85]]]
+Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@55bcbff7], context=[android.app.ContextImpl@74fa0892], intentFilter=[android.content.IntentFilter@68112eb8]], Wrapper[receiver=[com.inower.lfp.Bt$1@30dbc8fb], context=[android.app.ContextImpl@74fa0892], intentFilter=[android.content.IntentFilter@288a10]]]
+Intent = Intent { act=android.bluetooth.adapter.action.STATE_CHANGED (has extras) }; Matching wrappers: [Wrapper[receiver=[com.inower.lfp.Bt$1@55bcbff7], context=[android.app.ContextImpl@74fa0892], intentFilter=[android.content.IntentFilter@68112eb8]], Wrapper[receiver=[com.inower.lfp.Bt$1@30dbc8fb], context=[android.app.ContextImpl@74fa0892], intentFilter=[android.content.IntentFilter@288a10]]]
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+System.logW: A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+java.lang.Throwable: Explicit termination method 'release' not called
+	at dalvik.system.CloseGuard.$$robo$$dalvik_system_CloseGuard$open(CloseGuard.java:237)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.robolectric.shadows.ShadowCloseGuard$CloseGuardReflector$$Reflector141.open(Unknown Source)
+	at org.robolectric.shadows.ShadowCloseGuard.open(ShadowCloseGuard.java:38)
+	at dalvik.system.CloseGuard.open(CloseGuard.java)
+	at android.view.SurfaceControl.$$robo$$android_view_SurfaceControl$__constructor__(SurfaceControl.java:830)
+	at android.view.SurfaceControl.<init>(SurfaceControl.java:829)
+	at android.view.ViewRootImpl.$$robo$$android_view_ViewRootImpl$__constructor__(ViewRootImpl.java:455)
+	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:590)
+	at android.view.WindowManagerGlobal.$$robo$$android_view_WindowManagerGlobal$addView(WindowManagerGlobal.java:377)
+	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java)
+	at android.view.WindowManagerImpl.$$robo$$android_view_WindowManagerImpl$addView(WindowManagerImpl.java:95)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.robolectric.shadows.ShadowWindowManagerImpl$ReflectorWindowManagerImpl$$Reflector148.addView(Unknown Source)
+	at org.robolectric.shadows.ShadowWindowManagerImpl.addView(ShadowWindowManagerImpl.java:49)
+	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java)
+	at android.app.Activity.$$robo$$android_app_Activity$makeVisible(Activity.java:6148)
+	at android.app.Activity.makeVisible(Activity.java)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.robolectric.shadows._Activity_$$Reflector131.makeVisible(Unknown Source)
+	at org.robolectric.android.controller.ActivityController.lambda$visible$8(ActivityController.java:230)
+	at org.robolectric.shadows.ShadowPausedLooper.runPaused(ShadowPausedLooper.java:243)
+	at org.robolectric.android.controller.ActivityController.visible(ActivityController.java:224)
+	at org.robolectric.android.controller.ActivityController.setup(ActivityController.java:341)
+	at com.inower.lfp.OldPhonesTest.start(OldPhonesTest.java:84)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.RunBefores.invokeMethod(RunBefores.java:33)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:24)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:502)
+	at org.robolectric.internal.SandboxTestRunner$2.lambda$evaluate$2(SandboxTestRunner.java:285)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThread$0(Sandbox.java:104)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+]]></system-err>
+</testsuite>
