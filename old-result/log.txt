@@ -1,0 +1,23 @@
+STOPPED ()
+           ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/runner/work/khnaatif85.github.io/khnaatif85.github.io/try/old.py", line 5, in main
+    T.say('Android', T.sh('getprop ro.build.version.release'), '| web view', re.sub(r'\s+', ' ', T.sh('dumpsys webviewupdate | grep -m2 -iE "Current WebView|versionName"')))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/khnaatif85.github.io/khnaatif85.github.io/try/e2e_tools.py", line 13, in sh
+    def sh(c, timeout=60): return adb('shell', c, timeout=timeout)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/khnaatif85.github.io/khnaatif85.github.io/try/e2e_tools.py", line 12, in adb
+    r = subprocess.run(['adb', *a], capture_output=True, text=True, timeout=timeout); return (r.stdout + r.stderr).strip()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'adb'
+
