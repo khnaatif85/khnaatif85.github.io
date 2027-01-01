@@ -1,0 +1,5 @@
+Android 15 Physical size: 1080x1920 Physical density: 420
+412 | 684 | 684 | {"app":"2.0.4","screens":15,"android":35}
+connected after 2.8 s
+off after 0.4 s
+My scooter | DL-4052, F0:F1:F2:F3:40:52, used before  //  INOWER 48V | F0:F1:F2:F3:48:00
