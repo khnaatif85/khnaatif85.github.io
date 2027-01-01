@@ -2,23 +2,13 @@ pretend battery is on the air
 Android 11 | web view Current WebView Update Service state Current WebView package (name, version): (com.google.android.webview, 83.0.4103.106)
 Performing Streamed Install
 Success
-Starting: Intent { cmp=com.inower.lfp/.MainActivity } Status: ok LaunchState: COLD Activity: com.inower.lfp/.MainActivity TotalTime: 2465 WaitTime: 2476 Complete
+Starting: Intent { cmp=com.inower.lfp/.MainActivity } Status: ok LaunchState: COLD Activity: com.inower.lfp/.MainActivity TotalTime: 1668 WaitTime: 1672 Complete
 Mozilla/5.0 (Linux; Android 11; sdk_gphone_x86_64 Build/RSR1.240422.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/83.0.4103.106 Mobile Safari/537.36
 ok   screens work
 ok   closing the question offers Allow again -> Inower needs your permission to find the battery. Android calls it "Nearby devices", or "Location" on older phones.
 tapped While using the app
 message with Location off: On this Android version, Location must be on while the app searches for Bluetooth devices.
-STOPPED js("$('listfix').hidden||$('listx').click()"); await p.js("$('list').hidden&&$('conn').click()"); await asyncio.sleep(3); T.say('tapped', T.tap_text('Allow', 'ALLOW')); await asyncio.sleep(6); T.shot('06-search'); T.say('message with Location on:', await p.js("$('listmsg').textContent"), '| list:', await p.js("[...document.querySelectorAll('#listul .dev b')].map(b=>b.textContent).join(', ')"))
-                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/khnaatif85.github.io/khnaatif85.github.io/try/e2e_tools.py", line 57, in js
-    self.n += 1; await self.ws.send(json.dumps({'id': self.n, 'method': 'Runtime.evaluate', 'params': {'expression': e, 'awaitPromise': True, 'returnByValue': True, 'userGesture': True}}))
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/v/lib/python3.12/site-packages/websockets/asyncio/connection.py", line 480, in send
-    async with self.send_context():
-  File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
-    return await anext(self.gen)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/v/lib/python3.12/site-packages/websockets/asyncio/connection.py", line 962, in send_context
-    raise self.close_exc
-websockets.exceptions.ConnectionClosedError: no close frame received or sent
-
+tapped None
+message with Location on: Searching for batteries near you… | list: 
+ok   Back closes the list
+ok   no crash
