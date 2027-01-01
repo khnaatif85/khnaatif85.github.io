@@ -1,9 +1,8 @@
 // Keeps a copy of the app on the phone, so it also opens without internet.
 // Online, the newest files always come first. With no network, or a very slow one, the saved copy opens instead.
 // When you upload a new version, raise the number below by one.
-const CACHE='inower-lfp-v5';
+const CACHE='inower-lfp-v12';
 const FILES=['./','./index.html','./manifest.webmanifest','./logo.png','./logo-dark.png',
-  './fonts/exo2-500.woff2','./fonts/exo2-600.woff2','./fonts/exo2-700.woff2','./fonts/exo2-800i.woff2',
   './fonts/saira-500.woff2','./fonts/saira-600.woff2','./fonts/saira-700.woff2',
   './icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))));self.skipWaiting()});

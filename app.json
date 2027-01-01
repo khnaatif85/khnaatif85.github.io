@@ -1,0 +1,12 @@
+{
+ "version": 12,
+ "app": 2,
+ "files": {
+  "index.html": "24fe0835a532e31d161da3cb4b1f0d6b269d60211c884094552a4f1e1a8d9b9c",
+  "logo.png": "1eaae0cd28d452eee3d9ef4f2bb107e6c62063a5c27fac67b8ad991e6ec37cdb",
+  "logo-dark.png": "d16ecc69be5ce5fbe4619590c1c69dea989cb3ec8de29fb191996caa8058e070",
+  "fonts/saira-500.woff2": "d5adc47713eef25ae9a51d888d6477e18f95c0cd49bba03f5e14a7d2ebcb0f6b",
+  "fonts/saira-600.woff2": "2c55a397b6bf357e52d3ddb64d3815e6c4d47e3052d021e772b71d8bee3f3d6f",
+  "fonts/saira-700.woff2": "0a9365135efb8da7a2c5c831788227a484ada6448b5bf0d02918c119c8958d94"
+ }
+}
