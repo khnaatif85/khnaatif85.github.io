@@ -22,7 +22,12 @@ async def main():
     await p.js("$('conn').click()"); await asyncio.sleep(3); shot('04-permission'); ok('Android asks for permission', f'text="Allow"' in screen(), 'dialog on screen')
     say('tapped', tap_text("Don’t allow", "Don't allow")); await asyncio.sleep(2); shot('05-refused'); ok('refusing is explained', await p.js("!$('listfix').hidden&&$('listfix').textContent==='Allow'"), await p.js("$('listmsg').textContent"))
     await p.js("$('listdemo').click()"); w = await p.until("live&&S.v!=null&&S.dis!=null", 10); await asyncio.sleep(3); shot('05b-demo'); ok('demo battery works without any permission', w is not None, f"{w} s, " + await p.js("$('status').textContent+' '+$('v').textContent+' V, '+$('ver').textContent"))
-    await p.js("$('tdis').click()"); await asyncio.sleep(.3); await p.js("$('tdis').click()"); w = await p.until("$('tdis').className==='sw off'"); ok('switches work in the demo', w is not None, f'{w} s'); ok('no real battery was touched', not any(b.log for b in packs))
+    WATCH = "(async()=>{const L=[],t0=performance.now(),see=()=>{const x=$('tdis').className+(armed.dis?' armed':'')+(pend.dis?' pend':'')+' '+$('tdis').disabled+' '+live+' '+S.dis;if(!L.length||L.at(-1)[1]!==x)L.push([Math.round(performance.now()-t0),x])};const h=setInterval(see,20);see();$('tdis').click();see();await sleep(300);see();$('tdis').click();see();while($('tdis').className!=='sw off'&&performance.now()-t0<9000)await sleep(20);see();await sleep(600);const off=$('tdis').className==='sw off';$('tdis').click();see();while($('tdis').className!=='sw on'&&performance.now()-t0<15000)await sleep(20);see();clearInterval(h);return [off&&$('tdis').className==='sw on',JSON.stringify(L)]})()"
+    for k in range(3):
+        r = await p.js(WATCH); ok(f'switches work in the demo, round {k + 1}', r[0], r[1]); await asyncio.sleep(1)
+    tap_at = lambda q, x, y: sh(f'input tap {round(q[0] + x)} {round(q[1] + y)}')
+    where = "(()=>{const r=$('%s').getBoundingClientRect(),d=devicePixelRatio;return [(r.left+r.width/2)*d,(r.top+r.height/2)*d]})()"
+    q = web_box(); xy = await p.js(where % 'tdis'); tap_at(q, *xy); await asyncio.sleep(.8); a = await p.js("$('tdis').className"); tap_at(q, *xy); w = await p.until("$('tdis').className==='sw off'", 8); ok('and with two real taps on the glass', a == 'sw arm' and w is not None, f'{a}, then off after {w} s'); ok('no real battery was touched', not any(b.log for b in packs))
     await p.js("$('conn').click()"); await asyncio.sleep(.5); await p.js("$('conn').click()"); await asyncio.sleep(3); say('tapped', tap_text('Allow'))
     # 3 list
     w = await p.until("[...document.querySelectorAll('#listul .dev b')].map(b=>b.textContent).sort().join()==='DL-4052,INOWER 48V,JK-B2A24S'", 20); shot('06-list')
@@ -69,7 +74,7 @@ async def main():
     # 11 connect again
     await p.js("$('conn').click()"); await asyncio.sleep(4); shot('11-list-again'); await p.js("[...document.querySelectorAll('#listul .dev')].find(b=>b.textContent.includes('DL-4052')).click()"); await p.until("live&&S.v!=null"); await asyncio.sleep(2.5); shot('12-again')
     # 11b a name, typed with the keyboard on the screen
-    sh('settings put secure show_ime_with_hard_keyboard 1'); await p.js("$('brename').click()"); w = await p.until("innerHeight<parseFloat(getComputedStyle(root).getPropertyValue('--h'))-80", 8); shot('12b-name'); x = await p.js("(()=>{const r=$('nameinput').getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom),innerHeight,getComputedStyle(root).getPropertyValue('--h'),Math.round($('dial').getBoundingClientRect().height)].join()})()")
+    sh('settings put secure show_ime_with_hard_keyboard 1'); q = web_box(); tap_at(q, *await p.js(where % 'brename')); w = await p.until("innerHeight<parseFloat(getComputedStyle(root).getPropertyValue('--h'))-80", 8); shot('12b-name'); x = await p.js("(()=>{const r=$('nameinput').getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom),innerHeight,getComputedStyle(root).getPropertyValue('--h'),Math.round($('dial').getBoundingClientRect().height)].join()})()")
     ok('the keyboard does not squeeze the dial, the name field stays visible', w is not None and float(x.split(',')[1]) < float(x.split(',')[2]), x)
     sh('input text Scooter'); await asyncio.sleep(.5); sh('input keyevent 66'); w = await p.until("$('nameform').hidden&&$('bnm').textContent==='Scooter'", 6); await asyncio.sleep(2.5); ok('the new name is shown, and again one page', w is not None and await p.js(one) == '0,0', await p.js("$('bnm').textContent") + ' ' + await p.js(one)); shot('12c-named')
     # 12 Bluetooth switched off
@@ -89,14 +94,14 @@ async def main():
     if len(sys.argv) > 2:
         adb('uninstall', PKG); sh('cmd uimode night yes')
         if len(sys.argv) > 3: # a tester who has the version before this one
-            say('before:', adb('install', sys.argv[3], timeout=180).split()[-1]); start(); await asyncio.sleep(12); shot('19-before'); stop(); await asyncio.sleep(1); start(); await asyncio.sleep(7); x = screen(); shot('19b-before-new-screens'); ok('the version the testers have now shows the new screens from the website', 'Charge' in x and 'Range' not in x and 'km' not in re.findall(r'text="([^"]*)"', x), ' | '.join(t for t in re.findall(r'text="([^"]+)"', x))[:260]); stop()
+            say('before:', adb('install', sys.argv[3], timeout=180).split()[-1]); start(); await asyncio.sleep(12); shot('19-before'); stop(); await asyncio.sleep(1); start(); await asyncio.sleep(7); x = screen(); shot('19b-before-new-screens'); say('19b on the glass'); ok('the version the testers have now shows the new screens from the website', 'Charge' in x and 'Range' not in x and 'km' not in re.findall(r'text="([^"]*)"', x), ' | '.join(t for t in re.findall(r'text="([^"]+)"', x))[:260]); stop()
         say('tester version over it:', re.sub(r'\s+', ' ', adb('install', '-r', sys.argv[2], timeout=180))[-60:]); sh('input keyevent KEYCODE_HOME'); await asyncio.sleep(3)
         f = film('opening-tester', 14); await asyncio.sleep(1.5); start(); film_end(f, 'opening-tester'); await asyncio.sleep(4); shot('20-tester-start'); screen(); await asyncio.sleep(2); x = screen(); ok('the update opens on the dial', 'Power' in x and 'Not connected' in x)
         say('tapped', tap_near('Connect')); await asyncio.sleep(3); say('tapped', tap_text('Allow')); await asyncio.sleep(6); shot('21-tester-list')
         say('tapped', tap_near('Demo battery')); await asyncio.sleep(5); x = screen(); shot('21b-tester-demo'); ok('tester version: the demo opens', 'This is a demo' in x); say('tapped', tap_near('Disconnect')); await asyncio.sleep(1); say('tapped', tap_near('Connect')); await asyncio.sleep(6)
         say('tapped', tap_near('DL-4052')); await asyncio.sleep(7); shot('22-tester-connected'); x = screen(); ok('tester version connects and reads', '51.9' in x and bms.connection is not None, ' '.join(re.findall(r'text="([^"]+)"', x))[:300])
         say('tapped', tap_near('Discharging')); time.sleep(.5); say('tapped', tap_near('Turn off')); await asyncio.sleep(3); ok('tester version switches discharging off', bms.dis == 0, bms.switched[-1:]); shot('23-tester-off')
-        ok('no developer connection in the tester version', 'webview_devtools_remote' not in sh("cat /proc/net/unix | grep webview_devtools_remote_$(pidof com.inower.lfp)"))
+        ok('the tester version is not a developer build', 'DEBUGGABLE' not in sh(f'dumpsys package {PKG} | grep -m1 flags='))
         say(sh(f'dumpsys package {PKG} | grep -E "versionCode|versionName|flags=" | head -4'))
     crash = sh("logcat -d -b crash | tail -25"); ok('no crash', PKG not in crash, crash[-600:] if PKG in crash else '')
 

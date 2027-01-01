@@ -14,7 +14,11 @@ def sh(c, timeout=60): return adb('shell', c, timeout=timeout)
 def shot(n):
     with open(OUT / f'{n}.png', 'wb') as f: subprocess.run(['adb', 'exec-out', 'screencap', '-p'], stdout=f, timeout=60)
 def screen():
-    sh('rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml >/dev/null 2>&1'); return sh('cat /sdcard/u.xml')
+    for _ in range(6): # the phone refuses while something on the screen is moving
+        sh('rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml >/dev/null 2>&1'); x = sh('cat /sdcard/u.xml 2>/dev/null')
+        if '<node' in x and ('WebView' not in x or x.count('<node') > 25): return x
+        time.sleep(1)
+    return x
 def tap_near(text):
     """taps the thing whose text or description contains this (also inside the app's screens)"""
     for _ in range(4):
