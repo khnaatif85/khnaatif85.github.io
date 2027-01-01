@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.inower.lfp.OldPhonesTest" tests="15" skipped="0" failures="1" errors="0" timestamp="2027-01-01T10:36:53" hostname="runnervmdxvd2" time="17.367">
+  <properties/>
+  <testcase name="otherPagesCannotUseBluetooth[24]" classname="com.inower.lfp.OldPhonesTest" time="5.687"/>
+  <testcase name="otherPagesCannotUseBluetooth[28]" classname="com.inower.lfp.OldPhonesTest" time="2.355"/>
+  <testcase name="otherPagesCannotUseBluetooth[29]" classname="com.inower.lfp.OldPhonesTest" time="2.417"/>
+  <testcase name="otherPagesCannotUseBluetooth[30]" classname="com.inower.lfp.OldPhonesTest" time="2.406"/>
+  <testcase name="otherPagesCannotUseBluetooth" classname="com.inower.lfp.OldPhonesTest" time="2.693"/>
+  <testcase name="saysWhenBluetoothIsOff[24]" classname="com.inower.lfp.OldPhonesTest" time="0.116"/>
+  <testcase name="saysWhenBluetoothIsOff[28]" classname="com.inower.lfp.OldPhonesTest" time="0.221"/>
+  <testcase name="saysWhenBluetoothIsOff[29]" classname="com.inower.lfp.OldPhonesTest" time="0.195"/>
+  <testcase name="saysWhenBluetoothIsOff[30]" classname="com.inower.lfp.OldPhonesTest" time="0.15"/>
+  <testcase name="saysWhenBluetoothIsOff" classname="com.inower.lfp.OldPhonesTest" time="0.2"/>
+  <testcase name="asksSearchesConnectsReadsAndSwitches[24]" classname="com.inower.lfp.OldPhonesTest" time="0.134">
+    <failure message="java.lang.AssertionError: [window.inowerEvent&amp;&amp;inowerEvent(&quot;need&quot;,{&quot;what&quot;:&quot;permission&quot;,&quot;forever&quot;:true}), window.inowerEvent&amp;&amp;inowerEvent(&quot;need&quot;,{&quot;what&quot;:&quot;location&quot;,&quot;forever&quot;:false}), window.inowerEvent&amp;&amp;inowerEvent(&quot;scan&quot;,{&quot;on&quot;:true}), window.inowerEvent&amp;&amp;inowerEvent(&quot;found&quot;,{&quot;id&quot;:&quot;A4:C1:38:00:40:52&quot;,&quot;name&quot;:&quot;DL-4052&quot;,&quot;rssi&quot;:-58,&quot;daly&quot;:false}), window.inowerEvent&amp;&amp;inowerEvent(&quot;failed&quot;,{&quot;why&quot;:&quot;link&quot;,&quot;text&quot;:&quot;services&quot;})]" type="java.lang.AssertionError">java.lang.AssertionError: [window.inowerEvent&amp;&amp;inowerEvent(&quot;need&quot;,{&quot;what&quot;:&quot;permission&quot;,&quot;forever&quot;:true}), window.inowerEvent&amp;&amp;inowerEvent(&quot;need&quot;,{&quot;what&quot;:&quot;location&quot;,&quot;forever&quot;:false}), window.inowerEvent&amp;&amp;inowerEvent(&quot;scan&quot;,{&quot;on&quot;:true}), window.inowerEvent&amp;&amp;inowerEvent(&quot;found&quot;,{&quot;id&quot;:&quot;A4:C1:38:00:40:52&quot;,&quot;name&quot;:&quot;DL-4052&quot;,&quot;rssi&quot;:-58,&quot;daly&quot;:false}), window.inowerEvent&amp;&amp;inowerEvent(&quot;failed&quot;,{&quot;why&quot;:&quot;link&quot;,&quot;text&quot;:&quot;services&quot;})]
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.inower.lfp.OldPhonesTest.asksSearchesConnectsReadsAndSwitches(OldPhonesTest.java:167)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:502)
+	at org.robolectric.internal.SandboxTestRunner$2.lambda$evaluate$2(SandboxTestRunner.java:285)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThread$0(Sandbox.java:104)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+</failure>
+  </testcase>
+  <testcase name="asksSearchesConnectsReadsAndSwitches[28]" classname="com.inower.lfp.OldPhonesTest" time="0.188"/>
+  <testcase name="asksSearchesConnectsReadsAndSwitches[29]" classname="com.inower.lfp.OldPhonesTest" time="0.165"/>
+  <testcase name="asksSearchesConnectsReadsAndSwitches[30]" classname="com.inower.lfp.OldPhonesTest" time="0.276"/>
+  <testcase name="asksSearchesConnectsReadsAndSwitches" classname="com.inower.lfp.OldPhonesTest" time="0.156"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.PROVIDERS_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+]]></system-err>
+</testsuite>
