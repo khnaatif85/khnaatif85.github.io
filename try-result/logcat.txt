@@ -1,306 +1,306 @@
-eTracker: com.inower.lfp:ba65437c: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
-01-01 16:25:18.903   579  1329 I ImeTracker: com.inower.lfp:ba65437c: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 16:25:19.049   579   604 V WindowManager: Sent Transition (#59) createdAt=01-01 16:25:18.818 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.inower.lfp/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} numActivities=0 lastActiveTime=334374 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{20314cb Task{e0e548c #16 type=standard A=10210:com.inower.lfp}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 59 }
-01-01 16:25:19.055   579   643 I PackageManager: Update package com.inower.lfp code path from /data/app/~~JxPkRbSyP4j8tlPeCypLww==/com.inower.lfp-tEYPeGMizMbV1qBH-rWraA== to /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==; Retain data and using new
-01-01 16:25:19.055   579   643 I AppsFilter: interaction: PackageSetting{906f58f com.android.microdroid.empty_payload/10200} -> PackageSetting{853855c com.inower.lfp/10210} BLOCKED
-01-01 16:25:19.080   579   616 I ActivityManager: Force stopping com.inower.lfp appid=10210 user=-1: installPackageLI
-01-01 16:25:19.080   579   604 V WindowManager:         {WCT{RemoteToken{20314cb Task{e0e548c #16 type=standard A=10210:com.inower.lfp}}} m=CLOSE f=NONE leash=Surface(name=Task=16)/@0xd535caf sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
-01-01 16:25:19.082   579   616 I WindowManager:   Force removing ActivityRecord{e785bf u0 com.inower.lfp/.MainActivity t16 f} isExiting}
-01-01 16:25:19.082   579   616 W WindowManager: removeAppToken: Attempted to remove non-existing token: Token{a24d7d5 ActivityRecord{e785bf u0 com.inower.lfp/.MainActivity t16 f} isExiting}}
-01-01 16:25:19.112   579   608 W ActivityTaskManager: Unable to send transaction to client proc com.inower.lfp: no app thread
-01-01 16:25:19.246   579   643 I AppsFilter: interaction: PackageSetting{906f58f com.android.microdroid.empty_payload/10200} -> PackageSetting{2a93b88 com.inower.lfp/10210} BLOCKED
-01-01 16:25:19.326   579   643 I AppsFilter: interaction: PackageSetting{9545aab com.android.microdroid.empty_payload/10200} -> PackageSetting{1c04db6 com.inower.lfp/10210} BLOCKED
-01-01 16:25:19.350   579   643 I ActivityManager: Force stopping com.inower.lfp appid=10210 user=0: pkg removed
-01-01 16:25:19.350   579   643 I WindowManager:   Force removing ActivityRecord{e785bf u0 com.inower.lfp/.MainActivity t16 f} isExiting}
-01-01 16:25:19.351   579   643 W WindowManager: removeAppToken: Attempted to remove non-existing token: Token{a24d7d5 ActivityRecord{e785bf u0 com.inower.lfp/.MainActivity t16 f} isExiting}}
-01-01 16:25:19.383   579   718 W PackageConfigPersister: App-specific configuration not found for packageName: com.inower.lfp and userId: 0
-01-01 16:25:19.387   579  2793 W WindowManager: Exception thrown during dispatchAppVisibility Window{2e59ffe u0 com.inower.lfp/com.inower.lfp.MainActivity EXITING}
-01-01 16:25:19.392  1442  1442 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.392  4417  4417 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.392  1158  1158 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.393  1445  1445 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.393  4070  4070 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.393  3033  3033 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.393  1296  1296 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.394  1657  1657 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.394  3405  3405 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.394  2053  2053 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.395  1635  1635 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.397   579   579 I Telecom : CarModeTracker: Package com.inower.lfp is not tracked.: SSH.oR@ASA🔒
-01-01 16:25:19.397   579   579 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.398  3010  3010 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.414  1620  1620 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.414  1580  1580 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.415  1104  1104 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.416   985   985 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.420  1750  1750 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.422   579   961 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10210, mPackageName='com.inower.lfp, mAppProcessToken='null'}
-01-01 16:25:19.422   579   961 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10210, mPackageName='com.inower.lfp, mAppProcessToken='null'}
-01-01 16:25:19.422  1600  1600 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.427  1413  1413 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.427  1259  1265 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~JxPkRbSyP4j8tlPeCypLww==/com.inower.lfp-tEYPeGMizMbV1qBH-rWraA==/base.apk' with 1 weak references
-01-01 16:25:19.429  3737  3737 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.429  3632  3632 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.439   579   948 D ShortcutService: replacing package: com.inower.lfp userId0
-01-01 16:25:19.439   579   948 D ShortcutService: handlePackageUpdateFinished: com.inower.lfp user=0
-01-01 16:25:19.439   579   948 D ShortcutService: rescanPackageIfNeeded 0@com.inower.lfp, forceRescan=true , isNewApp=true
-01-01 16:25:19.439   579   948 D ShortcutService: Package com.inower.lfp has 0 manifest shortcut(s), and 0 share target(s)
-01-01 16:25:19.439   579   579 W AlarmManager: Package com.inower.lfp, uid 10210 lost permission to set exact alarms!
-01-01 16:25:19.445  1156  1156 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.475   992   992 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.545  1259  1259 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.561  1600  1600 I AiAiEcho: AppFetcherImpl onPackageChanged com.inower.lfp.
-01-01 16:25:19.567  1600  4972 I AiAiEcho: AppIndexer Package:[com.inower.lfp] UserProfile:[0] Enabled:[true].
-01-01 16:25:19.567  1600  4972 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.inower.lfp], userId:[0], reason:[package is updated.].
-01-01 16:25:19.603   992   992 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.inower.lfp, current user: UserHandle{0}, packageChangeEvent: UPDATE, intent user: UserHandle{0}
-01-01 16:25:19.607  1259  1287 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[com.inower.lfp]
-01-01 16:25:19.651  1157  1157 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:19.652  1157  1157 D CarrierSvcBindHelper: onPackageUpdateFinished: com.inower.lfp
-01-01 16:25:19.654  1157  1157 D CarrierSvcBindHelper: onPackageModified: com.inower.lfp
-01-01 16:25:19.827  1157  1389 D ImsResolver: maybeAddedImsService, packageName: com.inower.lfp
-01-01 16:25:19.967   579   595 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~JxPkRbSyP4j8tlPeCypLww==/com.inower.lfp-tEYPeGMizMbV1qBH-rWraA==/base.apk' with 1 weak references
-01-01 16:25:20.112  1296  6535 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) com.inower.lfp
-01-01 16:25:20.115  1296  6532 I FontLog : Package com.inower.lfp has no metadata [CONTEXT service_id=132 ]
-01-01 16:25:20.178  1442  6544 W SQLiteLog: (28) double-quoted string literal: "com.inower.lfp"
-01-01 16:25:20.347   985   999 W ndroid.systemui: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~JxPkRbSyP4j8tlPeCypLww==/com.inower.lfp-tEYPeGMizMbV1qBH-rWraA==/base.apk' with 2 weak references
-01-01 16:25:22.748  2341  2341 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:24.084   579  1769 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.inower.lfp/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-01-01 16:25:24.086   985  1028 V WindowManagerShell: Transition requested (#61): android.os.BinderProxy@1090d72 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=17 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.inower.lfp/.MainActivity } baseActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} topActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} origActivity=null realActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} numActivities=1 lastActiveTime=352943 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@b1fa5c3} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{8cd2e40 com.inower.lfp.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 61 }
-01-01 16:25:24.087   579  2793 I AppsFilter: interaction: PackageSetting{9545aab com.android.microdroid.empty_payload/10200} -> PackageSetting{3dd0899 com.inower.lfp/10210} BLOCKED
-01-01 16:25:24.089  1259  1259 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=17, baseIntent=Intent { flg=0x10000000 cmp=com.inower.lfp/.MainActivity }
-01-01 16:25:24.094   579   935 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10210 package com.inower.lfp isStopped false
-01-01 16:25:24.110   579   617 I ActivityManager: Start proc 6607:com.inower.lfp/u0a210 for next-top-activity {com.inower.lfp/com.inower.lfp.MainActivity}
-01-01 16:25:24.129  6607  6607 I com.inower.lfp: Using CollectorTypeCMC GC.
-01-01 16:25:24.130  6607  6607 W com.inower.lfp: Unexpected CPU variant for x86: x86_64.
-01-01 16:25:24.130  6607  6607 W com.inower.lfp: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
-01-01 16:25:24.131  6607  6607 E com.inower.lfp: Not starting debugger since process cannot load the jdwp agent.
-01-01 16:25:24.244  6607  6607 W ziparchive: Unable to open '/data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/base.dm': No such file or directory
-01-01 16:25:24.244  6607  6607 W ziparchive: Unable to open '/data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/base.dm': No such file or directory
-01-01 16:25:24.245  6607  6607 D nativeloader: Configuring clns-7 for other apk /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.inower.lfp
-01-01 16:25:24.327   579   604 V WindowManager: Sent Transition (#61) createdAt=01-01 16:25:24.081 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=17 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.inower.lfp/.MainActivity } baseActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} topActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} origActivity=null realActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} numActivities=1 lastActiveTime=352943 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{9b6c779 Task{56a0f9d #17 type=standard A=10210:com.inower.lfp}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{42ffcbe com.inower.lfp.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 61 }
-01-01 16:25:24.327   579   604 V WindowManager:         {WCT{RemoteToken{9b6c779 Task{56a0f9d #17 type=standard A=10210:com.inower.lfp}}} m=OPEN f=NONE leash=Surface(name=Task=17)/@0xe879b72 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
-01-01 16:25:24.625  6607  6607 W com.inower.lfp: Entry not found
-01-01 16:25:24.678  6607  6607 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~2GJzV8DER2KaGJTvebhxyw==/com.google.android.webview-oh6QFIwReVMbutxJ2ibHLA==/WebViewGoogle.apk): ok
-01-01 16:25:24.690  6607  6640 I chromium: [0101/162524.690281:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
-01-01 16:25:24.690  6607  6640 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.inower.lfp/app_webview/variations_seed_new"
-01-01 16:25:24.802   579  2179 I ActivityManager: Start proc 6644:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i9 for  {com.inower.lfp/org.chromium.content.app.SandboxedProcessService0:0}
-01-01 16:25:24.904  6607  6663 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
-01-01 16:25:24.947  6607  6656 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
-01-01 16:25:24.948  6607  6655 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
-01-01 16:25:24.956  3376  3376 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:24.957  6644  6644 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-01-01 16:25:24.960   579  2793 W ProcessStats: Tracking association SourceState{6aa7c82 com.inower.lfp/10210 BTop #7270} whose proc state 2 is better than process ProcessState{44d1e7d com.google.android.webview:webview_service/10152 pkg=com.google.android.webview} proc state 14 (9 skipped)
-01-01 16:25:25.035   579  2793 D CoreBackPreview: Window{4014df u0 com.inower.lfp/com.inower.lfp.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@eb0bea9, mPriority=-1, mIsAnimationCallback=false}
-01-01 16:25:25.035   579  2793 D CoreBackPreview: Window{4014df u0 com.inower.lfp/com.inower.lfp.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b0edc2e, mPriority=0, mIsAnimationCallback=false}
-01-01 16:25:25.111  6644  6681 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
-01-01 16:25:25.429   579   604 W ziparchive: Unable to open '/data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/base.dm': No such file or directory
-01-01 16:25:25.434   579   604 I ActivityTaskManager: Displayed com.inower.lfp/.MainActivity for user 0: +1s339ms
-01-01 16:25:25.479  6644  6681 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
-01-01 16:25:25.542   579   711 I ImeTracker: com.inower.lfp:3b9b63e: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
-01-01 16:25:25.542   579   711 I ImeTracker: com.inower.lfp:3b9b63e: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 16:25:25.563  6644  6681 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
-01-01 16:25:25.580  6644  6681 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
-01-01 16:25:25.594  1413  1413 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.inower.lfp, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
-01-01 16:25:25.596   579  2793 W PackageConfigPersister: App-specific configuration not found for packageName: com.inower.lfp and userId: 0
-01-01 16:25:25.605   579  2793 W InputManager-JNI: Input channel object 'db8740e Splash Screen com.inower.lfp (client)' was disposed without first being removed with the input manager!
-01-01 16:25:35.522   579   691 D ActivityManager: freezing 3405 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-01-01 16:25:40.519  1442  1457 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~JxPkRbSyP4j8tlPeCypLww==/com.inower.lfp-tEYPeGMizMbV1qBH-rWraA==/base.apk' with 1 weak references
-01-01 16:25:40.519  1442  1457 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/base.apk' with 1 weak references
-01-01 16:25:42.248  6799  6799 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:25:42.251  6799  6799 I AndroidRuntime: Using default boot image
-01-01 16:25:42.251  6799  6799 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:25:42.307  6799  6799 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:25:42.332  6799  6799 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:25:43.355  6644  6681 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
-01-01 16:25:43.361  6799  6799 D AndroidRuntime: Shutting down VM
-01-01 16:25:45.278  6821  6821 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:25:45.282  6821  6821 I AndroidRuntime: Using default boot image
-01-01 16:25:45.282  6821  6821 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:25:45.337  6821  6821 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:25:45.363  6821  6821 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:25:46.252  3740  3740 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:25:46.383  6821  6821 D AndroidRuntime: Shutting down VM
-01-01 16:25:49.305  6842  6842 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:25:49.308  6842  6842 I AndroidRuntime: Using default boot image
-01-01 16:25:49.308  6842  6842 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:25:49.361  6842  6842 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:25:49.390  6842  6842 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:25:50.415  6842  6842 D AndroidRuntime: Shutting down VM
-01-01 16:25:51.330  6861  6861 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:25:51.333  6861  6861 I AndroidRuntime: Using default boot image
-01-01 16:25:51.333  6861  6861 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:25:51.387  6861  6861 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:25:51.412  6861  6861 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:25:52.428  6861  6861 D AndroidRuntime: Shutting down VM
-01-01 16:25:53.287  6644  6681 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
-01-01 16:25:53.288  6644  6681 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
-01-01 16:25:53.293  1413  1413 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.inower.lfp, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
-01-01 16:25:53.294   579  1329 W PackageConfigPersister: App-specific configuration not found for packageName: com.inower.lfp and userId: 0
-01-01 16:25:53.308   985  1028 V WindowManagerShell: Transition requested (#62): android.os.BinderProxy@4b5c6fc TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=17 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.inower.lfp/.MainActivity } baseActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} topActivity=ComponentInfo{com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} origActivity=null realActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} numActivities=2 lastActiveTime=382166 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@6eeb185} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{f964bda com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 62 }
-01-01 16:25:53.656   579   604 V WindowManager: Sent Transition (#62) createdAt=01-01 16:25:53.303 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=17 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.inower.lfp/.MainActivity } baseActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} topActivity=ComponentInfo{com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} origActivity=null realActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} numActivities=2 lastActiveTime=382166 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{9b6c779 Task{56a0f9d #17 type=standard A=10210:com.inower.lfp}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{d20bc89 com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 62 }
-01-01 16:25:56.558  6893  6893 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:25:56.564  6893  6893 I AndroidRuntime: Using default boot image
-01-01 16:25:56.564  6893  6893 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:25:56.727  6893  6893 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:25:56.808  6893  6893 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:25:57.949  6893  6893 D AndroidRuntime: Shutting down VM
-01-01 16:25:58.386  6607  6616 W com.inower.lfp: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~2GJzV8DER2KaGJTvebhxyw==/com.google.android.webview-oh6QFIwReVMbutxJ2ibHLA==/WebViewGoogle.apk' with 2 weak references
-01-01 16:25:59.003   992   992 I GrantPermissionsViewModel: Logged buttons presented and clicked permissionGroupName=android.permission-group.NEARBY_DEVICES uid=10210 selectedPrecision=0 package=com.inower.lfp presentedButtons=9 clickedButton=1 isPermissionRationaleShown=false sessionId=-3517313994148639405 targetSdk=36
-01-01 16:25:59.014   992   992 I GrantPermissionsViewModel: Permission grant result requestId=-3517313994148639405 callingUid=10210 callingPackage=com.inower.lfp permission=android.permission.BLUETOOTH_SCAN isImplicit=false result=4 isPermissionRationaleShown=falseisPackageRestrictedByEnhancedConfirmation=false
-01-01 16:25:59.017   992   992 I GrantPermissionsViewModel: Permission grant result requestId=-3517313994148639405 callingUid=10210 callingPackage=com.inower.lfp permission=android.permission.BLUETOOTH_CONNECT isImplicit=false result=4 isPermissionRationaleShown=falseisPackageRestrictedByEnhancedConfirmation=false
-01-01 16:25:59.310  6607  6714 D BluetoothLeScanner: onScannerRegistered() - status=0 scannerId=2 mScannerId=0
-01-01 16:25:59.322   579   711 I ImeTracker: com.inower.lfp:bbb72002: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
-01-01 16:25:59.322   579   711 I ImeTracker: com.inower.lfp:bbb72002: onCancelled at PHASE_SERVER_SHOULD_HIDE
-01-01 16:25:59.323  1413  1413 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.inower.lfp, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
-01-01 16:25:59.325   579  1095 W PackageConfigPersister: App-specific configuration not found for packageName: com.inower.lfp and userId: 0
-01-01 16:26:06.220  6927  6927 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:26:06.235  6927  6927 I AndroidRuntime: Using default boot image
-01-01 16:26:06.236  6927  6927 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:26:06.405  6927  6927 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:26:06.505  6927  6927 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:26:07.784  6927  6927 D AndroidRuntime: Shutting down VM
-01-01 16:26:09.980  6946  6946 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:26:09.987  6946  6946 I AndroidRuntime: Using default boot image
-01-01 16:26:09.987  6946  6946 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:26:10.143  6946  6946 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:26:10.227  6946  6946 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:26:11.645  6946  6946 D AndroidRuntime: Shutting down VM
-01-01 16:26:13.825  6966  6966 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:26:13.834  6966  6966 I AndroidRuntime: Using default boot image
-01-01 16:26:13.834  6966  6966 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:26:13.977  6966  6966 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:26:14.039  6966  6966 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:26:15.437  6966  6966 D AndroidRuntime: Shutting down VM
-01-01 16:26:17.557  6988  6988 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:26:17.563  6988  6988 I AndroidRuntime: Using default boot image
-01-01 16:26:17.563  6988  6988 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:26:17.721  6988  6988 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:26:17.776  6988  6988 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:26:19.138  6988  6988 D AndroidRuntime: Shutting down VM
-01-01 16:26:21.066  7007  7007 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:26:21.069  7007  7007 I AndroidRuntime: Using default boot image
-01-01 16:26:21.069  7007  7007 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:26:21.123  7007  7007 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:26:21.148  7007  7007 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:26:22.165  7007  7007 D AndroidRuntime: Shutting down VM
-01-01 16:26:24.079  7025  7025 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:26:24.082  7025  7025 I AndroidRuntime: Using default boot image
-01-01 16:26:24.082  7025  7025 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:26:24.136  7025  7025 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:26:24.160  7025  7025 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:26:25.178  7025  7025 D AndroidRuntime: Shutting down VM
-01-01 16:26:27.034  6644  6681 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
-01-01 16:26:32.246  7049  7049 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:26:32.256  7049  7049 I AndroidRuntime: Using default boot image
-01-01 16:26:32.256  7049  7049 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:26:32.390  7049  7049 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:26:32.427  7049  7049 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:26:36.337  7049  7049 D AndroidRuntime: Shutting down VM
-01-01 16:26:38.223  7072  7072 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:26:38.236  7072  7072 I AndroidRuntime: Using default boot image
-01-01 16:26:38.236  7072  7072 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:26:38.379  7072  7072 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:26:38.429  7072  7072 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:26:39.668  7072  7072 D AndroidRuntime: Shutting down VM
-01-01 16:26:41.800  7098  7098 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:26:41.804  7098  7098 I AndroidRuntime: Using default boot image
-01-01 16:26:41.804  7098  7098 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:26:41.858  7098  7098 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:26:41.882  7098  7098 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:26:42.916  7098  7098 D AndroidRuntime: Shutting down VM
-01-01 16:26:43.775  6607  6619 D BluetoothLeScanner: onScannerRegistered() - status=0 scannerId=2 mScannerId=0
-01-01 16:26:50.109  7125  7125 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:26:50.121  7125  7125 I AndroidRuntime: Using default boot image
-01-01 16:26:50.121  7125  7125 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:26:50.219  7125  7125 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:26:50.309  7125  7125 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:26:51.695  7125  7125 D AndroidRuntime: Shutting down VM
-01-01 16:26:53.925  7144  7144 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:26:53.939  7144  7144 I AndroidRuntime: Using default boot image
-01-01 16:26:53.939  7144  7144 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:26:54.082  7144  7144 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:26:54.146  7144  7144 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:26:55.509  7144  7144 D AndroidRuntime: Shutting down VM
-01-01 16:26:57.726  7163  7163 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:26:57.731  7163  7163 I AndroidRuntime: Using default boot image
-01-01 16:26:57.731  7163  7163 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:26:57.866  7163  7163 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:26:57.941  7163  7163 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:26:59.298  7163  7163 D AndroidRuntime: Shutting down VM
-01-01 16:27:01.470  7182  7182 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:27:01.492  7182  7182 I AndroidRuntime: Using default boot image
-01-01 16:27:01.492  7182  7182 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:27:01.647  7182  7182 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:27:01.755  7182  7182 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:27:03.038  7182  7182 D AndroidRuntime: Shutting down VM
-01-01 16:27:05.010  7201  7201 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:27:05.013  7201  7201 I AndroidRuntime: Using default boot image
-01-01 16:27:05.013  7201  7201 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:27:05.067  7201  7201 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:27:05.092  7201  7201 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:27:06.109  7201  7201 D AndroidRuntime: Shutting down VM
-01-01 16:27:08.030  7219  7219 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:27:08.033  7219  7219 I AndroidRuntime: Using default boot image
-01-01 16:27:08.033  7219  7219 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:27:08.088  7219  7219 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:27:08.113  7219  7219 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:27:09.131  7219  7219 D AndroidRuntime: Shutting down VM
-01-01 16:27:10.987  6644  6681 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
-01-01 16:27:11.522   579   616 D ActivityManager: sync unfroze 3405 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 3
-01-01 16:27:11.543  4815  4815 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
-01-01 16:27:18.391  7261  7261 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:27:18.394  7261  7261 I AndroidRuntime: Using default boot image
-01-01 16:27:18.394  7261  7261 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:27:18.449  7261  7261 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:27:18.475  7261  7261 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:27:19.494  7261  7261 D AndroidRuntime: Shutting down VM
-01-01 16:27:20.414  7282  7282 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:27:20.417  7282  7282 I AndroidRuntime: Using default boot image
-01-01 16:27:20.417  7282  7282 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:27:20.472  7282  7282 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:27:20.499  7282  7282 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:27:21.535  7282  7282 D AndroidRuntime: Shutting down VM
-01-01 16:27:22.973  7306  7306 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-01 16:27:22.977  7306  7306 I AndroidRuntime: Using default boot image
-01-01 16:27:22.977  7306  7306 I AndroidRuntime: Leaving lock profiling enabled
-01-01 16:27:23.029  7306  7306 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-01-01 16:27:23.055  7306  7306 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-01 16:27:24.074  7306  7306 D AndroidRuntime: Shutting down VM
-01-01 16:27:28.368  7338  7340 I artd    : Dex parent of /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/base.apk is not writable: Permission denied
-01-01 16:27:28.368  7338  7340 I artd    : GetBestInfo checking odex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~sT09DEOVmAvy17BGBjBI0w==@com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==@base.apk@classes.dex)
-01-01 16:27:28.368  7338  7340 I artd    : Loading /data/dalvik-cache/x86_64/data@app@~~sT09DEOVmAvy17BGBjBI0w==@com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==@base.apk@classes.dex with executable: 0
-01-01 16:27:28.368  7338  7340 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~sT09DEOVmAvy17BGBjBI0w==@com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==@base.apk@classes.dex: File /data/dalvik-cache/x86_64/data@app@~~sT09DEOVmAvy17BGBjBI0w==@com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==@base.apk@classes.vdex does not exist.
-01-01 16:27:28.368  7338  7340 I artd    : GetBestInfo checking odex next to the dex file (/data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/oat/x86_64/base.odex)
-01-01 16:27:28.368  7338  7340 I artd    : Loading /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/oat/x86_64/base.odex with executable: 0
-01-01 16:27:28.368  7338  7340 I artd    : OatFileAssistant test for existing oat file /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/oat/x86_64/base.odex: File /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/oat/x86_64/base.vdex does not exist.
-01-01 16:27:28.368  7338  7340 I artd    : GetBestInfo checking vdex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~sT09DEOVmAvy17BGBjBI0w==@com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==@base.apk@classes.vdex)
-01-01 16:27:28.368  7338  7340 I artd    : unable to open vdex file /data/dalvik-cache/x86_64/data@app@~~sT09DEOVmAvy17BGBjBI0w==@com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==@base.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~sT09DEOVmAvy17BGBjBI0w==@com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==@base.apk@classes.vdex does not exist.
-01-01 16:27:28.368  7338  7340 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~sT09DEOVmAvy17BGBjBI0w==@com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==@base.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~sT09DEOVmAvy17BGBjBI0w==@com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==@base.apk@classes.vdex does not exist.
-01-01 16:27:28.368  7338  7340 I artd    : GetBestInfo checking vdex next to the dex file (/data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/oat/x86_64/base.vdex)
-01-01 16:27:28.368  7338  7340 I artd    : unable to open vdex file /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/oat/x86_64/base.vdex: File /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/oat/x86_64/base.vdex does not exist.
-01-01 16:27:28.368  7338  7340 I artd    : OatFileAssistant test for existing oat file /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/oat/x86_64/base.vdex: File /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/oat/x86_64/base.vdex does not exist.
-01-01 16:27:28.368  7338  7340 I artd    : GetBestInfo checking dm (/data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/base.dm)
-01-01 16:27:28.368  7338  7340 W ziparchive: Unable to open '/data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/base.dm': No such file or directory
-01-01 16:27:28.368  7338  7340 I artd    : OatFileAssistant test for existing oat file /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/base.dm: I/O error
-01-01 16:27:28.368  7338  7340 I artd    : GetBestInfo checking dm (/data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/base.dm)
-01-01 16:27:28.368  7338  7340 W ziparchive: Unable to open '/data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/base.dm': No such file or directory
-01-01 16:27:28.368  7338  7340 I artd    : OatFileAssistant test for existing oat file /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/base.dm: I/O error
-01-01 16:27:28.391  7338  7340 I artd    : Dex parent of /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/base.apk is not writable: Permission denied
-01-01 16:27:28.391  7338  7340 I artd    : GetBestInfo checking odex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~sT09DEOVmAvy17BGBjBI0w==@com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==@base.apk@classes.dex)
-01-01 16:27:28.391  7338  7340 I artd    : Loading /data/dalvik-cache/x86_64/data@app@~~sT09DEOVmAvy17BGBjBI0w==@com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==@base.apk@classes.dex with executable: 0
-01-01 16:27:28.391  7338  7340 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~sT09DEOVmAvy17BGBjBI0w==@com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==@base.apk@classes.dex: File /data/dalvik-cache/x86_64/data@app@~~sT09DEOVmAvy17BGBjBI0w==@com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==@base.apk@classes.vdex does not exist.
-01-01 16:27:28.391  7338  7340 I artd    : GetBestInfo checking odex next to the dex file (/data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/oat/x86_64/base.odex)
-01-01 16:27:28.391  7338  7340 I artd    : Loading /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/oat/x86_64/base.odex with executable: 0
-01-01 16:27:28.391  7338  7340 I artd    : OatFileAssistant test for existing oat file /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/oat/x86_64/base.odex: File /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/oat/x86_64/base.vdex does not exist.
-01-01 16:27:28.391  7338  7340 I artd    : GetBestInfo checking vdex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~sT09DEOVmAvy17BGBjBI0w==@com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==@base.apk@classes.vdex)
-01-01 16:27:28.391  7338  7340 I artd    : unable to open vdex file /data/dalvik-cache/x86_64/data@app@~~sT09DEOVmAvy17BGBjBI0w==@com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==@base.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~sT09DEOVmAvy17BGBjBI0w==@com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==@base.apk@classes.vdex does not exist.
-01-01 16:27:28.391  7338  7340 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~sT09DEOVmAvy17BGBjBI0w==@com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==@base.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~sT09DEOVmAvy17BGBjBI0w==@com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==@base.apk@classes.vdex does not exist.
-01-01 16:27:28.391  7338  7340 I artd    : GetBestInfo checking vdex next to the dex file (/data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/oat/x86_64/base.vdex)
-01-01 16:27:28.391  7338  7340 I artd    : unable to open vdex file /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/oat/x86_64/base.vdex: File /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/oat/x86_64/base.vdex does not exist.
-01-01 16:27:28.391  7338  7340 I artd    : OatFileAssistant test for existing oat file /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/oat/x86_64/base.vdex: File /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/oat/x86_64/base.vdex does not exist.
-01-01 16:27:28.391  7338  7340 I artd    : GetBestInfo checking dm (/data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/base.dm)
-01-01 16:27:28.391  7338  7340 W ziparchive: Unable to open '/data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/base.dm': No such file or directory
-01-01 16:27:28.391  7338  7340 I artd    : OatFileAssistant test for existing oat file /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/base.dm: I/O error
-01-01 16:27:28.391  7338  7340 I artd    : GetBestInfo checking dm (/data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/base.dm)
-01-01 16:27:28.391  7338  7340 W ziparchive: Unable to open '/data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/base.dm': No such file or directory
-01-01 16:27:28.391  7338  7340 I artd    : OatFileAssistant test for existing oat file /data/app/~~sT09DEOVmAvy17BGBjBI0w==/com.inower.lfp-qfbsdm1yN3FqCNIDWuS4iw==/base.dm: I/O error
+40:51.480 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.inower.lfp/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} numActivities=0 lastActiveTime=309975 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{40f439f Task{c5e7719 #16 type=standard A=10210:com.inower.lfp}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 59 }
+01-01 16:40:51.662   584   605 V WindowManager:         {WCT{RemoteToken{40f439f Task{c5e7719 #16 type=standard A=10210:com.inower.lfp}}} m=CLOSE f=NONE leash=Surface(name=Task=16)/@0xc348643 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+01-01 16:40:51.769   584   617 I ActivityManager: Force stopping com.inower.lfp appid=10210 user=-1: installPackageLI
+01-01 16:40:51.769   584   617 I WindowManager:   Force removing ActivityRecord{4219660 u0 com.inower.lfp/.MainActivity t16 f} isExiting}
+01-01 16:40:51.773   584   617 W WindowManager: removeAppToken: Attempted to remove non-existing token: Token{2d883de ActivityRecord{4219660 u0 com.inower.lfp/.MainActivity t16 f} isExiting}}
+01-01 16:40:51.775   584   642 I PackageManager: Update package com.inower.lfp code path from /data/app/~~1v-xsnCN8DC2Sp3xLnwxfA==/com.inower.lfp-xkGcVxUrdGH1Gc66PTP2OQ== to /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==; Retain data and using new
+01-01 16:40:51.776   584   642 I AppsFilter: interaction: PackageSetting{9d1ec31 com.android.microdroid.empty_payload/10190} -> PackageSetting{26db4c3 com.inower.lfp/10210} BLOCKED
+01-01 16:40:51.848   584   609 W ActivityTaskManager: Unable to send transaction to client proc com.inower.lfp: no app thread
+01-01 16:40:51.874   584   642 I AppsFilter: interaction: PackageSetting{9d1ec31 com.android.microdroid.empty_payload/10190} -> PackageSetting{6cb9901 com.inower.lfp/10210} BLOCKED
+01-01 16:40:51.978   584   642 I AppsFilter: interaction: PackageSetting{8d5696c com.android.microdroid.empty_payload/10190} -> PackageSetting{e251d9c com.inower.lfp/10210} BLOCKED
+01-01 16:40:51.992   584  1879 W WindowManager: Exception thrown during dispatchAppVisibility Window{e208862 u0 com.inower.lfp/com.inower.lfp.MainActivity EXITING}
+01-01 16:40:52.053   584   642 I ActivityManager: Force stopping com.inower.lfp appid=10210 user=0: pkg removed
+01-01 16:40:52.080   584   718 W PackageConfigPersister: App-specific configuration not found for packageName: com.inower.lfp and userId: 0
+01-01 16:40:52.087  1473  1473 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.088  1137  1137 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.089  1162  1162 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.089  1591  1591 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.089  2134  2134 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.090  3115  3115 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.090  3135  3135 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.095  1172  1172 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.096  1101  1101 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.109  3538  3538 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.109  1440  1440 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.111   987   987 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.113  1792  1792 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.113  2889  2889 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.116  1716  1716 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.133  3537  3537 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.134  4083  4083 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.135  1260  1260 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.135  1414  1414 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.137  1653  1653 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.137  1627  1627 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.137  1544  1544 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.137  4183  4183 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.138   584   956 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10210, mPackageName='com.inower.lfp, mAppProcessToken='null'}
+01-01 16:40:52.155   584   584 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.163   584   584 I Telecom : CarModeTracker: Package com.inower.lfp is not tracked.: SSH.oR@ARA🔒
+01-01 16:40:52.169  1004  1004 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.183  1245  1245 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:52.185   584   956 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10210, mPackageName='com.inower.lfp, mAppProcessToken='null'}
+01-01 16:40:52.189   584   584 W AlarmManager: Package com.inower.lfp, uid 10210 lost permission to set exact alarms!
+01-01 16:40:52.233  1004  1004 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.inower.lfp, current user: UserHandle{0}, packageChangeEvent: UPDATE, intent user: UserHandle{0}
+01-01 16:40:52.238  1162  1162 D CarrierSvcBindHelper: onPackageUpdateFinished: com.inower.lfp
+01-01 16:40:52.239  1162  1162 D CarrierSvcBindHelper: onPackageModified: com.inower.lfp
+01-01 16:40:52.240   584   949 D ShortcutService: replacing package: com.inower.lfp userId0
+01-01 16:40:52.240   584   949 D ShortcutService: handlePackageUpdateFinished: com.inower.lfp user=0
+01-01 16:40:52.240   584   949 D ShortcutService: rescanPackageIfNeeded 0@com.inower.lfp, forceRescan=true , isNewApp=true
+01-01 16:40:52.240   584   949 D ShortcutService: Package com.inower.lfp has 0 manifest shortcut(s), and 0 share target(s)
+01-01 16:40:52.273  1245  1254 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~1v-xsnCN8DC2Sp3xLnwxfA==/com.inower.lfp-xkGcVxUrdGH1Gc66PTP2OQ==/base.apk' with 1 weak references
+01-01 16:40:52.290  1162  1375 D ImsResolver: maybeAddedImsService, packageName: com.inower.lfp
+01-01 16:40:52.302  1591  1591 I AiAiEcho: AppFetcherImpl onPackageChanged com.inower.lfp.
+01-01 16:40:52.302  1591  2623 I AiAiEcho: AppIndexer Package:[com.inower.lfp] UserProfile:[0] Enabled:[true].
+01-01 16:40:52.302  1591  2623 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.inower.lfp], userId:[0], reason:[package is updated.].
+01-01 16:40:52.302  1245  1291 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[com.inower.lfp]
+01-01 16:40:52.485   987   998 W ndroid.systemui: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~1v-xsnCN8DC2Sp3xLnwxfA==/com.inower.lfp-xkGcVxUrdGH1Gc66PTP2OQ==/base.apk' with 2 weak references
+01-01 16:40:52.512   584   597 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~1v-xsnCN8DC2Sp3xLnwxfA==/com.inower.lfp-xkGcVxUrdGH1Gc66PTP2OQ==/base.apk' with 1 weak references
+01-01 16:40:52.803  1260  6554 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) com.inower.lfp
+01-01 16:40:52.807  1414  6527 W SQLiteLog: (28) double-quoted string literal: "com.inower.lfp"
+01-01 16:40:52.823  1260  6549 I FontLog : Package com.inower.lfp has no metadata [CONTEXT service_id=132 ]
+01-01 16:40:56.765   987  1031 V WindowManagerShell: Transition requested (#61): android.os.BinderProxy@530f00 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=17 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.inower.lfp/.MainActivity } baseActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} topActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} origActivity=null realActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} numActivities=1 lastActiveTime=328364 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@bef9339} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{af33d7e com.inower.lfp.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 61 }
+01-01 16:40:56.765   584   601 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.inower.lfp/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 16:40:56.767   584  1877 I AppsFilter: interaction: PackageSetting{8d5696c com.android.microdroid.empty_payload/10190} -> PackageSetting{fcedd3c com.inower.lfp/10210} BLOCKED
+01-01 16:40:56.769  1245  1245 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=17, baseIntent=Intent { flg=0x10000000 cmp=com.inower.lfp/.MainActivity }
+01-01 16:40:56.771   584   931 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10210 package com.inower.lfp isStopped false
+01-01 16:40:56.776   584   618 I ActivityManager: Start proc 6587:com.inower.lfp/u0a210 for next-top-activity {com.inower.lfp/com.inower.lfp.MainActivity}
+01-01 16:40:56.806  6587  6587 I com.inower.lfp: Using CollectorTypeCMC GC.
+01-01 16:40:56.808  6587  6587 W com.inower.lfp: Unexpected CPU variant for x86: x86_64.
+01-01 16:40:56.808  6587  6587 W com.inower.lfp: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+01-01 16:40:56.810  6587  6587 E com.inower.lfp: Not starting debugger since process cannot load the jdwp agent.
+01-01 16:40:56.843  6587  6587 W ziparchive: Unable to open '/data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/base.dm': No such file or directory
+01-01 16:40:56.843  6587  6587 W ziparchive: Unable to open '/data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/base.dm': No such file or directory
+01-01 16:40:56.844  6587  6587 D nativeloader: Configuring clns-7 for other apk /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.inower.lfp
+01-01 16:40:56.996   584   605 V WindowManager: Sent Transition (#61) createdAt=01-01 16:40:56.762 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=17 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.inower.lfp/.MainActivity } baseActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} topActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} origActivity=null realActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} numActivities=1 lastActiveTime=328364 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{9fb5de9 Task{551a709 #17 type=standard A=10210:com.inower.lfp}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{1da2a6e com.inower.lfp.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 61 }
+01-01 16:40:56.996   584   605 V WindowManager:         {WCT{RemoteToken{9fb5de9 Task{551a709 #17 type=standard A=10210:com.inower.lfp}}} m=OPEN f=NONE leash=Surface(name=Task=17)/@0xa38d0b3 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+01-01 16:40:57.209  6587  6587 W com.inower.lfp: Entry not found
+01-01 16:40:57.337  6587  6587 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~88bsfBt-Htl8UHiaQT54XA==/com.google.android.webview-8PDCYFTDkWZftYyncAYQpA==/WebViewGoogle.apk): ok
+01-01 16:40:57.347  6587  6620 I chromium: [0101/164057.341163:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-01 16:40:57.347  6587  6620 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.inower.lfp/app_webview/variations_seed_new"
+01-01 16:40:57.430  6587  6635 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-01 16:40:57.461   584  1873 I ActivityManager: Start proc 6638:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i9 for  {com.inower.lfp/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 16:40:57.520  6587  6637 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+01-01 16:40:57.523  6587  6636 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+01-01 16:40:57.529  2864  2864 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:40:57.529  6638  6638 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 16:40:57.551   584  1879 W ProcessStats: Tracking association SourceState{294a00 com.inower.lfp/10210 BTop #8557} whose proc state 2 is better than process ProcessState{e48101f com.google.android.webview:webview_service/10151 pkg=com.google.android.webview} proc state 14 (7 skipped)
+01-01 16:40:57.745  6638  6662 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-01 16:40:57.757   584  1876 D CoreBackPreview: Window{bc7c06 u0 com.inower.lfp/com.inower.lfp.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5eb0a8c, mPriority=-1, mIsAnimationCallback=false}
+01-01 16:40:57.758   584  1877 D CoreBackPreview: Window{bc7c06 u0 com.inower.lfp/com.inower.lfp.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@69255d5, mPriority=0, mIsAnimationCallback=false}
+01-01 16:40:58.131   584   605 W ziparchive: Unable to open '/data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/base.dm': No such file or directory
+01-01 16:40:58.167   584   605 I ActivityTaskManager: Displayed com.inower.lfp/.MainActivity for user 0: +1s369ms
+01-01 16:40:58.212   584  1877 W InputManager-JNI: Input channel object 'cb56479 Splash Screen com.inower.lfp (client)' was disposed without first being removed with the input manager!
+01-01 16:40:58.309  6638  6662 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+01-01 16:40:58.414   584   710 I ImeTracker: com.inower.lfp:80f01cd4: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 16:40:58.415   584   710 I ImeTracker: com.inower.lfp:80f01cd4: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 16:40:58.417  6638  6662 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 16:40:58.421  1473  1473 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.inower.lfp, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 16:40:58.422   584  1874 W PackageConfigPersister: App-specific configuration not found for packageName: com.inower.lfp and userId: 0
+01-01 16:40:58.429  6638  6662 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 16:41:13.486  1414  1421 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~1v-xsnCN8DC2Sp3xLnwxfA==/com.inower.lfp-xkGcVxUrdGH1Gc66PTP2OQ==/base.apk' with 1 weak references
+01-01 16:41:13.487  1414  1421 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/base.apk' with 1 weak references
+01-01 16:41:14.866  6806  6806 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:41:14.869  6806  6806 I AndroidRuntime: Using default boot image
+01-01 16:41:14.869  6806  6806 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:41:14.918  6806  6806 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:41:14.941  6806  6806 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:41:15.970  6638  6662 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 16:41:15.973  6806  6806 D AndroidRuntime: Shutting down VM
+01-01 16:41:22.869  6828  6828 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:41:22.872  6828  6828 I AndroidRuntime: Using default boot image
+01-01 16:41:22.872  6828  6828 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:41:22.921  6828  6828 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:41:22.942  6828  6828 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:41:23.963  6828  6828 D AndroidRuntime: Shutting down VM
+01-01 16:41:26.861  6846  6846 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:41:26.864  6846  6846 I AndroidRuntime: Using default boot image
+01-01 16:41:26.864  6846  6846 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:41:26.909  6846  6846 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:41:26.932  6846  6846 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:41:27.950  6846  6846 D AndroidRuntime: Shutting down VM
+01-01 16:41:28.842  6864  6864 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:41:28.845  6864  6864 I AndroidRuntime: Using default boot image
+01-01 16:41:28.845  6864  6864 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:41:28.895  6864  6864 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:41:28.915  6864  6864 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:41:29.932  6864  6864 D AndroidRuntime: Shutting down VM
+01-01 16:41:30.782  6638  6662 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 16:41:30.783  6638  6662 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 16:41:30.788  1473  1473 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.inower.lfp, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 16:41:30.789   584  1873 W PackageConfigPersister: App-specific configuration not found for packageName: com.inower.lfp and userId: 0
+01-01 16:41:30.819   987  1031 V WindowManagerShell: Transition requested (#62): android.os.BinderProxy@6471208 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=17 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.inower.lfp/.MainActivity } baseActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} topActivity=ComponentInfo{com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} origActivity=null realActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} numActivities=2 lastActiveTime=362413 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@df14da1} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{eb4bc6 com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 62 }
+01-01 16:41:31.035  6587  6596 W com.inower.lfp: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~88bsfBt-Htl8UHiaQT54XA==/com.google.android.webview-8PDCYFTDkWZftYyncAYQpA==/WebViewGoogle.apk' with 2 weak references
+01-01 16:41:31.127   584   605 V WindowManager: Sent Transition (#62) createdAt=01-01 16:41:30.810 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=17 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.inower.lfp/.MainActivity } baseActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} topActivity=ComponentInfo{com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} origActivity=null realActivity=ComponentInfo{com.inower.lfp/com.inower.lfp.MainActivity} numActivities=2 lastActiveTime=362413 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{9fb5de9 Task{551a709 #17 type=standard A=10210:com.inower.lfp}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{49070c1 com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 62 }
+01-01 16:41:34.025  6892  6892 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:41:34.038  6892  6892 I AndroidRuntime: Using default boot image
+01-01 16:41:34.039  6892  6892 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:41:34.250  6892  6892 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:41:34.322  6892  6892 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:41:35.472  6892  6892 D AndroidRuntime: Shutting down VM
+01-01 16:41:36.470  1004  1004 I GrantPermissionsViewModel: Logged buttons presented and clicked permissionGroupName=android.permission-group.NEARBY_DEVICES uid=10210 selectedPrecision=0 package=com.inower.lfp presentedButtons=9 clickedButton=1 isPermissionRationaleShown=false sessionId=-4002255648377393389 targetSdk=36
+01-01 16:41:36.479  1004  1004 I GrantPermissionsViewModel: Permission grant result requestId=-4002255648377393389 callingUid=10210 callingPackage=com.inower.lfp permission=android.permission.BLUETOOTH_SCAN isImplicit=false result=4 isPermissionRationaleShown=falseisPackageRestrictedByEnhancedConfirmation=false
+01-01 16:41:36.486  1004  1004 I GrantPermissionsViewModel: Permission grant result requestId=-4002255648377393389 callingUid=10210 callingPackage=com.inower.lfp permission=android.permission.BLUETOOTH_CONNECT isImplicit=false result=4 isPermissionRationaleShown=falseisPackageRestrictedByEnhancedConfirmation=false
+01-01 16:41:36.664  6587  6599 D BluetoothLeScanner: onScannerRegistered() - status=0 scannerId=2 mScannerId=0
+01-01 16:41:36.780   584   710 I ImeTracker: com.inower.lfp:2bb208d1: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 16:41:36.781   584   710 I ImeTracker: com.inower.lfp:2bb208d1: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 16:41:36.790  1473  1473 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.inower.lfp, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 16:41:36.790   584   890 W PackageConfigPersister: App-specific configuration not found for packageName: com.inower.lfp and userId: 0
+01-01 16:41:41.392   584   689 D ActivityManager: freezing 2889 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 16:41:43.358  6923  6923 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:41:43.366  6923  6923 I AndroidRuntime: Using default boot image
+01-01 16:41:43.366  6923  6923 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:41:43.443  6923  6923 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:41:43.495  6923  6923 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:41:44.834  6923  6923 D AndroidRuntime: Shutting down VM
+01-01 16:41:46.970  6943  6943 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:41:46.978  6943  6943 I AndroidRuntime: Using default boot image
+01-01 16:41:46.978  6943  6943 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:41:47.071  6943  6943 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:41:47.121  6943  6943 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:41:48.464  6943  6943 D AndroidRuntime: Shutting down VM
+01-01 16:41:50.613  6963  6963 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:41:50.618  6963  6963 I AndroidRuntime: Using default boot image
+01-01 16:41:50.618  6963  6963 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:41:50.732  6963  6963 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:41:50.789  6963  6963 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:41:52.130  6963  6963 D AndroidRuntime: Shutting down VM
+01-01 16:41:54.268  6984  6984 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:41:54.278  6984  6984 I AndroidRuntime: Using default boot image
+01-01 16:41:54.278  6984  6984 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:41:54.393  6984  6984 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:41:54.436  6984  6984 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:41:55.720  6984  6984 D AndroidRuntime: Shutting down VM
+01-01 16:41:57.734  7004  7004 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:41:57.736  7004  7004 I AndroidRuntime: Using default boot image
+01-01 16:41:57.736  7004  7004 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:41:57.783  7004  7004 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:41:57.804  7004  7004 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:41:58.819  7004  7004 D AndroidRuntime: Shutting down VM
+01-01 16:42:00.717  7023  7023 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:42:00.720  7023  7023 I AndroidRuntime: Using default boot image
+01-01 16:42:00.720  7023  7023 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:42:00.770  7023  7023 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:42:00.792  7023  7023 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:42:01.808  7023  7023 D AndroidRuntime: Shutting down VM
+01-01 16:42:03.662  6638  6662 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 16:42:08.829  7047  7047 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:42:08.834  7047  7047 I AndroidRuntime: Using default boot image
+01-01 16:42:08.834  7047  7047 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:42:08.920  7047  7047 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:42:08.956  7047  7047 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:42:09.988  7047  7047 D AndroidRuntime: Shutting down VM
+01-01 16:42:11.927  7065  7065 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:42:11.930  7065  7065 I AndroidRuntime: Using default boot image
+01-01 16:42:11.930  7065  7065 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:42:11.987  7065  7065 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:42:12.014  7065  7065 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:42:13.661  7065  7065 D AndroidRuntime: Shutting down VM
+01-01 16:42:15.158  7089  7089 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:42:15.163  7089  7089 I AndroidRuntime: Using default boot image
+01-01 16:42:15.163  7089  7089 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:42:15.258  7089  7089 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:42:15.335  7089  7089 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:42:16.646  7089  7089 D AndroidRuntime: Shutting down VM
+01-01 16:42:18.698  7115  7115 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:42:18.701  7115  7115 I AndroidRuntime: Using default boot image
+01-01 16:42:18.701  7115  7115 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:42:18.749  7115  7115 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:42:18.771  7115  7115 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:42:19.787  7115  7115 D AndroidRuntime: Shutting down VM
+01-01 16:42:20.650  6587  7102 D BluetoothLeScanner: onScannerRegistered() - status=0 scannerId=2 mScannerId=0
+01-01 16:42:26.847  7142  7142 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:42:26.868  7142  7142 I AndroidRuntime: Using default boot image
+01-01 16:42:26.868  7142  7142 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:42:27.011  7142  7142 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:42:27.059  7142  7142 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:42:28.279  7142  7142 D AndroidRuntime: Shutting down VM
+01-01 16:42:30.420  7161  7161 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:42:30.437  7161  7161 I AndroidRuntime: Using default boot image
+01-01 16:42:30.442  7161  7161 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:42:30.592  7161  7161 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:42:30.648  7161  7161 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:42:32.000  7161  7161 D AndroidRuntime: Shutting down VM
+01-01 16:42:34.151  7180  7180 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:42:34.162  7180  7180 I AndroidRuntime: Using default boot image
+01-01 16:42:34.162  7180  7180 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:42:34.267  7180  7180 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:42:34.334  7180  7180 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:42:35.510  7180  7180 D AndroidRuntime: Shutting down VM
+01-01 16:42:37.618  7200  7200 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:42:37.626  7200  7200 I AndroidRuntime: Using default boot image
+01-01 16:42:37.626  7200  7200 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:42:37.748  7200  7200 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:42:37.805  7200  7200 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:42:39.023  7200  7200 D AndroidRuntime: Shutting down VM
+01-01 16:42:41.020  7222  7222 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:42:41.023  7222  7222 I AndroidRuntime: Using default boot image
+01-01 16:42:41.023  7222  7222 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:42:41.074  7222  7222 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:42:41.097  7222  7222 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:42:42.114  7222  7222 D AndroidRuntime: Shutting down VM
+01-01 16:42:44.011  7241  7241 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:42:44.014  7241  7241 I AndroidRuntime: Using default boot image
+01-01 16:42:44.014  7241  7241 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:42:44.061  7241  7241 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:42:44.082  7241  7241 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:42:45.095  7241  7241 D AndroidRuntime: Shutting down VM
+01-01 16:42:46.943  6638  6662 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 16:42:47.165   584   617 D ActivityManager: sync unfroze 2889 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 10
+01-01 16:42:47.171  4849  4849 D ActivityThread: Package [com.inower.lfp] reported as REPLACED, but missing application info. Assuming REMOVED.
+01-01 16:42:54.228  7284  7284 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:42:54.231  7284  7284 I AndroidRuntime: Using default boot image
+01-01 16:42:54.231  7284  7284 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:42:54.277  7284  7284 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:42:54.298  7284  7284 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:42:55.314  7284  7284 D AndroidRuntime: Shutting down VM
+01-01 16:42:56.209  7303  7303 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:42:56.212  7303  7303 I AndroidRuntime: Using default boot image
+01-01 16:42:56.212  7303  7303 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:42:56.260  7303  7303 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:42:56.282  7303  7303 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:42:57.299  7303  7303 D AndroidRuntime: Shutting down VM
+01-01 16:42:58.714  7330  7330 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 16:42:58.717  7330  7330 I AndroidRuntime: Using default boot image
+01-01 16:42:58.717  7330  7330 I AndroidRuntime: Leaving lock profiling enabled
+01-01 16:42:58.763  7330  7330 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 16:42:58.783  7330  7330 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 16:42:59.799  7330  7330 D AndroidRuntime: Shutting down VM
+01-01 16:43:03.933  7362  7362 I artd    : Dex parent of /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/base.apk is not writable: Permission denied
+01-01 16:43:03.933  7362  7362 I artd    : GetBestInfo checking odex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~HLWwZIFygTiTzpitINDs7A==@com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==@base.apk@classes.dex)
+01-01 16:43:03.933  7362  7362 I artd    : Loading /data/dalvik-cache/x86_64/data@app@~~HLWwZIFygTiTzpitINDs7A==@com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==@base.apk@classes.dex with executable: 0
+01-01 16:43:03.933  7362  7362 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~HLWwZIFygTiTzpitINDs7A==@com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==@base.apk@classes.dex: File /data/dalvik-cache/x86_64/data@app@~~HLWwZIFygTiTzpitINDs7A==@com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==@base.apk@classes.vdex does not exist.
+01-01 16:43:03.933  7362  7362 I artd    : GetBestInfo checking odex next to the dex file (/data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/oat/x86_64/base.odex)
+01-01 16:43:03.933  7362  7362 I artd    : Loading /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/oat/x86_64/base.odex with executable: 0
+01-01 16:43:03.933  7362  7362 I artd    : OatFileAssistant test for existing oat file /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/oat/x86_64/base.odex: File /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/oat/x86_64/base.vdex does not exist.
+01-01 16:43:03.933  7362  7362 I artd    : GetBestInfo checking vdex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~HLWwZIFygTiTzpitINDs7A==@com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==@base.apk@classes.vdex)
+01-01 16:43:03.933  7362  7362 I artd    : unable to open vdex file /data/dalvik-cache/x86_64/data@app@~~HLWwZIFygTiTzpitINDs7A==@com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==@base.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~HLWwZIFygTiTzpitINDs7A==@com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==@base.apk@classes.vdex does not exist.
+01-01 16:43:03.933  7362  7362 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~HLWwZIFygTiTzpitINDs7A==@com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==@base.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~HLWwZIFygTiTzpitINDs7A==@com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==@base.apk@classes.vdex does not exist.
+01-01 16:43:03.933  7362  7362 I artd    : GetBestInfo checking vdex next to the dex file (/data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/oat/x86_64/base.vdex)
+01-01 16:43:03.933  7362  7362 I artd    : unable to open vdex file /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/oat/x86_64/base.vdex: File /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/oat/x86_64/base.vdex does not exist.
+01-01 16:43:03.933  7362  7362 I artd    : OatFileAssistant test for existing oat file /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/oat/x86_64/base.vdex: File /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/oat/x86_64/base.vdex does not exist.
+01-01 16:43:03.933  7362  7362 I artd    : GetBestInfo checking dm (/data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/base.dm)
+01-01 16:43:03.933  7362  7362 W ziparchive: Unable to open '/data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/base.dm': No such file or directory
+01-01 16:43:03.933  7362  7362 I artd    : OatFileAssistant test for existing oat file /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/base.dm: I/O error
+01-01 16:43:03.933  7362  7362 I artd    : GetBestInfo checking dm (/data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/base.dm)
+01-01 16:43:03.933  7362  7362 W ziparchive: Unable to open '/data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/base.dm': No such file or directory
+01-01 16:43:03.933  7362  7362 I artd    : OatFileAssistant test for existing oat file /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/base.dm: I/O error
+01-01 16:43:03.954  7362  7362 I artd    : Dex parent of /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/base.apk is not writable: Permission denied
+01-01 16:43:03.954  7362  7362 I artd    : GetBestInfo checking odex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~HLWwZIFygTiTzpitINDs7A==@com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==@base.apk@classes.dex)
+01-01 16:43:03.954  7362  7362 I artd    : Loading /data/dalvik-cache/x86_64/data@app@~~HLWwZIFygTiTzpitINDs7A==@com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==@base.apk@classes.dex with executable: 0
+01-01 16:43:03.954  7362  7362 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~HLWwZIFygTiTzpitINDs7A==@com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==@base.apk@classes.dex: File /data/dalvik-cache/x86_64/data@app@~~HLWwZIFygTiTzpitINDs7A==@com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==@base.apk@classes.vdex does not exist.
+01-01 16:43:03.954  7362  7362 I artd    : GetBestInfo checking odex next to the dex file (/data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/oat/x86_64/base.odex)
+01-01 16:43:03.954  7362  7362 I artd    : Loading /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/oat/x86_64/base.odex with executable: 0
+01-01 16:43:03.954  7362  7362 I artd    : OatFileAssistant test for existing oat file /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/oat/x86_64/base.odex: File /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/oat/x86_64/base.vdex does not exist.
+01-01 16:43:03.954  7362  7362 I artd    : GetBestInfo checking vdex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~HLWwZIFygTiTzpitINDs7A==@com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==@base.apk@classes.vdex)
+01-01 16:43:03.954  7362  7362 I artd    : unable to open vdex file /data/dalvik-cache/x86_64/data@app@~~HLWwZIFygTiTzpitINDs7A==@com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==@base.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~HLWwZIFygTiTzpitINDs7A==@com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==@base.apk@classes.vdex does not exist.
+01-01 16:43:03.954  7362  7362 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~HLWwZIFygTiTzpitINDs7A==@com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==@base.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~HLWwZIFygTiTzpitINDs7A==@com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==@base.apk@classes.vdex does not exist.
+01-01 16:43:03.954  7362  7362 I artd    : GetBestInfo checking vdex next to the dex file (/data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/oat/x86_64/base.vdex)
+01-01 16:43:03.954  7362  7362 I artd    : unable to open vdex file /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/oat/x86_64/base.vdex: File /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/oat/x86_64/base.vdex does not exist.
+01-01 16:43:03.954  7362  7362 I artd    : OatFileAssistant test for existing oat file /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/oat/x86_64/base.vdex: File /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/oat/x86_64/base.vdex does not exist.
+01-01 16:43:03.954  7362  7362 I artd    : GetBestInfo checking dm (/data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/base.dm)
+01-01 16:43:03.954  7362  7362 W ziparchive: Unable to open '/data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/base.dm': No such file or directory
+01-01 16:43:03.954  7362  7362 I artd    : OatFileAssistant test for existing oat file /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/base.dm: I/O error
+01-01 16:43:03.954  7362  7362 I artd    : GetBestInfo checking dm (/data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/base.dm)
+01-01 16:43:03.954  7362  7362 W ziparchive: Unable to open '/data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/base.dm': No such file or directory
+01-01 16:43:03.954  7362  7362 I artd    : OatFileAssistant test for existing oat file /data/app/~~HLWwZIFygTiTzpitINDs7A==/com.inower.lfp-VFAY9MuyCvmxT-HT5OF9uw==/base.dm: I/O error
