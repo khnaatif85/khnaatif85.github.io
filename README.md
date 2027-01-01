@@ -1,4 +1,4 @@
-# INOWER LFP website
+# Inower website
 
 This folder is the app. The Android app on customers' phones opens this website, so replacing these files updates the app.
 

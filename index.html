@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>INOWER LFP</title>
+<title>Inower</title>
 <meta name="claude:search" content="Live battery monitor for a Daly smart BMS over Web Bluetooth, with two looks to choose from: a sporty black, white and red battery, and a vintage style dial with round push buttons. Shows range in km or percent, volts, amps, watts, temperature, time to full, a power curve, alarms, and charging and discharging switches. Light and dark. Similar to a BMS or battery management app.">
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest">
@@ -195,7 +195,6 @@ svg text{font-family:var(--ff);font-variant-numeric:tabular-nums}
 #splash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#fff;color:#000;animation:spin .45s ease both,spout .45s ease 1.6s forwards}
 html[data-mode="dark"] #splash{background:#000;color:#fff}
 #splash img{width:250px;height:auto}
-#splash b{font:italic 800 25px/1 "Exo 2",Arial,sans-serif}
 #splash i{width:130px;height:3px;background:#e1141e;animation:scan 1.1s ease-in-out infinite}
 @keyframes spin{from{opacity:0;transform:scale(.94)}}
 @keyframes spout{to{opacity:0;visibility:hidden}}
@@ -212,7 +211,7 @@ html[data-mode="dark"] #splash{background:#000;color:#fff}
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><img class="lg-l" src="logo.png" alt="" width="250" height="103"><img class="lg-d" src="logo-dark.png" alt="" width="250" height="103"><b>INOWER LFP</b><i></i></div>
+<div id="splash" aria-hidden="true"><img class="lg-l" src="logo.png" alt="" width="250" height="103"><img class="lg-d" src="logo-dark.png" alt="" width="250" height="103"><i></i></div>
 
 <div id="pick" role="dialog" aria-modal="true" aria-labelledby="pickh" hidden><div class="pin">
 <h2 id="pickh" tabindex="-1">Choose your look</h2>
@@ -223,7 +222,7 @@ html[data-mode="dark"] #splash{background:#000;color:#fff}
 
 <main id="app">
 <header class="top">
-<div><h1 class="sr">INOWER LFP</h1><img class="logo lg-l" src="logo.png" alt="INOWER Innovative Power" width="128" height="53"><img class="logo lg-d" src="logo-dark.png" alt="INOWER Innovative Power" width="128" height="53"></div>
+<div><h1 class="sr">Inower</h1><img class="logo lg-l" src="logo.png" alt="INOWER Innovative Power" width="128" height="53"><img class="logo lg-d" src="logo-dark.png" alt="INOWER Innovative Power" width="128" height="53"></div>
 <button class="btn" id="conn">Connect</button>
 </header>
 <p id="status" role="status">Not connected</p>

@@ -1,7 +1,7 @@
 {
-  "name": "INOWER LFP",
-  "short_name": "INOWER LFP",
-  "description": "Live monitor and charging and discharging control for INOWER LFP batteries with a Daly BMS over Bluetooth",
+  "name": "Inower",
+  "short_name": "Inower",
+  "description": "Live monitor and charging and discharging control for Inower LFP batteries with a Daly BMS over Bluetooth",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",
