@@ -21,6 +21,7 @@ window.APP={testing:true,look:'1'};
   try{l=localStorage.getItem('look')||''}catch(e){}
   APP.chosen=APP.testing&&(l==='1'||l==='3');
   r.setAttribute('data-look',APP.chosen?l:APP.look);
+  if(window.InowerBT)r.setAttribute('data-app','');
 })();
 </script>
 <style>
@@ -216,6 +217,7 @@ svg text{font-family:var(--ff);font-variant-numeric:tabular-nums}
 /* ---- opening screen and look chooser ---- */
 #splash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#fff;color:#000;animation:spin .45s ease both,spout .45s ease 1.6s forwards}
 html[data-mode="dark"] #splash{background:#000;color:#fff}
+html[data-app] #splash{display:none}/* the Android app shows the logo itself */
 #splash img{width:250px;height:auto}
 #splash i{width:130px;height:3px;background:#e1141e;animation:scan 1.1s ease-in-out infinite}
 @keyframes spin{from{opacity:0;transform:scale(.94)}}
@@ -455,8 +457,8 @@ window.inowerEvent=(e,x)=>{
   if(e==='failed'){link=null;const r=new Error(x.text||'no connection');r.name=x.why==='notdaly'?'NotFoundError':'NetworkError';l.no(r)}
   if(e==='closed'){link=null;if(l.d.gatt.connected){l.d.gatt.connected=false;l.d.dispatchEvent(new Event('gattserverdisconnected'))}}
 };
-function openList(){devs=new Map();showAll=false;needs=null;scanning=true;$('list').hidden=false;$('app').inert=true;drawList();NATIVE.scan()}
-function closeList(){NATIVE.stopScan();scanning=false;$('list').hidden=true;$('app').inert=false}
+function openList(){devs=new Map();showAll=false;needs=null;scanning=true;$('list').hidden=false;$('app').inert=true;tint();drawList();NATIVE.scan()}
+function closeList(){NATIVE.stopScan();scanning=false;$('list').hidden=true;$('app').inert=false;tint()}
 window.inowerBack=()=>{if(!$('list').hidden){closeList();return true}if(!$('nameform').hidden){editName(false);return true}return false};
 const HELP={
   permission:['Inower needs your permission to find the battery. Android calls it "Nearby devices", or "Location" on older phones.','Allow'],
@@ -649,7 +651,14 @@ function setLook(l,save){
   document.querySelectorAll('.lookseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===l));
   tint();render();chart();
 }
-const tint=()=>{const c=getComputedStyle(root).getPropertyValue('--bg').trim();document.querySelector('meta[name="theme-color"]').content=c;if(NATIVE)NATIVE.tint(c,root.dataset.mode==='dark')};
+// the bars above and below the page take its colour; while the list is open the top one is dimmed like the page behind the list
+const tint=()=>{
+  const c=getComputedStyle(root).getPropertyValue('--bg').trim(),d=root.dataset.mode==='dark',open=!$('list').hidden;
+  document.querySelector('meta[name="theme-color"]').content=c;
+  if(!NATIVE)return;
+  const p=(c.length===4?c.replace(/[^#]/g,'$&$&'):c).match(/\w\w/g).map(x=>parseInt(x,16)),hexOf=k=>'#'+p.map(x=>Math.round(x*k).toString(16).padStart(2,'0')).join('');
+  NATIVE.bars(hexOf(open?.38:1),d||open,hexOf(1),d);
+};
 new MutationObserver(tint).observe(root,{attributes:true,attributeFilter:['data-mode']});
 function openPick(on){$('pick').hidden=!on;$('app').inert=on;if(on)$('pickh').focus()}
 document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const first=!$('pick').hidden;setLook(b.dataset.pick,true);if(first){openPick(false);scrollTo(0,0)}});

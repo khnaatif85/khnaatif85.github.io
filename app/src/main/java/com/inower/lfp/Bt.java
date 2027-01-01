@@ -116,7 +116,14 @@ public final class Bt {
     @JavascriptInterface
     public void write(String hex) {
         byte[] b = bytes(hex);
-        if (b != null) run(() -> { if (ready && queue.size() < 40) { queue.add(b); next(); } });
+        if (b == null) return;
+        // Switching off can be an emergency: a switch command goes before every reading that is still waiting.
+        boolean first = b.length == 13 && (b[2] == (byte) 0xD9 || b[2] == (byte) 0xDA);
+        run(() -> {
+            if (!ready) return;
+            if (first) { queue.clear(); queue.addFirst(b); } else if (queue.size() < 40) queue.add(b);
+            next();
+        });
     }
 
     @JavascriptInterface
@@ -133,9 +140,10 @@ public final class Bt {
         });
     }
 
+    /** Colours as #rrggbb for the bars above and below the screens; dark means white symbols on it. */
     @JavascriptInterface
-    public void tint(String css, boolean dark) {
-        run(() -> act.tint(css, dark));
+    public void bars(String top, boolean topDark, String bottom, boolean bottomDark) {
+        run(() -> act.bars(top, topDark, bottom, bottomDark));
     }
 
     private void run(Runnable r) {

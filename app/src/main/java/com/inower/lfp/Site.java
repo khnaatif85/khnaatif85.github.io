@@ -32,7 +32,7 @@ final class Site {
 
     Site(Context c) {
         this.c = c;
-        File dir = new File(c.getFilesDir(), "site"), next = next();
+        File dir = new File(c.getNoBackupFilesDir(), "site"), next = next(); // not part of a phone backup: a fresh install starts with the packed copy
         if (new File(next, "complete").exists()) {
             delete(dir);
             if (!next.renameTo(dir)) delete(next);
@@ -44,7 +44,7 @@ final class Site {
     }
 
     private File next() {
-        return new File(c.getFilesDir(), "site-next");
+        return new File(c.getNoBackupFilesDir(), "site-next");
     }
 
     private int versionOf(File dir) {

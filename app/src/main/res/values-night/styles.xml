@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="App" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@android:color/black</item>
-        <item name="android:colorAccent">#E1141E</item>
-        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:windowBackground">@drawable/opening</item>
+        <item name="android:colorAccent">@color/inower_red</item>
+        <item name="android:statusBarColor">@color/opening</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

@@ -1,13 +1,14 @@
 """A pretend Daly BMS on a pretend Bluetooth radio (Bumble), for testing the Inower Android app."""
 import struct
+import time
 from bumble.core import AdvertisingData
 from bumble.device import Device
 from bumble.gatt import Characteristic, CharacteristicValue, Service
 from bumble.hci import Address
 
 class Bms:
-    def __init__(self, name='DL-4052', address='F0:F1:F2:F3:40:52', announce=True):
-        self.name, self.address, self.announce = name, address, announce
+    def __init__(self, name='DL-4052', address='F0:F1:F2:F3:40:52', announce=True, service='FFF0', chars=('FFF1', 'FFF2')):
+        self.name, self.address, self.announce, self.service, self.chars, self.switched = name, address, announce, service, chars, []
         self.chg, self.dis, self.obey, self.soc, self.v, self.i, self.faults = 1, 1, True, 64.0, 51.9, -28.4, [0] * 8
         self.log, self.connection, self.device = [], None, None
 
@@ -26,6 +27,7 @@ class Bms:
             self.log.append(('bad', v.hex())); return
         cmd = v[2]; self.log.append((cmd, v[4]))
         if cmd in (0xD9, 0xDA):
+            self.switched.append((time.time(), cmd, v[4]))
             if self.obey: setattr(self, 'dis' if cmd == 0xD9 else 'chg', v[4])
             return
         d = self.answer(cmd)
@@ -36,9 +38,9 @@ class Bms:
     async def start(self, source, sink):
         self.device = Device.with_hci(self.name, Address(self.address), source, sink)
         P = Characteristic.Properties
-        self.out = Characteristic('FFF1', P.NOTIFY | P.READ, Characteristic.READABLE, b'\0')
-        inp = Characteristic('FFF2', P.WRITE | P.WRITE_WITHOUT_RESPONSE, Characteristic.WRITEABLE, CharacteristicValue(write=self.written))
-        self.device.add_service(Service('FFF0', [self.out, inp]))
+        self.out = Characteristic(self.chars[0], P.NOTIFY | P.READ, Characteristic.READABLE, b'\0')
+        inp = Characteristic(self.chars[1], P.WRITE | P.WRITE_WITHOUT_RESPONSE, Characteristic.WRITEABLE, CharacteristicValue(write=self.written))
+        self.device.add_service(Service(self.service, [self.out, inp]))
         ad = [(AdvertisingData.COMPLETE_LOCAL_NAME, self.name.encode())]
         if self.announce: ad.append((AdvertisingData.INCOMPLETE_LIST_OF_16_BIT_SERVICE_CLASS_UUIDS, struct.pack('<H', 0xFFF0)))
         self.device.advertising_data = bytes(AdvertisingData(ad))

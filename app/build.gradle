@@ -23,4 +23,9 @@ android {
     compileOptions { sourceCompatibility JavaVersion.VERSION_11; targetCompatibility JavaVersion.VERSION_11 }
     buildFeatures { buildConfig true }
     lint { checkReleaseBuilds false; abortOnError false }
+    testOptions { unitTests { includeAndroidResources = true } }
+}
+dependencies { // only for the automatic tests; the app itself uses no libraries
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
 }

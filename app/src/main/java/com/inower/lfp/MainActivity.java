@@ -1,22 +1,34 @@
 package com.inower.lfp;
 
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.ColorFilter;
 import android.graphics.Insets;
+import android.graphics.Paint;
+import android.graphics.PixelFormat;
+import android.graphics.Rect;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -24,6 +36,8 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 import android.window.OnBackInvokedDispatcher;
 
 import java.io.ByteArrayInputStream;
@@ -37,9 +51,16 @@ public class MainActivity extends Activity {
     /** Not a real address: every request for it is answered from the files inside the app, never from the network. */
     private static final String HOST = "inower.invalid";
     private static final String START = "https://" + HOST + "/index.html";
+    private static final int FILL = ViewGroup.LayoutParams.MATCH_PARENT;
+
+    /** The logo stays at least this long, so it does not just flash by, and never longer than LONGEST. */
+    private static final long SHORTEST = 900, LONGEST = 15000;
 
     private final Handler main = new Handler(Looper.getMainLooper());
+    private final long born = SystemClock.uptimeMillis();
     private FrameLayout frame;
+    private View cover;
+    private Runnable barsLater;
     private WebView web;
     private Bt bt;
     private Site site;
@@ -48,12 +69,21 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        FrameLayout all = new FrameLayout(this);
         frame = new FrameLayout(this);
-        web = new WebView(this);
-        web.setBackgroundColor(Color.TRANSPARENT);
-        frame.addView(web, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        setContentView(frame);
+        all.addView(frame, FILL, FILL);
+        cover = logo();
+        all.addView(cover, FILL, FILL);
+        setContentView(all);
         keepClearOfSystemBars();
+        try {
+            web = new WebView(this);
+        } catch (RuntimeException e) { // Google Play is replacing Android's web view at this very moment
+            sorry();
+            return;
+        }
+        web.setBackgroundColor(Color.TRANSPARENT);
+        frame.addView(web, FILL, FILL);
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -73,8 +103,70 @@ public class MainActivity extends Activity {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::back);
         }
         web.loadUrl(START);
+        main.postDelayed(this::uncover, LONGEST);
         main.postDelayed(site::lookForNewer, 5000);
     }
+
+    // ------------------------------------------------------------------ opening
+
+    /** The company logo, in the same place as on Android's own opening screen, and a red line that moves while the app starts. */
+    private View logo() {
+        FrameLayout c = new FrameLayout(this);
+        c.setBackgroundColor(getColor(R.color.opening));
+        c.setClickable(true);
+        ImageView picture = new ImageView(this);
+        picture.setImageResource(R.drawable.opening_logo);
+        View line = new View(this);
+        line.setBackgroundColor(getColor(R.color.inower_red));
+        FrameLayout middle = new FrameLayout(this);
+        middle.addView(picture, new FrameLayout.LayoutParams(dp(288), dp(288), Gravity.CENTER));
+        FrameLayout.LayoutParams l = new FrameLayout.LayoutParams(dp(110), dp(3), Gravity.CENTER);
+        l.topMargin = dp(112);
+        middle.addView(line, l);
+        c.addView(middle, new FrameLayout.LayoutParams(dp(288), dp(288), Gravity.CENTER));
+        ObjectAnimator a = ObjectAnimator.ofFloat(line, "scaleX", .2f, 1f);
+        a.setDuration(550);
+        a.setRepeatCount(ValueAnimator.INFINITE);
+        a.setRepeatMode(ValueAnimator.REVERSE);
+        a.start();
+        // Android centres its opening screen on the whole display, so do the same whatever room the bars take.
+        c.getViewTreeObserver().addOnPreDrawListener(() -> {
+            View whole = getWindow().getDecorView();
+            int[] at = new int[2];
+            c.getLocationInWindow(at);
+            middle.setTranslationY(whole.getHeight() / 2f - (at[1] + c.getHeight() / 2f));
+            return true;
+        });
+        return c;
+    }
+
+    private int dp(int n) {
+        return Math.round(n * getResources().getDisplayMetrics().density);
+    }
+
+    /** The screens are drawn: take the logo away. */
+    private void uncover() {
+        if (cover == null || isDestroyed()) return;
+        long wait = SHORTEST - (SystemClock.uptimeMillis() - born);
+        if (wait > 0) { main.postDelayed(this::uncover, wait); return; }
+        View c = cover;
+        cover = null;
+        getWindow().setBackgroundDrawable(new ColorDrawable(getColor(R.color.opening)));
+        if (barsLater != null) barsLater.run();
+        c.animate().alpha(0).setDuration(220).withEndAction(() -> ((ViewGroup) c.getParent()).removeView(c));
+    }
+
+    private void sorry() {
+        TextView t = new TextView(this);
+        t.setText("Your phone is updating a part of Android that Inower needs (Android System WebView). Close Inower and open it again in a minute.");
+        t.setTextSize(18);
+        t.setPadding(dp(24), dp(24), dp(24), dp(24));
+        t.setGravity(Gravity.CENTER);
+        frame.addView(t, FILL, FILL);
+        uncover();
+    }
+
+    // ------------------------------------------------------------------ the bars around the screens
 
     /** From Android 15 an app draws behind the status and navigation bars; keep the screens clear of them. */
     private void keepClearOfSystemBars() {
@@ -86,28 +178,59 @@ public class MainActivity extends Activity {
         });
     }
 
-    /** The screens say which colour they use, so the bars around them match. */
-    void tint(String css, boolean dark) {
-        int c;
+    /** The screens say which colours they use at the top and at the bottom, so the bars next to them match. */
+    void bars(String top, boolean topDark, String bottom, boolean bottomDark) {
+        int t, b;
         try {
-            if (css.matches("#[0-9a-fA-F]{3}")) css = "#" + css.charAt(1) + css.charAt(1) + css.charAt(2) + css.charAt(2) + css.charAt(3) + css.charAt(3);
-            c = Color.parseColor(css);
+            t = Color.parseColor(top);
+            b = Color.parseColor(bottom);
         } catch (IllegalArgumentException | StringIndexOutOfBoundsException e) {
             return;
         }
-        frame.setBackgroundColor(c);
+        if (cover != null) { barsLater = () -> bars(top, topDark, bottom, bottomDark); return; }
+        frame.setBackground(new TwoColours(t, b));
         Window w = getWindow();
         if (Build.VERSION.SDK_INT < 35) {
-            w.setStatusBarColor(c);
-            if (Build.VERSION.SDK_INT >= 26) w.setNavigationBarColor(c);
+            w.setStatusBarColor(t);
+            if (Build.VERSION.SDK_INT >= 26) w.setNavigationBarColor(b);
         }
         if (Build.VERSION.SDK_INT >= 30) {
-            int light = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-            if (w.getInsetsController() != null) w.getInsetsController().setSystemBarsAppearance(dark ? 0 : light, light);
+            int s = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS, n = WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            WindowInsetsController c = w.getInsetsController();
+            if (c != null) c.setSystemBarsAppearance((topDark ? 0 : s) | (bottomDark ? 0 : n), s | n);
         } else {
-            int f = w.getDecorView().getSystemUiVisibility() & ~(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | 0x10 /* light navigation bar, Android 8 */);
-            if (!dark) f |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | (Build.VERSION.SDK_INT >= 26 ? 0x10 : 0);
-            w.getDecorView().setSystemUiVisibility(f);
+            int s = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR, n = Build.VERSION.SDK_INT >= 26 ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0;
+            int f = w.getDecorView().getSystemUiVisibility() & ~(s | n);
+            w.getDecorView().setSystemUiVisibility(f | (topDark ? 0 : s) | (bottomDark ? 0 : n));
+        }
+    }
+
+    private static final class TwoColours extends Drawable {
+        private final Paint top = new Paint(), bottom = new Paint();
+
+        TwoColours(int t, int b) {
+            top.setColor(t);
+            bottom.setColor(b);
+        }
+
+        @Override
+        public void draw(Canvas c) {
+            Rect r = getBounds();
+            c.drawRect(r.left, r.top, r.right, r.centerY(), top);
+            c.drawRect(r.left, r.centerY(), r.right, r.bottom, bottom);
+        }
+
+        @Override
+        public void setAlpha(int a) {
+        }
+
+        @Override
+        public void setColorFilter(ColorFilter f) {
+        }
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.OPAQUE;
         }
     }
 
@@ -116,11 +239,12 @@ public class MainActivity extends Activity {
     public void onConfigurationChanged(Configuration c) {
         super.onConfigurationChanged(c);
         boolean dark = (c.uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        web.evaluateJavascript("document.documentElement.setAttribute('data-theme','" + (dark ? "dark" : "light") + "')", null);
+        if (web != null) web.evaluateJavascript("document.documentElement.setAttribute('data-theme','" + (dark ? "dark" : "light") + "')", null);
     }
 
     /** Back first closes an open list or name field; otherwise it leaves the app. */
     private void back() {
+        if (web == null || cover != null) { finish(); return; }
         web.evaluateJavascript("!!(window.inowerBack&&inowerBack())", r -> { if (!"true".equals(r)) finish(); });
     }
 
@@ -132,26 +256,26 @@ public class MainActivity extends Activity {
 
     @Override
     public void onRequestPermissionsResult(int code, String[] names, int[] answers) {
-        bt.answered(code, answers);
+        if (bt != null) bt.answered(code, answers);
     }
 
     @Override
     protected void onActivityResult(int code, int result, Intent data) {
-        bt.returned(code, result);
+        if (bt != null) bt.returned(code, result);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        bt.resumed();
+        if (bt != null) bt.resumed();
     }
 
     @Override
     protected void onDestroy() {
         main.removeCallbacksAndMessages(null);
-        bt.close();
+        if (bt != null) bt.close();
         frame.removeAllViews();
-        web.destroy();
+        if (web != null) web.destroy();
         super.onDestroy();
     }
 
@@ -176,6 +300,16 @@ public class MainActivity extends Activity {
         @Override
         public void onPageStarted(WebView v, String url, Bitmap icon) {
             bt.allow(ours(Uri.parse(url)));
+        }
+
+        @Override
+        public void onPageFinished(WebView v, String url) {
+            v.postVisualStateCallback(1, new WebView.VisualStateCallback() {
+                @Override
+                public void onComplete(long id) {
+                    uncover();
+                }
+            });
         }
 
         @Override
