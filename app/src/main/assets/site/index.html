@@ -80,7 +80,7 @@ html[data-look="3"] .more{border-radius:22px}
 .nm{min-width:0;font-size:21px;line-height:1.15;font-weight:700;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
 .nm.long{font-size:17px}
 .ibtn{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--mute)}
-#nameform{flex:1;display:flex;gap:8px;min-width:0}
+#nameform{flex:1;display:flex;min-width:0}#nameform button{margin-left:8px}
 #nameform input{flex:1;min-width:0;height:44px;padding:0 12px;border:1.5px solid var(--bd);border-radius:8px;background:transparent;font-size:16px}
 #nameform .btn{padding:0 14px}
 .unit{flex:none;display:flex;background:var(--seg)}
@@ -96,7 +96,7 @@ html[data-look="3"] .more{border-radius:22px}
 .note{margin-top:10px;color:var(--mute);font-size:14px}
 html .note.bad{padding:12px 14px;border-radius:8px;background:#e1141e;color:#fff;font-size:16px;font-weight:700;text-align:left}
 .curve{margin-top:12px}
-.tabs{display:flex;align-items:center;gap:20px}
+.tabs{display:flex;align-items:center}.tabs button+button{margin-left:20px}
 .tabs button{height:44px;padding:0;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font-weight:600}
 .tabs button[aria-pressed="true"]{border-color:#e1141e;color:var(--ink);font-weight:700}
 .tabs span{margin-left:auto;color:var(--mute);font-size:14px}
@@ -105,9 +105,9 @@ html .note.bad{padding:12px 14px;border-radius:8px;background:#e1141e;color:#fff
 #leg i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px}
 #chart svg{display:block}
 #chart p{padding:18px 0;color:var(--mute);font-size:15px}
-.ok{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:15px}
+.ok svg{margin-right:8px}.ok{display:flex;align-items:center;margin-top:14px;font-size:15px}
 .looks{margin-top:22px;padding-top:16px;border-top:1px solid var(--hair)}
-.lookseg{display:flex;gap:8px;margin-top:10px}
+.lookseg{display:flex;margin-top:10px}.lookseg button+button{margin-left:8px}
 .lookseg button{flex:1;height:48px;border:1.5px solid var(--bd);border-radius:8px;background:none;font-weight:600}
 .lookseg button[aria-pressed="true"]{border-color:var(--sel);background:var(--sel);color:var(--selk);font-weight:700}
 .foot{margin-top:18px;color:var(--mute);font-size:14px}
@@ -196,7 +196,7 @@ svg text{font-family:var(--ff);font-variant-numeric:tabular-nums}
 .ax{stroke:var(--axis);stroke-width:1.5}
 
 /* ---- battery list ---- */
-#list{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.62)}
+#list{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.62)}
 .sheet{display:flex;flex-direction:column;width:100%;max-width:430px;max-height:88%;padding:16px 20px calc(20px + env(safe-area-inset-bottom,0px));border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 0 0 1.5px var(--bd)}
 .lh{display:flex;justify-content:space-between;align-items:center}
 .lh h2{margin:0;font-size:24px;line-height:1.15;font-weight:700}
@@ -206,16 +206,16 @@ svg text{font-family:var(--ff);font-variant-numeric:tabular-nums}
 @keyframes turn{to{transform:rotate(1turn)}}
 #listfix{margin-bottom:14px}
 #listul{flex:0 1 auto;min-height:0;margin:0;padding:0;overflow:auto;list-style:none}
-.dev{display:flex;align-items:center;gap:14px;width:100%;min-height:66px;margin-bottom:8px;padding:10px 14px;border:1.5px solid var(--bd);border-radius:10px;background:none;text-align:left}
+.dev{display:flex;align-items:center;width:100%;min-height:66px;margin-bottom:8px;padding:10px 14px;border:1.5px solid var(--bd);border-radius:10px;background:none;text-align:left}
 .dev:active{background:var(--sel);color:var(--selk)}.dev:active small{color:inherit}
 .dt{flex:1;min-width:0}.dev b{display:block;font-size:19px;line-height:1.2;overflow-wrap:anywhere}.dev small{display:block;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
-.sig{flex:none;display:flex;align-items:flex-end;gap:3px}.sig i{width:5px;border-radius:1px;background:var(--hair)}
+.sig{flex:none;display:flex;align-items:flex-end;margin-left:14px}.sig i+i{margin-left:3px}.sig i{width:5px;border-radius:1px;background:var(--hair)}
 .sig i:nth-child(1){height:7px}.sig i:nth-child(2){height:12px}.sig i:nth-child(3){height:17px}.sig i:nth-child(4){height:22px}
 .sig[data-g="1"] i:nth-child(-n+1),.sig[data-g="2"] i:nth-child(-n+2),.sig[data-g="3"] i:nth-child(-n+3),.sig[data-g="4"] i{background:var(--chgl)}
 .la{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.la .more{margin-top:0}
 
 /* ---- opening screen and look chooser ---- */
-#splash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#fff;color:#000;animation:spin .45s ease both,spout .45s ease 1.6s forwards}
+#splash{position:fixed;top:0;right:0;bottom:0;left:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#fff;color:#000;animation:spin .45s ease both,spout .45s ease 1.6s forwards}
 html[data-mode="dark"] #splash{background:#000;color:#fff}
 html[data-app] #splash{display:none}/* the Android app shows the logo itself */
 #splash img{width:250px;height:auto}
@@ -223,12 +223,12 @@ html[data-app] #splash{display:none}/* the Android app shows the logo itself */
 @keyframes spin{from{opacity:0;transform:scale(.94)}}
 @keyframes spout{to{opacity:0;visibility:hidden}}
 @keyframes scan{0%,100%{transform:scaleX(.2)}50%{transform:scaleX(1)}}
-#pick{position:fixed;inset:0;z-index:50;overflow:auto;background:var(--bg)}
+#pick{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;overflow:auto;background:var(--bg)}
 .pin{display:flex;flex-direction:column;justify-content:center;max-width:430px;min-height:100%;margin:0 auto;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px))}
 #pick h2{margin:0;font-size:28px;line-height:1.1;font-weight:700;outline:0}
 #pick p{margin-top:8px;color:var(--mute)}
-.card{display:flex;align-items:center;gap:16px;width:100%;margin-top:16px;padding:16px;border:1.5px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--ink);font-family:var(--ff);text-align:left}
-.card svg{flex:none;width:64%;height:auto}
+.card{display:flex;align-items:center;width:100%;margin-top:16px;padding:16px;border:1.5px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--ink);font-family:var(--ff);text-align:left}
+.card svg{flex:none;width:64%;height:auto;margin-right:16px}
 .card b{display:block;margin-bottom:4px;font-size:21px;line-height:1.15;color:var(--ink)}
 .card span{font-size:15px;line-height:1.3;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.b1.chgon .sh,.d3.chgon .sh,.lowon .lvl,#splash i,#listmsg.busy::before,html[data-look] .sw.wait,html[data-look] .sw.wait .sv{animation:none}#splash{animation:spout .01s linear 1.5s forwards}}

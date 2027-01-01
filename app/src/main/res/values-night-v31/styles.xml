@@ -5,6 +5,8 @@
         <item name="android:colorAccent">@color/inower_red</item>
         <item name="android:statusBarColor">@color/opening</item>
         <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/opening</item>
+        <item name="android:windowLightNavigationBar">false</item>
         <!-- Android 12 and newer draw their own opening screen: the same logo in the same place. -->
         <item name="android:windowSplashScreenBackground">@color/opening</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/opening_logo</item>

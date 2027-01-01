@@ -19,8 +19,10 @@ import android.bluetooth.le.ScanRecord;
 import android.bluetooth.le.ScanResult;
 import android.bluetooth.le.ScanSettings;
 import android.content.ActivityNotFoundException;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.location.LocationManager;
 import android.net.Uri;
@@ -30,6 +32,7 @@ import android.os.Looper;
 import android.os.ParcelUuid;
 import android.os.SystemClock;
 import android.provider.Settings;
+import android.util.Log;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 
@@ -64,7 +67,9 @@ public final class Bt {
 
     private volatile boolean allowed;
     private BluetoothLeScanner scanner;
-    private boolean searchAfterSettings;
+    private boolean searchAfterSettings, searchWhenOn;
+    private long askedAt;
+    private int silent;
     private BluetoothGatt gatt;
     private BluetoothGattCharacteristic out;
     private boolean ready, writing;
@@ -74,6 +79,7 @@ public final class Bt {
         this.screens = screens;
         this.act = act;
         this.web = web;
+        act.registerReceiver(power, new IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED));
     }
 
     private static UUID id(String s) {
@@ -100,7 +106,7 @@ public final class Bt {
 
     @JavascriptInterface
     public void stopScan() {
-        run(() -> { searchAfterSettings = false; endSearch(0); });
+        run(() -> { searchAfterSettings = searchWhenOn = false; endSearch(0); });
     }
 
     @JavascriptInterface
@@ -147,8 +153,36 @@ public final class Bt {
     }
 
     private void run(Runnable r) {
-        main.post(() -> { if (allowed) r.run(); });
+        main.post(() -> { if (allowed) safely(r); });
     }
+
+    /** Android's Bluetooth service can stop in the middle of any call, for example when Bluetooth is switched off. */
+    private void safely(Runnable r) {
+        try {
+            r.run();
+        } catch (RuntimeException e) {
+            Log.w("Inower", "Bluetooth stopped", e);
+            lost();
+        }
+    }
+
+    private void lost() {
+        boolean was = ready, trying = gatt != null, looking = scanner != null;
+        main.removeCallbacks(searchOver);
+        scanner = null;
+        closeGatt();
+        if (was) say("closed", json("status", -1)); else if (trying) say("failed", json("why", "link", "text", "Bluetooth stopped"));
+        if (looking) need("bluetooth", false);
+    }
+
+    private final BroadcastReceiver power = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context c, Intent i) {
+            int s = i.getIntExtra(BluetoothAdapter.EXTRA_STATE, 0);
+            if (s == BluetoothAdapter.STATE_TURNING_OFF || s == BluetoothAdapter.STATE_OFF) lost();
+            if (s == BluetoothAdapter.STATE_ON && searchWhenOn) run(Bt.this::search);
+        }
+    };
 
     // ------------------------------------------------------------------ searching
 
@@ -167,10 +201,15 @@ public final class Bt {
     }
 
     private void search() {
+        searchWhenOn = false;
         BluetoothAdapter a = adapter();
         if (a == null || !act.getPackageManager().hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)) { need("unsupported", false); return; }
         String[] no = missing();
-        if (no.length > 0) { act.requestPermissions(no, ASK); return; }
+        if (no.length > 0) {
+            askedAt = SystemClock.elapsedRealtime();
+            act.requestPermissions(no, ASK);
+            return;
+        }
         if (!a.isEnabled()) {
             try {
                 act.startActivityForResult(new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), ENABLE);
@@ -189,7 +228,7 @@ public final class Bt {
         main.postDelayed(searchOver, SEARCH_MS);
     }
 
-    private final Runnable searchOver = () -> endSearch(0);
+    private final Runnable searchOver = () -> safely(() -> endSearch(0));
 
     /** code: 0 finished, above 0 Android refused to search, below 0 say nothing */
     private void endSearch(int code) {
@@ -198,7 +237,7 @@ public final class Bt {
             try {
                 BluetoothAdapter a = adapter();
                 if (a != null && a.isEnabled()) scanner.stopScan(found);
-            } catch (IllegalStateException | SecurityException ignored) {
+            } catch (RuntimeException ignored) {
             }
             scanner = null;
             if (code >= 0) say("scan", code > 0 ? json("on", false, "error", code) : json("on", false));
@@ -238,26 +277,29 @@ public final class Bt {
     void answered(int code, int[] answers) {
         if (code != ASK) return;
         String[] no = missing();
-        if (no.length == 0) { search(); return; }
-        // Android stops showing its question after two refusals; then only the settings page helps.
-        boolean canAskAgain = false;
+        if (no.length == 0) { silent = 0; safely(this::search); return; }
+        // After two refusals Android no longer shows its question and refuses at once; then only the settings page helps.
+        boolean canAskAgain = answers.length == 0;
         for (String p : no) canAskAgain |= act.shouldShowRequestPermissionRationale(p);
-        need("permission", !canAskAgain && answers.length > 0);
+        boolean notShown = SystemClock.elapsedRealtime() - askedAt < 500;
+        silent = canAskAgain ? 0 : silent + 1;
+        need("permission", !canAskAgain && (notShown || silent > 1));
     }
 
     void returned(int code, int result) {
         if (code != ENABLE) return;
-        if (result == Activity.RESULT_OK) search(); else need("bluetooth", false);
+        if (result == Activity.RESULT_OK) safely(this::search); else need("bluetooth", false);
     }
 
     void resumed() {
         if (searchAfterSettings) {
             searchAfterSettings = false;
-            main.postDelayed(() -> { if (allowed) search(); }, 400);
+            main.postDelayed(() -> { if (allowed) safely(this::search); }, 400);
         }
     }
 
     private void need(String what, boolean forever) {
+        searchWhenOn = "bluetooth".equals(what);
         say("need", json("what", what, "forever", forever));
     }
 
@@ -290,7 +332,7 @@ public final class Bt {
             try {
                 g.disconnect();
                 g.close();
-            } catch (SecurityException ignored) {
+            } catch (RuntimeException ignored) {
             }
         }
     }
@@ -298,14 +340,14 @@ public final class Bt {
     /** Android reports these on its own threads; they are moved to the main thread and ignored for an old connection. */
     private final BluetoothGattCallback events = new BluetoothGattCallback() {
         private void on(BluetoothGatt g, Runnable r) {
-            main.post(() -> { if (g == gatt) r.run(); });
+            main.post(() -> { if (g == gatt) safely(r); });
         }
 
         @Override
         public void onConnectionStateChange(BluetoothGatt g, int status, int state) {
             on(g, () -> {
                 if (state == BluetoothProfile.STATE_CONNECTED && status == BluetoothGatt.GATT_SUCCESS) {
-                    main.postDelayed(() -> { if (g == gatt && !g.discoverServices()) failed("link", "services"); }, 250);
+                    main.postDelayed(() -> safely(() -> { if (g == gatt && !g.discoverServices()) failed("link", "services"); }), 250);
                 } else if (state == BluetoothProfile.STATE_DISCONNECTED || status != BluetoothGatt.GATT_SUCCESS) {
                     boolean was = ready;
                     closeGatt();
@@ -389,18 +431,26 @@ public final class Bt {
             writing = true;
             main.postDelayed(writeStuck, 1200);
         } else if (++busy < 40) {
-            main.postDelayed(this::next, 25);
+            main.postDelayed(() -> safely(this::next), 25);
         } else {
             busy = 0;
             queue.clear();
         }
     }
 
-    private final Runnable writeStuck = () -> { writing = false; next(); };
+    private final Runnable writeStuck = () -> safely(() -> { writing = false; next(); });
 
     void close() {
         endSearch(-1);
         closeGatt();
+    }
+
+    /** the app is closing */
+    void end() {
+        allowed = false;
+        main.removeCallbacksAndMessages(null);
+        act.unregisterReceiver(power);
+        close();
     }
 
     // ------------------------------------------------------------------ small helpers

@@ -197,6 +197,39 @@ public class OldPhonesTest {
     }
 
     @Test
+    public void switchingBluetoothOffWhileSearchingIsShown() {
+        allowAll();
+        locationOn(true);
+        bt.scan();
+        wait(50);
+        assertTrue(last(), last().contains("\"scan\""));
+        shadowOf(adapter).setEnabled(false);
+        act.sendBroadcast(new Intent(BluetoothAdapter.ACTION_STATE_CHANGED).putExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.STATE_TURNING_OFF));
+        wait(50);
+        assertTrue(said.toString(), last().contains("\"bluetooth\""));
+        shadowOf(adapter).setEnabled(true);
+        act.sendBroadcast(new Intent(BluetoothAdapter.ACTION_STATE_CHANGED).putExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.STATE_ON));
+        wait(50);
+        assertTrue(said.toString(), last().contains("\"scan\",{\"on\":true}")); // and it goes on by itself
+    }
+
+    @Test
+    public void closingTheQuestionIsNotAFinalNo() {
+        bt.scan();
+        wait(50);
+        String[] asked = shadowOf(act).getLastRequestedPermission().requestedPermissions;
+        int[] no = new int[asked.length];
+        java.util.Arrays.fill(no, PackageManager.PERMISSION_DENIED);
+        wait(3000); // the question was on the screen for a while
+        bt.answered(7, no);
+        assertTrue(last(), last().contains("\"forever\":false"));
+        bt.scan();
+        wait(50);
+        bt.answered(7, no); // refused at once: Android does not show the question any more
+        assertTrue(last(), last().contains("\"forever\":true"));
+    }
+
+    @Test
     public void otherPagesCannotUseBluetooth() {
         allowAll();
         locationOn(true);

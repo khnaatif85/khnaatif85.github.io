@@ -69,6 +69,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        // The same logo is already drawn underneath, so Android's opening screen can go without its fading.
+        if (Build.VERSION.SDK_INT >= 31) getSplashScreen().setOnExitAnimationListener(android.window.SplashScreenView::remove);
         FrameLayout all = new FrameLayout(this);
         frame = new FrameLayout(this);
         all.addView(frame, FILL, FILL);
@@ -273,7 +275,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         main.removeCallbacksAndMessages(null);
-        if (bt != null) bt.close();
+        if (bt != null) bt.end();
         frame.removeAllViews();
         if (web != null) web.destroy();
         super.onDestroy();
