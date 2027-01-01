@@ -23,3 +23,7 @@ async def main():
 try: asyncio.run(asyncio.wait_for(main(), 400))
 except BaseException as e:
     import traceback; T.say('STOPPED', traceback.format_exc()[-1500:]); T.shot('99-stopped')
+finally:
+    log = T.sh('logcat -d', 60).splitlines()
+    (T.OUT / 'logcat.txt').write_text('\n'.join(l for l in log if re.search('inower|AndroidRuntime|DEBUG|libc |BtGatt|BluetoothLeScanner|BluetoothAdapter|ActivityManager: (Process|Killing)|cr_|chromium', l, re.I))[-90000:])
+    (T.OUT / 'crash.txt').write_text(T.sh('logcat -d -b crash', 60)[-20000:])

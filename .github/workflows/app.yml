@@ -8,6 +8,7 @@ permissions:
   contents: write
 jobs:
   app:
+    if: ${{ !contains(github.event.head_commit.message, 'only older') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -52,6 +53,7 @@ jobs:
         shell: bash
         run: bash try/save.sh old-result
   bluetooth-rules:
+    if: ${{ !contains(github.event.head_commit.message, 'only older') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
