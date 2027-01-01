@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.khnaatif85.twa",
+        "sha256_cert_fingerprints": ["74:F6:CF:17:50:BF:A4:A0:16:4E:D9:97:25:4F:07:21:10:04:02:1B:39:F7:83:5C:E8:05:0D:57:E3:58:43:5E"]
+      }
+    }]
