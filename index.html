@@ -48,6 +48,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:disabled{cursor:not-allowed}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.ibtn:focus-visible{outline-width:2px;outline-offset:-8px;border-radius:14px}
 p{margin:0}
 main{display:flex;flex-direction:column;width:var(--w);height:max(var(--h),500px);margin:0 auto;padding:calc(clamp(6px,var(--u)*1.7,18px) + env(safe-area-inset-top,0px)) 20px env(safe-area-inset-bottom,0px)}
 main>*{flex:none}
@@ -211,11 +212,9 @@ const ALLOWED_PREFIXES=['DL-','Daly','JK'];
 // Watts at the end of the dial, on the charging side and on the using side.
 const DIAL={charge:1500,use:5000};
 const CMDS=[0x94,0x90,0x92,0x93,0x96,0x98];
-// [byte, bit, label] from the Daly 0x98 fault frame: only pack voltage and temperature alarms are shown.
-const ALARMS=[
-[0,4,'Pack voltage high'],[0,5,'Pack voltage high (severe)'],[0,6,'Pack voltage low'],[0,7,'Pack voltage low (severe)'],
-[1,0,'Charge temperature high'],[1,1,'Charge temperature high (severe)'],[1,2,'Charge temperature low'],[1,3,'Charge temperature low (severe)'],
-[1,4,'Discharge temperature high'],[1,5,'Discharge temperature high (severe)'],[1,6,'Discharge temperature low'],[1,7,'Discharge temperature low (severe)']];
+// [byte, bit, label] from the Daly 0x98 fault frame. Only the limits set in the BMS are shown: pack over and under voltage,
+// temperature high and low. The BMS also sends an early warning before each limit (the bit just below); those are not shown.
+const ALARMS=[[0,5,'Pack over voltage'],[0,7,'Pack under voltage'],[1,1,'Temperature high'],[1,5,'Temperature high'],[1,3,'Temperature low'],[1,7,'Temperature low']];
 let S={},rx=[],dev=null,wch=null,run=0,live=false;
 try{localStorage.removeItem('unit')}catch(e){}// left over from older versions
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -227,17 +226,27 @@ function frame(c,d=0){const b=new Uint8Array(13);b[0]=0xA5;b[1]=0x40;b[2]=c;b[3]
 
 // In this app plus means charging and minus means using. Daly normally sends charging current as a negative number,
 // so the direction is taken from the BMS's own state (1 charging, 2 discharging), and from the sign only without it.
-function direction(){if(S.raw==null)return;const a=Math.abs(S.raw);S.i=S.st===1?a:S.st===2?-a:-S.raw}
+// The state comes a moment after the current, so right after a change the two don't match, and the graph got a false peak.
+// Once they have agreed three times in a row, the app knows which sign this BMS uses and goes by the sign. A BMS that sends
+// no sign at all is noticed too; for it the state decides, as before.
+function direction(state){
+  if(S.raw==null)return;const a=Math.abs(S.raw);
+  if(state&&a>=.3&&(S.st===1||S.st===2)){
+    const p=(S.st===1?1:-1)*Math.sign(S.raw);S.seen=p===S.cand?S.seen+1:1;S.cand=p;
+    if(S.seen>=3&&!S.nosign){if(S.pol&&S.pol!==p){S.pol=0;S.nosign=true}else S.pol=p}
+  }
+  S.i=S.pol?S.pol*S.raw:S.st===1?a:S.st===2?-a:-S.raw;
+}
 
 function parse(fr){
   const d=fr.slice(4,12),u16=i=>(d[i]<<8)|d[i+1];
   switch(fr[2]){
     case 0x90:S.v=u16(0)/10;S.raw=(u16(4)-30000)/10;S.soc=u16(6)/10;direction();break;
     case 0x92:S.tmax=d[0]-40;S.tmin=d[2]-40;break;
-    case 0x93:{S.st=d[0];direction();S.rem=((d[4]<<24)|(d[5]<<16)|(d[6]<<8)|d[7])>>>0;for(const [k,v] of [['chg',!!d[1]],['dis',!!d[2]]]){S[k]=v;if(pend[k]&&pend[k].on===v)confirmed(k)}break}
+    case 0x93:{S.st=d[0];direction(true);S.rem=((d[4]<<24)|(d[5]<<16)|(d[6]<<8)|d[7])>>>0;for(const [k,v] of [['chg',!!d[1]],['dis',!!d[2]]]){S[k]=v;if(pend[k]&&pend[k].on===v)confirmed(k)}break}
     case 0x94:S.ncell=d[0];S.nt=d[1];S.cyc=u16(5);break;
     case 0x96:if(d[0]>0&&d[0]!==255){S.temps=S.temps||[];for(let k=0;k<7;k++){const ix=(d[0]-1)*7+k;if(ix<(S.nt||0))S.temps[ix]=d[1+k]-40}}break;
-    case 0x98:S.faults=ALARMS.filter(([b,k])=>d[b]>>k&1).map(a=>a[2]);S.gotFaults=true;break;
+    case 0x98:S.faults=[...new Set(ALARMS.filter(([b,k])=>d[b]>>k&1).map(a=>a[2]))];S.gotFaults=true;break;
   }
 }
 
