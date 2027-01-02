@@ -55,6 +55,9 @@ async def main():
     m = await pull(); w = await p.until("$('tdis').className==='sw off'", 6); ok('pulled to off with a finger, without a second tap', bms.dis == 0 and w is not None, f"{w} s, starting {round(m['edge'])} dp from the edge, navigation mode {sh('settings get secure navigation_mode')}"); shot('09b-pulled')
     ok('the app stays open, no back gesture', PKG in sh('dumpsys activity activities | grep -m1 topResumedActivity') and await p.js('live')); await asyncio.sleep(1)
     await pull(); w = await p.until("$('tdis').className==='sw on'", 6); ok('pulled back to on', bms.dis == 1 and w is not None, f'{w} s')
+    bms.faults = [0x50, 0x55, 0, 0, 0, 0, 0, 0]; await asyncio.sleep(4); a = await p.js("$('alarm').hidden?'':$('alarm').textContent"); ok('early warnings of the BMS are not shown', a == '', a)
+    bms.faults = [0x30, 0, 0, 0, 0, 0, 0, 0]; w = await p.until("$('alarm').textContent==='Pack over voltage'&&!$('alarm').hidden", 8); ok('pack over voltage is shown at the limit', w is not None, f'{w} s'); shot('09c-alarm')
+    bms.faults = [0] * 8; w = await p.until("$('alarm').hidden", 8); ok('the alarm goes away', w is not None, f'{w} s')
     # 6 steady for a while
     n = len(bms.log); await asyncio.sleep(20); ok('stays connected and keeps reading', await p.js('live') and len(bms.log) - n > 60, f'{len(bms.log) - n} messages in 20 s'); ok('time estimate appears', 'Lasts about' in await p.js("[...$('dial').querySelectorAll('.tl,.tv')].map(e=>e.textContent).join(' ').trim()"), await p.js("[...$('dial').querySelectorAll('.tl,.tv')].map(e=>e.textContent).join(' ').trim()"))
     # 7 dark mode while connected
