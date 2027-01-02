@@ -1,35 +1,38 @@
 Android 15 | WebView Current WebView Update Service state
 pretend batteries are on the air
-installed versionName=2.0.4
-Starting: Intent { cmp=com.inower.lfp/.MainActivity } Status: ok LaunchState: COLD Activity: com.inower.lfp/.MainActivity TotalTime: 3010 WaitTime: 3044 Complete
-screens open after 7.3 s | {"app":"2.0.4","screens":15,"android":35}
+installed versionName=2.0.5
+Starting: Intent { cmp=com.inower.lfp/.MainActivity } Status: ok LaunchState: COLD Activity: com.inower.lfp/.MainActivity TotalTime: 2535 WaitTime: 2541 Complete
+screens open after 6.3 s | {"app":"2.0.5","screens":16,"android":35}
 ok   opens straight on the dial, with no choice and no theme name
 ok   everything on one page, nothing to scroll -> 0,0 of 412x842, graph 146
 ok   fonts and logo are inside the app
 ok   Android asks for permission -> dialog on screen
 tapped Don’t allow
 ok   refusing is explained -> Inower needs your permission to find the battery. Android calls it "Nearby devices", or "Location" on older phones.
-ok   demo battery works without any permission -> 0.9 s, This is a demo. All numbers are made up. 51.6 V, Version 2.0.4
-ok   switches work in the demo, round 1 -> [[0,"sw on false true true"],[1,"sw arm armed false true true"],[305,"sw wait to0 pend false true true"],[700,"sw off false true false"],[1311,"sw wait to1 pend false true false"],[1701,"sw on false true true"]]
-ok   switches work in the demo, round 2 -> [[0,"sw on false true true"],[1,"sw arm armed false true true"],[311,"sw wait to0 pend false true true"],[706,"sw off false true false"],[1313,"sw wait to1 pend false true false"],[1700,"sw on false true true"]]
-ok   switches work in the demo, round 3 -> [[0,"sw on false true true"],[2,"sw arm armed false true true"],[304,"sw wait to0 pend false true true"],[702,"sw off false true false"],[1303,"sw wait to1 pend false true false"],[1701,"sw on false true true"]]
-ok   and with two real taps on the glass -> sw arm, then off after 0.8 s
+ok   demo battery works without any permission -> 1.0 s, This is a demo. All numbers are made up. 51.7 V, Version 2.0.5
+ok   switches work in the demo, round 1 -> [[0,"sw on false true true"],[9,"sw arm armed false true true"],[317,"sw wait to0 pend false true true"],[719,"sw off false true false"],[1324,"sw wait to1 pend false true false"],[1721,"sw on false true true"]]
+ok   switches work in the demo, round 2 -> [[0,"sw on false true true"],[1,"sw arm armed false true true"],[310,"sw wait to0 pend false true true"],[725,"sw off false true false"],[1326,"sw wait to1 pend false true false"],[1720,"sw on false true true"]]
+ok   switches work in the demo, round 3 -> [[0,"sw on false true true"],[1,"sw arm armed false true true"],[304,"sw wait to0 pend false true true"],[703,"sw off false true false"],[1309,"sw wait to1 pend false true false"],[1700,"sw on false true true"]]
+ok   and with two real taps on the glass -> sw arm, then off after 0.6 s
 ok   no real battery was touched
 tapped Allow
 ok   the bar on top is dimmed together with the page -> (85, 86, 87) (85, 86, 87)
-ok   the app shows its own list: both Daly batteries and the JK, not the earphones -> JK-B2A24S | F0:F1:F2:F3:24:00  //  INOWER 48V | F0:F1:F2:F3:48:00  //  DL-4052 | F0:F1:F2:F3:40:52
+ok   the app shows its own list: both Daly batteries and the JK, not the earphones -> DL-4052 | F0:F1:F2:F3:40:52  //  INOWER 48V | F0:F1:F2:F3:48:00  //  JK-B2A24S | F0:F1:F2:F3:24:00
 ok   Show all also lists the others
-ok   connects and reads -> 1.3 s, Connected to DL-4052, 51.9 V, −28.4 A, Using, 64%, 31°
-ok   messages arrive intact -> 24
-ok   discharging off, only after the BMS confirms -> 0.4 s
+ok   connects and reads -> 1.5 s, Connected to DL-4052, 51.9 V, −28.4 A, Using, 64%, 31°
+ok   messages arrive intact -> 25
+ok   discharging off, only after the BMS confirms -> 0.3 s
 ok   discharging on again -> 0.5 s
 ok   a BMS that does not obey gives a warning -> Discharging did not switch off. Try again, or cut the power by hand.
-ok   switching is quick every time (milliseconds off, on) -> [[294, 318], [336, 349], [354, 393], [303, 340], [302, 341], [311, 348], [290, 323], [276, 338]], commands received 16 for 16 switchings
-ok   pulled to off with a finger, without a second tap -> 0.5 s, starting 24 dp from the edge, navigation mode 2
+ok   switching is quick every time (milliseconds off, on) -> [[316, 388], [319, 338], [313, 354], [328, 274], [310, 343], [238, 327], [308, 295], [334, 339]], commands received 16 for 16 switchings
+ok   pulled to off with a finger, without a second tap -> 0.6 s, starting 24 dp from the edge, navigation mode 2
 ok   the app stays open, no back gesture
-ok   pulled back to on -> 0.5 s
-ok   stays connected and keeps reading -> 150 messages in 20 s
-ok   time estimate appears -> Lasts about 2 h 55 min
+ok   pulled back to on -> 0.6 s
+ok   early warnings of the BMS are not shown
+ok   pack over voltage is shown at the limit -> 0.4 s
+ok   the alarm goes away -> 0.4 s
+ok   stays connected and keeps reading -> 148 messages in 20 s
+ok   time estimate appears -> Lasts about 2 h 45 min
 ok   dark mode follows at once and stays connected
 ok   and back to light
 ok   still connected after leaving and returning
@@ -48,15 +51,15 @@ ok   offers to turn Bluetooth on
 ok   after allowing, the list fills
 ok   Bluetooth switched off while the list is open: says so -> Bluetooth is off.
 ok   and goes on searching when it is back on -> 0.0 s
-ok   opens without internet -> 2.2 s
+ok   opens without internet -> 4.1 s
 ok   a damaged update is refused
-ok   newer screens arrive by themselves and are used from the next start -> {"app":"2.0.4","screens":16,"android":35}
+ok   newer screens arrive by themselves and are used from the next start -> {"app":"2.0.5","screens":17,"android":35}
 ok   settings are kept -> Scooter
 ok   Back leaves the app
 before: device.
 19b on the glass
 ok   the version the testers have now shows the new screens from the website -> Inower | Inower | INOWER Innovative Power | Connect | My battery | Rename battery | Not connected | Battery level | Battery level unknown | Readings and switches | -- | volts | -- | amps | -- | temp | -- | alarms | Charging -- | Charging | -- | Discharging -- 
-tester version over it:  in 646 ms All files should be loaded. Notifying the device.
+tester version over it:  in 739 ms All files should be loaded. Notifying the device.
 ok   the update opens on the dial
 tapped Connect
 tapped Allow
@@ -68,10 +71,10 @@ tapped DL-4052 F0:F1:F2:F3:40:52 Strong signal
 ok   tester version connects and reads -> Inower Inower INOWER Innovative Power Disconnect My battery Rename battery Connected to DL-4052 Battery level Battery 64 percent Readings and switches 51.9 volts −28.4 amps 31° temp 0 alarms Charging On Discharging On Turning discharging off cuts power to the load. Charge and discharge curve Curve s
 tapped Discharging On
 tapped Turn off? Tap again
-ok   tester version switches discharging off -> [(1798821781.1332626, 217, 0)]
+ok   tester version switches discharging off -> [(1798883617.1748507, 217, 0)]
 ok   the tester version is not a developer build
-versionCode=6 minSdk=24 targetSdk=36
-    versionName=2.0.4
+versionCode=7 minSdk=24 targetSdk=36
+    versionName=2.0.5
     flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
         android.permission.BLUETOOTH_CONNECT: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
 ok   no crash
